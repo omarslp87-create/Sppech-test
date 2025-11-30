@@ -10,6 +10,7 @@ interface AuthContextType {
   isAuthenticated: boolean;
   signUp: (name: string, email: string, userType: UserType) => Promise<void>;
   signIn: (email: string) => Promise<boolean>;
+  signInWithGoogle: (googleUser: { email: string; name: string; avatarUrl?: string }, userType: UserType) => Promise<void>;
   signOut: () => Promise<void>;
   addChild: (name: string, age: number, avatarIndex: number) => Promise<Child>;
   updateChild: (childId: string, updates: Partial<Child>) => Promise<void>;
@@ -80,6 +81,30 @@ export function AuthProvider({ children: childrenProp }: { children: ReactNode }
       return true;
     }
     return false;
+  };
+
+  const signInWithGoogle = async (googleUser: { email: string; name: string; avatarUrl?: string }, userType: UserType) => {
+    let savedUser = await storage.getUser();
+    if (!savedUser || savedUser.email !== googleUser.email) {
+      const newUser: User = {
+        id: generateId(),
+        name: googleUser.name,
+        email: googleUser.email,
+        userType,
+        avatarIndex: 0,
+        createdAt: new Date().toISOString(),
+      };
+      await storage.setUser(newUser);
+      savedUser = newUser;
+    }
+    setUser(savedUser);
+    const savedChildren = await storage.getChildren();
+    setChildren(savedChildren);
+    if (savedChildren.length > 0) {
+      const activeChildId = await storage.getActiveChildId();
+      const active = savedChildren.find(c => c.id === activeChildId) || savedChildren[0];
+      setActiveChildState(active);
+    }
   };
 
   const signOut = async () => {
@@ -164,6 +189,7 @@ export function AuthProvider({ children: childrenProp }: { children: ReactNode }
         isAuthenticated: !!user,
         signUp,
         signIn,
+        signInWithGoogle,
         signOut,
         addChild,
         updateChild,
