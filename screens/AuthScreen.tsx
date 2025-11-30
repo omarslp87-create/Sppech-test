@@ -4,7 +4,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RouteProp } from '@react-navigation/native';
-import * as AuthSession from 'expo-auth-session';
 
 import { ScreenKeyboardAwareScrollView } from '@/components/ScreenKeyboardAwareScrollView';
 import { ThemedText } from '@/components/ThemedText';
@@ -29,7 +28,7 @@ type AuthScreenProps = {
 export default function AuthScreen({ navigation, route }: AuthScreenProps) {
   const { mode } = route.params;
   const { theme, isDark } = useTheme();
-  const { signUp, signIn, signInWithGoogle } = useAuth();
+  const { signUp, signIn } = useAuth();
   const insets = useSafeAreaInsets();
 
   const [isLogin, setIsLogin] = useState(mode === 'login');
@@ -38,39 +37,6 @@ export default function AuthScreen({ navigation, route }: AuthScreenProps) {
   const [userType, setUserType] = useState<UserType>('parent');
   const [selectedAvatar, setSelectedAvatar] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
-
-  const handleGoogleSignIn = async () => {
-    setIsLoading(true);
-    try {
-      const result = await AuthSession.startAsync({
-        authUrl: `https://accounts.google.com/o/oauth2/v2/auth?client_id=YOUR_GOOGLE_CLIENT_ID&redirect_uri=${encodeURIComponent(AuthSession.getRedirectUrl())}&response_type=code&scope=openid email profile`,
-      });
-      
-      if (result.type === 'success') {
-        await signInWithGoogle({
-          email: 'user@example.com',
-          name: 'Google User',
-        }, isLogin ? 'adult' : userType);
-        
-        if (!isLogin && userType === 'parent') {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'AddChild' }],
-          });
-        } else {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Main' }],
-          });
-        }
-      }
-    } catch (error) {
-      Alert.alert('خطأ', 'فشل تسجيل الدخول عبر Google. يرجى المحاولة لاحقاً.');
-      console.error(error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
 
   const handleSubmit = async () => {
     if (!email.trim()) {
@@ -256,29 +222,6 @@ export default function AuthScreen({ navigation, route }: AuthScreenProps) {
           )}
         </Pressable>
 
-        <View style={styles.dividerContainer}>
-          <View style={[styles.divider, { backgroundColor: theme.border }]} />
-          <ThemedText type="small" style={{ color: theme.textSecondary }}>
-            أو
-          </ThemedText>
-          <View style={[styles.divider, { backgroundColor: theme.border }]} />
-        </View>
-
-        <Pressable
-          style={[
-            styles.googleButton,
-            { borderColor: theme.border, backgroundColor: theme.backgroundSecondary },
-            isLoading && styles.submitButtonDisabled,
-          ]}
-          onPress={handleGoogleSignIn}
-          disabled={isLoading}
-        >
-          <Feather name="mail" size={20} color={theme.text} />
-          <ThemedText type="button" style={{ color: theme.text, marginRight: Spacing.sm }}>
-            {isLogin ? 'دخول عبر Google' : 'التسجيل عبر Google'}
-          </ThemedText>
-        </Pressable>
-
         <Pressable
           style={styles.switchModeButton}
           onPress={() => setIsLogin(!isLogin)}
@@ -394,24 +337,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: Spacing.xl,
     gap: Spacing.xs,
-  },
-  dividerContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginVertical: Spacing.lg,
-    gap: Spacing.md,
-  },
-  divider: {
-    flex: 1,
-    height: 1,
-  },
-  googleButton: {
-    height: Spacing.buttonHeight,
-    borderRadius: BorderRadius.md,
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexDirection: 'row',
-    gap: Spacing.sm,
   },
 });
