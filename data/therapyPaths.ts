@@ -308,3 +308,28 @@ export function getLevelById(pathId: string, levelId: string): TherapyLevel | un
   const path = getPathById(pathId);
   return path?.levels.find(l => l.id === levelId);
 }
+
+const CATEGORY_IMAGES: { [key: string]: any } = {
+  letters: require('../assets/exercise-images/arabic_alphabet_letters_for_articulation_therapy.png'),
+  animals: require('../assets/exercise-images/cartoon_animals_for_language_learning.png'),
+  food: require('../assets/exercise-images/colorful_food_items_for_vocabulary.png'),
+  body: require('../assets/exercise-images/body_parts_for_children_learning.png'),
+  colors: require('../assets/exercise-images/primary_colors_for_learning.png'),
+  shapes: require('../assets/exercise-images/geometric_shapes_for_children.png'),
+  family: require('../assets/exercise-images/family_members_for_vocabulary.png'),
+  objects: require('../assets/exercise-images/household_objects_for_learning.png'),
+  toys: require('../assets/exercise-images/household_objects_for_learning.png'),
+  drinks: require('../assets/exercise-images/colorful_food_items_for_vocabulary.png'),
+  clothes: require('../assets/exercise-images/household_objects_for_learning.png'),
+  speech: require('../assets/exercise-images/family_members_for_vocabulary.png'),
+  comprehension: require('../assets/exercise-images/geometric_shapes_for_children.png'),
+  conversation: require('../assets/exercise-images/family_members_for_vocabulary.png'),
+  feelings: require('../assets/exercise-images/geometric_shapes_for_children.png'),
+  activities: require('../assets/exercise-images/cartoon_animals_for_language_learning.png'),
+  sounds: require('../assets/exercise-images/geometric_shapes_for_children.png'),
+  words: require('../assets/exercise-images/cartoon_animals_for_language_learning.png'),
+};
+
+export function getCategoryImage(category: string): any {
+  return CATEGORY_IMAGES[category] || CATEGORY_IMAGES.objects;
+}

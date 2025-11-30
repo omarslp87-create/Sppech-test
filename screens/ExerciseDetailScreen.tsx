@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { StyleSheet, View, Pressable, Dimensions } from 'react-native';
+import { StyleSheet, View, Pressable, Dimensions, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -19,7 +19,7 @@ import { ThemedView } from '@/components/ThemedView';
 import { useTheme } from '@/hooks/useTheme';
 import { useAuth } from '@/contexts/AuthContext';
 import { storage, generateId } from '@/utils/storage';
-import { getPathById, getLevelById } from '@/data/therapyPaths';
+import { getPathById, getLevelById, getCategoryImage } from '@/data/therapyPaths';
 import { Spacing, BorderRadius, AppColors } from '@/constants/theme';
 import type { Exercise, ExerciseProgress } from '@/types';
 import type { RootStackParamList } from '@/navigation/RootNavigator';
@@ -55,7 +55,7 @@ export default function ExerciseDetailScreen({ route }: ExerciseDetailScreenProp
   const loadExercise = () => {
     const level = getLevelById(pathId, levelId);
     if (level) {
-      const found = level.exercises.find(e => e.id === exerciseId);
+      const found = level.exercises.find((e: Exercise) => e.id === exerciseId);
       setExercise(found || null);
     }
   };
@@ -143,13 +143,21 @@ export default function ExerciseDetailScreen({ route }: ExerciseDetailScreenProp
         </ThemedText>
 
         <Animated.View style={[styles.letterContainer, letterAnimatedStyle]}>
-          {exercise.letter && (
+          {exercise.imageCategory ? (
+            <View style={styles.imageWrapper}>
+              <Image
+                source={getCategoryImage(exercise.imageCategory)}
+                style={styles.exerciseImage}
+                resizeMode="contain"
+              />
+            </View>
+          ) : exercise.letter ? (
             <View style={[styles.letterCircle, { backgroundColor: path?.color || AppColors.primary }]}>
               <ThemedText style={styles.letterText}>
                 {exercise.letter}
               </ThemedText>
             </View>
-          )}
+          ) : null}
         </Animated.View>
 
         {exercise.word && (
@@ -270,6 +278,20 @@ function getDifficultyLabel(difficulty: string): string {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  imageWrapper: {
+    width: 280,
+    height: 280,
+    borderRadius: BorderRadius.lg,
+    overflow: 'hidden',
+    marginVertical: Spacing.lg,
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  exerciseImage: {
+    width: '100%',
+    height: '100%',
   },
   content: {
     flex: 1,
