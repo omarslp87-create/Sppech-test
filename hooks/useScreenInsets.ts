@@ -7,7 +7,14 @@ import { Spacing } from "@/constants/theme";
 export function useScreenInsets() {
   const insets = useSafeAreaInsets();
   const headerHeight = useHeaderHeight();
-  const tabBarHeight = useBottomTabBarHeight();
+  
+  let tabBarHeight = 0;
+  try {
+    tabBarHeight = useBottomTabBarHeight();
+  } catch (error) {
+    // useBottomTabBarHeight throws when not inside BottomTabNavigator
+    tabBarHeight = 0;
+  }
 
   return {
     paddingTop: headerHeight + Spacing.xl,
