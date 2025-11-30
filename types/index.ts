@@ -56,7 +56,7 @@ export interface TherapyPath {
   nameAr: string;
   nameEn: string;
   description: string;
-  category: 'delay' | 'articulation' | 'speech';
+  category: 'delay' | 'articulation' | 'speech' | 'hearing' | 'expression';
   icon: string;
   color: string;
   levels: TherapyLevel[];
@@ -78,6 +78,7 @@ export interface Exercise {
   word?: string;
   imageUrl?: string;
   audioUrl?: string;
+  imageCategory?: string;
   instruction: string;
   difficulty: 'easy' | 'medium' | 'hard';
   duration: number;
@@ -109,13 +110,18 @@ export interface Consultant {
   id: string;
   name: string;
   title: string;
-  specialties: string[];
+  description?: string;
+  specialties?: string[];
   bio: string;
+  image?: string;
   avatarUrl?: string;
   rating: number;
-  reviewCount: number;
-  pricePerSession: number;
-  availableSlots: TimeSlot[];
+  reviews?: number;
+  reviewCount?: number;
+  price?: number;
+  pricePerSession?: number;
+  availability?: string[];
+  availableSlots?: TimeSlot[];
 }
 
 export interface TimeSlot {
