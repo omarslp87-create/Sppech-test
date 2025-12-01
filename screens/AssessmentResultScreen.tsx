@@ -171,7 +171,7 @@ export default function AssessmentResultScreen({ navigation, route }: Assessment
         {/* Recommendations */}
         <Animated.View entering={FadeInUp.delay(800)} style={[styles.recommendationCard, { backgroundColor: theme.backgroundSecondary }]}>
           <View style={styles.recommendationHeader}>
-            <Feather name="lightbulb" size={20} color={AppColors.primary} />
+            <Feather name="award" size={20} color={AppColors.primary} />
             <ThemedText type="h4" style={styles.recommendationTitle}>
               التوصيات
             </ThemedText>
