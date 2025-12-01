@@ -99,5 +99,4 @@ export function getImageSource(imageUrl: string | undefined) {
   };
   
   return imageMap[filename] || null;
-};
 }
