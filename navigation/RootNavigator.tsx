@@ -14,6 +14,7 @@ import InteractiveAssessmentScreen from '@/screens/InteractiveAssessmentScreen';
 import AssessmentResultScreen from '@/screens/AssessmentResultScreen';
 import TreatmentPlanScreen from '@/screens/TreatmentPlanScreen';
 import ResourceLibraryScreen from '@/screens/ResourceLibraryScreen';
+import LibraryDetailScreen from '@/screens/LibraryDetailScreen';
 import MainTabNavigator from '@/navigation/MainTabNavigator';
 import ExerciseDetailScreen from '@/screens/ExerciseDetailScreen';
 import ConsultantDetailScreen from '@/screens/ConsultantDetailScreen';
@@ -34,6 +35,7 @@ export type RootStackParamList = {
   AssessmentResult: { resultId: string };
   TreatmentPlan: { childName: string; assessmentType: string; standardScore: number; clinicalCategory: string };
   ResourceLibrary: { libraryType: 'exercises' | 'articles' | 'videos' };
+  LibraryDetail: { item: any; libraryType: string };
   Main: undefined;
   Exercises: undefined;
   Consultants: undefined;
@@ -83,6 +85,7 @@ export default function RootNavigator() {
           <Stack.Screen name="AssessmentResult" component={AssessmentResultScreen} />
           <Stack.Screen name="TreatmentPlan" component={TreatmentPlanScreen} />
           <Stack.Screen name="ResourceLibrary" component={ResourceLibraryScreen} />
+          <Stack.Screen name="LibraryDetail" component={LibraryDetailScreen} />
           <Stack.Screen name="Exercises" component={ExercisesScreen} />
           <Stack.Screen name="Consultants" component={ConsultantsScreen} />
         </>
@@ -143,6 +146,14 @@ export default function RootNavigator() {
           <Stack.Screen 
             name="ResourceLibrary" 
             component={ResourceLibraryScreen}
+            options={{ 
+              headerShown: false,
+              animation: 'slide_from_bottom',
+            }}
+          />
+          <Stack.Screen 
+            name="LibraryDetail" 
+            component={LibraryDetailScreen}
             options={{ 
               headerShown: false,
               animation: 'slide_from_bottom',
