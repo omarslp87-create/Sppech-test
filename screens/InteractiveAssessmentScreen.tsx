@@ -8,6 +8,7 @@ import {
   Image,
   ActivityIndicator,
   Dimensions,
+  FlatList,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
@@ -289,25 +290,28 @@ export default function InteractiveAssessmentScreen() {
           </Text>
         </View>
 
-        {/* Answer Options - Text Based */}
+        {/* Answer Options - Picture Based Grid */}
         {currentQuestion.pictures && currentQuestion.pictures.length > 0 && (
-          <View style={styles.optionsContainer}>
+          <View style={styles.pictureGridContainer}>
             {currentQuestion.pictures.map((picture, idx) => (
               <Pressable
                 key={`${currentQuestion.id}-${idx}`}
-                style={[
-                  styles.optionButton,
-                  { backgroundColor: colors.backgroundSecondary, borderColor: colors.primary, borderWidth: 2 }
-                ]}
+                style={styles.pictureOptionWrapper}
                 onPress={() => handleResponse(picture.isCorrect)}
               >
-                <View style={[styles.optionLetter, { backgroundColor: colors.primary }]}>
-                  <Text style={styles.optionLetterText}>{String.fromCharCode(65 + idx)}</Text>
+                <View style={[styles.pictureOptionCard, { borderColor: colors.primary, backgroundColor: colors.backgroundDefault }]}>
+                  <Image
+                    source={{ uri: picture.imageUrl }}
+                    style={styles.pictureImage}
+                    resizeMode="cover"
+                  />
+                  <View style={[styles.pictureLetterBadge, { backgroundColor: colors.primary }]}>
+                    <Text style={styles.pictureLetterText}>{String.fromCharCode(65 + idx)}</Text>
+                  </View>
                 </View>
-                <Text style={[styles.optionText, { color: colors.text }]}>
+                <Text style={[styles.pictureLabelText, { color: colors.text }]}>
                   {picture.label}
                 </Text>
-                <Feather name="arrow-left" size={20} color={colors.primary} />
               </Pressable>
             ))}
           </View>
@@ -430,6 +434,52 @@ function getLinguisticLabel(structure: string): string {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  pictureGridContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    gap: Spacing.md,
+    marginVertical: Spacing.lg,
+  },
+  pictureOptionWrapper: {
+    width: '48%',
+    alignItems: 'center',
+  },
+  pictureOptionCard: {
+    width: '100%',
+    aspectRatio: 1,
+    borderRadius: BorderRadius.lg,
+    borderWidth: 2,
+    overflow: 'hidden',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: Spacing.sm,
+  },
+  pictureImage: {
+    width: '100%',
+    height: '100%',
+  },
+  pictureLetterBadge: {
+    position: 'absolute',
+    top: Spacing.sm,
+    left: Spacing.sm,
+    width: 32,
+    height: 32,
+    borderRadius: BorderRadius.md,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  pictureLetterText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  pictureLabelText: {
+    fontSize: Typography.sizes.sm,
+    fontWeight: '600',
+    textAlign: 'center',
+    marginTop: Spacing.xs,
   },
   optionsContainer: {
     gap: Spacing.md,
