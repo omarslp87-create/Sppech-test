@@ -460,4 +460,24 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.md,
     alignItems: 'center',
   },
+  treatmentContainer: {
+    marginTop: Spacing.lg,
+  },
+  treatmentHeader: {
+    marginBottom: Spacing.md,
+  },
+  treatmentTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+  },
+  treatmentSection: {
+    marginBottom: Spacing.lg,
+    borderRadius: BorderRadius.lg,
+    padding: Spacing.lg,
+  },
+  phaseCard: {
+    marginBottom: Spacing.md,
+    borderRadius: BorderRadius.md,
+    padding: Spacing.md,
+  },
 });

@@ -146,14 +146,14 @@ export default function ReceptiveLanguageScreen() {
     const percentage = (correctCount / totalItems) * 100;
     
     // Navigate to results with assessment data
-    navigation.navigate('AssessmentResult' as any, {
+    navigation.navigate('AssessmentResult', {
       resultId: `receptive_${Date.now()}`,
       moduleId: 'language_receptive',
       rawScore: correctCount,
       totalItems,
       percentage,
       responses,
-    } as any);
+    });
   };
 
   const currentItemOptions = currentItem.options;
