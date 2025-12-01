@@ -59,29 +59,29 @@ export default function LibraryDetailScreen() {
   }
 
   const renderMaterialItem = ({ item: material, index }: { item: any; index: number }) => (
-    <Animated.View entering={FadeInUp.delay(index * 50)}>
+    <Animated.View entering={FadeInUp.delay(index * 30)}>
       <Pressable
-        style={[styles.materialItem, { backgroundColor: theme.backgroundSecondary, marginBottom: Spacing.md }]}
+        style={[styles.materialItem, { backgroundColor: theme.backgroundSecondary, marginBottom: Spacing.lg, paddingVertical: Spacing.xl, paddingHorizontal: Spacing.lg }]}
         onPress={() => {
           // Material selection action
         }}
       >
-        <View style={[styles.numberBadge, { backgroundColor: AppColors.primary }]}>
-          <ThemedText type="small" style={{ color: 'white', fontWeight: '700' }}>
+        <View style={[styles.numberBadge, { backgroundColor: AppColors.primary, width: 50, height: 50 }]}>
+          <ThemedText type="bodyBold" style={{ color: 'white', fontWeight: '700', fontSize: 18 }}>
             {index + 1}
           </ThemedText>
         </View>
 
-        <View style={{ flex: 1 }}>
-          <ThemedText type="bodyBold" style={styles.materialTitle}>
+        <View style={{ flex: 1, marginHorizontal: Spacing.lg }}>
+          <ThemedText type="bodyBold" style={[styles.materialTitle, { fontSize: 16, marginBottom: Spacing.sm }]}>
             {material.titleAr}
           </ThemedText>
-          <ThemedText type="small" style={[styles.materialDesc, { color: theme.textSecondary }]}>
+          <ThemedText type="body" style={[styles.materialDesc, { color: theme.textSecondary, fontSize: 14, lineHeight: 20 }]}>
             {material.descAr}
           </ThemedText>
         </View>
 
-        <Feather name="chevron-left" size={20} color={theme.textSecondary} />
+        <Feather name="chevron-left" size={24} color={AppColors.primary} />
       </Pressable>
     </Animated.View>
   );
@@ -119,10 +119,10 @@ export default function LibraryDetailScreen() {
           <ThemedText type="bodyBold" style={[styles.sectionTitle, { marginTop: Spacing.xl, marginBottom: Spacing.md }]}>
             المحتوى المتاح
           </ThemedText>
-          <View style={[styles.statsContainer, { backgroundColor: theme.backgroundSecondary }]}>
+          <View style={[styles.statsContainer, { backgroundColor: theme.backgroundSecondary, paddingVertical: Spacing.xl }]}>
             <View style={styles.statBox}>
-              <ThemedText type="small" style={{ color: theme.textSecondary }}>عدد الموارد</ThemedText>
-              <ThemedText type="h2" style={[styles.statNumber, { color: AppColors.primary }]}>
+              <ThemedText type="small" style={{ color: theme.textSecondary, fontSize: 14 }}>عدد الموارد</ThemedText>
+              <ThemedText type="h2" style={[styles.statNumber, { color: AppColors.primary, fontSize: 40, fontWeight: '700' }]}>
                 {materials.length}
               </ThemedText>
             </View>
