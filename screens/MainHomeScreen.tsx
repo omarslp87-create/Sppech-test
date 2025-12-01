@@ -36,13 +36,13 @@ export default function MainHomeScreen() {
     if (activeChild) {
       try {
         // Load assessment status from storage
-        const childData = await storage.getChild(activeChild.id);
+        const allChildren = await storage.getChildren();
+        const childData = allChildren.find(c => c.id === activeChild.id);
         if (childData?.assessmentCompleted) {
           setAssessmentStatus({ completed: true });
         }
         
-        // Load any stored treatment plans
-        const allData = await storage.getAllData();
+        // Treatment plans will be loaded when assessments are completed
         setTreatmentPlans([]);
       } catch (error) {
         console.error('Error loading home data:', error);
