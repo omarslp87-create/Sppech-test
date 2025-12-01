@@ -1,15 +1,17 @@
 import React from 'react';
-import { StyleSheet, View, Pressable } from 'react-native';
+import { StyleSheet, View, Pressable, FlatList } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import Animated, { FadeInUp } from 'react-native-reanimated';
 
 import { ScreenScrollView } from '@/components/ScreenScrollView';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
 import { useTheme } from '@/hooks/useTheme';
 import { Spacing, BorderRadius, AppColors } from '@/constants/theme';
+import { LIBRARY_EXERCISES, LIBRARY_ARTICLES, LIBRARY_VIDEOS } from '@/data/libraryMaterials';
 import type { RootStackParamList } from '@/navigation/RootNavigator';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
@@ -41,6 +43,45 @@ export default function LibraryDetailScreen() {
       </ThemedView>
     );
   }
+
+  // Select library data based on type
+  const libraryMap: any = {
+    exercises: LIBRARY_EXERCISES,
+    articles: LIBRARY_ARTICLES,
+    videos: LIBRARY_VIDEOS,
+  };
+
+  const selectedLibrary = libraryMap[libraryType] || [];
+  const currentCategory = selectedLibrary.find((cat: any) => cat.id === item.id);
+  const materials = currentCategory?.materials || [];
+
+  const renderMaterialItem = ({ item: material, index }: { item: any; index: number }) => (
+    <Animated.View entering={FadeInUp.delay(index * 50)}>
+      <Pressable
+        style={[styles.materialItem, { backgroundColor: theme.backgroundSecondary, marginBottom: Spacing.md }]}
+        onPress={() => {
+          // Material selection action
+        }}
+      >
+        <View style={[styles.numberBadge, { backgroundColor: AppColors.primary }]}>
+          <ThemedText type="small" style={{ color: 'white', fontWeight: '700' }}>
+            {index + 1}
+          </ThemedText>
+        </View>
+
+        <View style={{ flex: 1 }}>
+          <ThemedText type="bodyBold" style={styles.materialTitle}>
+            {material.titleAr}
+          </ThemedText>
+          <ThemedText type="small" style={[styles.materialDesc, { color: theme.textSecondary }]}>
+            {material.descAr}
+          </ThemedText>
+        </View>
+
+        <Feather name="chevron-left" size={20} color={theme.textSecondary} />
+      </Pressable>
+    </Animated.View>
+  );
 
   return (
     <ThemedView style={styles.container}>
@@ -79,7 +120,7 @@ export default function LibraryDetailScreen() {
             <View style={styles.statBox}>
               <ThemedText type="small" style={{ color: theme.textSecondary }}>عدد الموارد</ThemedText>
               <ThemedText type="h2" style={[styles.statNumber, { color: AppColors.primary }]}>
-                {item.count}
+                {materials.length}
               </ThemedText>
             </View>
           </View>
@@ -107,6 +148,17 @@ export default function LibraryDetailScreen() {
               </ThemedText>
             </View>
           </View>
+
+          <ThemedText type="bodyBold" style={[styles.sectionTitle, { marginTop: Spacing.xl, marginBottom: Spacing.md }]}>
+            المواد والموارد ({materials.length})
+          </ThemedText>
+
+          <FlatList
+            data={materials}
+            renderItem={renderMaterialItem}
+            keyExtractor={(material) => material.id}
+            scrollEnabled={false}
+          />
 
           <Pressable
             style={[styles.accessButton, { backgroundColor: AppColors.primary, marginTop: Spacing.xl }]}
@@ -180,6 +232,27 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: Spacing.md,
+  },
+  materialItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: Spacing.lg,
+    borderRadius: BorderRadius.lg,
+    gap: Spacing.lg,
+  },
+  numberBadge: {
+    width: 36,
+    height: 36,
+    borderRadius: BorderRadius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  materialTitle: {
+    fontSize: 14,
+    marginBottom: Spacing.xs,
+  },
+  materialDesc: {
+    fontSize: 12,
   },
   accessButton: {
     flexDirection: 'row',
