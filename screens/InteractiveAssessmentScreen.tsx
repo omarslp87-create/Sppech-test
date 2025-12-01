@@ -289,32 +289,25 @@ export default function InteractiveAssessmentScreen() {
           </Text>
         </View>
 
-        {/* Picture Grid for Listening Comprehension */}
-        {currentQuestion.type === 'picture_identification' && currentQuestion.pictures && currentQuestion.pictures.length > 0 && (
-          <View style={styles.pictureGrid}>
+        {/* Answer Options - Text Based */}
+        {currentQuestion.pictures && currentQuestion.pictures.length > 0 && (
+          <View style={styles.optionsContainer}>
             {currentQuestion.pictures.map((picture, idx) => (
               <Pressable
                 key={`${currentQuestion.id}-${idx}`}
                 style={[
-                  styles.pictureOption,
-                  { borderColor: colors.primary, borderWidth: 2 },
+                  styles.optionButton,
+                  { backgroundColor: colors.backgroundSecondary, borderColor: colors.primary, borderWidth: 2 }
                 ]}
                 onPress={() => handleResponse(picture.isCorrect)}
               >
-                {picture.imageUrl && picture.imageUrl !== '' ? (
-                  <Image
-                    source={{ uri: picture.imageUrl }}
-                    style={styles.picture}
-                    resizeMode="contain"
-                  />
-                ) : (
-                  <View style={[styles.placeholderPicture, { backgroundColor: colors.backgroundDefault }]}>
-                    <Feather name="image" size={32} color={colors.secondary} />
-                  </View>
-                )}
-                <Text style={[styles.pictureLabel, { color: colors.text }]} numberOfLines={2}>
+                <View style={[styles.optionLetter, { backgroundColor: colors.primary }]}>
+                  <Text style={styles.optionLetterText}>{String.fromCharCode(65 + idx)}</Text>
+                </View>
+                <Text style={[styles.optionText, { color: colors.text }]}>
                   {picture.label}
                 </Text>
+                <Feather name="arrow-left" size={20} color={colors.primary} />
               </Pressable>
             ))}
           </View>
@@ -437,6 +430,34 @@ function getLinguisticLabel(structure: string): string {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  optionsContainer: {
+    gap: Spacing.md,
+    marginVertical: Spacing.lg,
+  },
+  optionButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: Spacing.md,
+    borderRadius: BorderRadius.lg,
+    gap: Spacing.md,
+  },
+  optionLetter: {
+    width: 40,
+    height: 40,
+    borderRadius: BorderRadius.md,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  optionLetterText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '700',
+  },
+  optionText: {
+    flex: 1,
+    fontSize: 16,
+    fontWeight: '600',
   },
   loadingContainer: {
     flex: 1,
@@ -724,3 +745,17 @@ const styles = StyleSheet.create({
     marginTop: Spacing.xl,
   },
 });
+
+function getLinguisticLabel(structure: string): string {
+  const labels: {[key: string]: string} = {
+    lexical_semantic: 'دلالي لغوي',
+    syntactic: 'نحوي',
+    supralinguistic: 'فوق لغوي',
+    pragmatic: 'براغماتي',
+    phonological: 'صوتي',
+    fluency: 'طلاقة',
+    voice: 'صوت',
+    pragmatic_social: 'براغماتي اجتماعي'
+  };
+  return labels[structure] || structure;
+}
