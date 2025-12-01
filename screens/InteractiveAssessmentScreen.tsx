@@ -14,7 +14,7 @@ import { Feather } from '@expo/vector-icons';
 import { useNavigation, useRoute } from '@react-navigation/native';
 
 import { useTheme } from '@/hooks/useTheme';
-import { Colors, Spacing, Typography } from '@/constants/theme';
+import { Colors, Spacing, Typography, BorderRadius } from '@/constants/theme';
 import { LANGUAGE_RECEPTIVE_QUESTIONS } from '@/data/arabicAssessmentQuestions';
 import { convertToStandardScore, getClinicalRecommendations, getScoreInterpretation } from '@/data/arabicScoringEngine';
 import type { AssessmentType } from '@/types';
