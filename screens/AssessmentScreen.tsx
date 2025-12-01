@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { StyleSheet, View, Pressable, Dimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
@@ -11,16 +11,12 @@ import { ThemedView } from '@/components/ThemedView';
 import { useTheme } from '@/hooks/useTheme';
 import { useAuth } from '@/contexts/AuthContext';
 import { storage, generateId } from '@/utils/storage';
-import { ASSESSMENT_QUESTIONS, calculateLanguageAge, getRecommendedPath } from '@/data/assessmentQuestions';
+import { ASSESSMENT_MODULES, calculateAssessmentScore } from '@/data/assessmentQuestions';
 import { Spacing, BorderRadius, AppColors } from '@/constants/theme';
-import type { AssessmentResult } from '@/types';
+import type { AssessmentResult, AssessmentType } from '@/types';
+import type { RootStackParamList } from '@/navigation/RootNavigator';
 
 const { width } = Dimensions.get('window');
-
-type RootStackParamList = {
-  Assessment: { childId?: string };
-  AssessmentResult: { resultId: string };
-};
 
 type AssessmentScreenProps = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'Assessment'>;
@@ -28,17 +24,24 @@ type AssessmentScreenProps = {
 };
 
 export default function AssessmentScreen({ navigation, route }: AssessmentScreenProps) {
-  const { childId } = route.params || {};
+  const { assessmentType } = route.params;
   const { theme } = useTheme();
-  const { user, activeChild, updateChild } = useAuth();
+  const { user, activeChild } = useAuth();
   const insets = useSafeAreaInsets();
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<{ questionId: string; score: number }[]>([]);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
 
-  const currentQuestion = ASSESSMENT_QUESTIONS[currentIndex];
-  const progress = ((currentIndex + 1) / ASSESSMENT_QUESTIONS.length) * 100;
+  // Get the current assessment module
+  const currentModule = useMemo(
+    () => ASSESSMENT_MODULES.find(m => m.id === assessmentType),
+    [assessmentType]
+  );
+
+  const questions = currentModule?.questions || [];
+  const currentQuestion = questions[currentIndex];
+  const progress = questions.length > 0 ? ((currentIndex + 1) / questions.length) * 100 : 0;
 
   const handleSelectOption = (optionId: string, score: number) => {
     setSelectedOption(optionId);
@@ -48,7 +51,7 @@ export default function AssessmentScreen({ navigation, route }: AssessmentScreen
       setAnswers(newAnswers);
       setSelectedOption(null);
 
-      if (currentIndex < ASSESSMENT_QUESTIONS.length - 1) {
+      if (currentIndex < questions.length - 1) {
         setCurrentIndex(currentIndex + 1);
       } else {
         completeAssessment(newAnswers);
@@ -57,35 +60,33 @@ export default function AssessmentScreen({ navigation, route }: AssessmentScreen
   };
 
   const completeAssessment = async (finalAnswers: { questionId: string; score: number }[]) => {
-    const { languageAge, categoryScores } = calculateLanguageAge(finalAnswers);
-    const recommendedPathId = getRecommendedPath(categoryScores);
+    const { score, categoryScores } = calculateAssessmentScore(finalAnswers);
     
-    const child = childId ? activeChild : null;
-    const chronologicalAge = child?.age || 0;
-    const delayMonths = Math.max(0, (chronologicalAge - languageAge) * 12);
+    // Generate recommendations based on score
+    let recommendations = '';
+    if (score >= 80) {
+      recommendations = 'أداء ممتاز - الطفل في مستوى جيد جداً';
+    } else if (score >= 60) {
+      recommendations = 'أداء جيد - قد يحتاج لتعزيز بعض المهارات';
+    } else if (score >= 40) {
+      recommendations = 'أداء متوسط - يوصى بالعمل على تحسين المهارات';
+    } else {
+      recommendations = 'أداء متأخر - يوصى بالتقييم والتدخل المتخصص';
+    }
 
     const result: AssessmentResult = {
       id: generateId(),
-      childId: childId || undefined,
+      childId: activeChild?.id,
       userId: user?.id || '',
-      languageAge,
-      chronologicalAge,
-      delayMonths,
+      assessmentType,
+      score,
       categoryScores,
-      recommendedPathId,
+      recommendations,
       completedAt: new Date().toISOString(),
     };
 
     await storage.addAssessmentResult(result);
     
-    if (childId && child) {
-      await updateChild(childId, {
-        assessmentCompleted: true,
-        languageAge,
-        currentPathId: recommendedPathId,
-      });
-    }
-
     navigation.reset({
       index: 0,
       routes: [{ name: 'AssessmentResult', params: { resultId: result.id } }],
@@ -96,8 +97,18 @@ export default function AssessmentScreen({ navigation, route }: AssessmentScreen
     if (currentIndex > 0) {
       setCurrentIndex(currentIndex - 1);
       setAnswers(answers.slice(0, -1));
+    } else {
+      navigation.goBack();
     }
   };
+
+  if (!currentModule || questions.length === 0) {
+    return (
+      <ThemedView style={styles.container}>
+        <ThemedText type="body">التقييم غير متوفر</ThemedText>
+      </ThemedView>
+    );
+  }
 
   return (
     <ThemedView style={styles.container}>
@@ -105,16 +116,15 @@ export default function AssessmentScreen({ navigation, route }: AssessmentScreen
         <Pressable
           style={styles.backButton}
           onPress={handleBack}
-          disabled={currentIndex === 0}
         >
           <Feather
             name="arrow-right"
             size={24}
-            color={currentIndex === 0 ? theme.textSecondary : theme.text}
+            color={theme.text}
           />
         </Pressable>
         <ThemedText type="body" style={{ color: theme.textSecondary }}>
-          السؤال {currentIndex + 1} من {ASSESSMENT_QUESTIONS.length}
+          السؤال {currentIndex + 1} من {questions.length}
         </ThemedText>
         <View style={styles.placeholder} />
       </View>
@@ -124,60 +134,62 @@ export default function AssessmentScreen({ navigation, route }: AssessmentScreen
           <View
             style={[
               styles.progressFill,
-              { width: `${progress}%`, backgroundColor: AppColors.primary },
+              { width: `${progress}%`, backgroundColor: currentModule.color },
             ]}
           />
         </View>
       </View>
 
-      <Animated.View
-        key={currentQuestion.id}
-        entering={FadeInRight.duration(300)}
-        exiting={FadeOutLeft.duration(200)}
-        style={styles.questionContainer}
-      >
-        <View style={[styles.categoryBadge, { backgroundColor: getCategoryColor(currentQuestion.category) }]}>
-          <ThemedText type="small" style={styles.categoryText}>
-            {getCategoryName(currentQuestion.category)}
+      {currentQuestion && (
+        <Animated.View
+          key={currentQuestion.id}
+          entering={FadeInRight.duration(300)}
+          exiting={FadeOutLeft.duration(200)}
+          style={styles.questionContainer}
+        >
+          <View style={[styles.categoryBadge, { backgroundColor: currentModule.color + '30' }]}>
+            <ThemedText type="small" style={{ color: currentModule.color }}>
+              {currentModule.nameAr}
+            </ThemedText>
+          </View>
+
+          <ThemedText type="h2" style={styles.questionText}>
+            {currentQuestion.question}
           </ThemedText>
-        </View>
 
-        <ThemedText type="h2" style={styles.questionText}>
-          {currentQuestion.question}
-        </ThemedText>
-
-        <View style={styles.optionsContainer}>
-          {currentQuestion.options.map((option) => (
-            <Pressable
-              key={option.id}
-              style={[
-                styles.optionButton,
-                {
-                  backgroundColor: theme.backgroundDefault,
-                  borderColor: selectedOption === option.id ? AppColors.primary : theme.border,
-                },
-                selectedOption === option.id && styles.optionButtonSelected,
-              ]}
-              onPress={() => handleSelectOption(option.id, option.score)}
-            >
-              <View
+          <View style={styles.optionsContainer}>
+            {currentQuestion.options.map((option: any) => (
+              <Pressable
+                key={option.id}
                 style={[
-                  styles.optionRadio,
-                  { borderColor: selectedOption === option.id ? AppColors.primary : theme.textSecondary },
-                  selectedOption === option.id && { backgroundColor: AppColors.primary },
+                  styles.optionButton,
+                  {
+                    backgroundColor: theme.backgroundDefault,
+                    borderColor: selectedOption === option.id ? currentModule.color : theme.border,
+                  },
+                  selectedOption === option.id && styles.optionButtonSelected,
                 ]}
+                onPress={() => handleSelectOption(option.id, option.score)}
               >
-                {selectedOption === option.id && (
-                  <Feather name="check" size={14} color="#FFFFFF" />
-                )}
-              </View>
-              <ThemedText type="body" style={styles.optionText}>
-                {option.text}
-              </ThemedText>
-            </Pressable>
-          ))}
-        </View>
-      </Animated.View>
+                <View
+                  style={[
+                    styles.optionRadio,
+                    { borderColor: selectedOption === option.id ? currentModule.color : theme.textSecondary },
+                    selectedOption === option.id && { backgroundColor: currentModule.color },
+                  ]}
+                >
+                  {selectedOption === option.id && (
+                    <Feather name="check" size={14} color="#FFFFFF" />
+                  )}
+                </View>
+                <ThemedText type="body" style={styles.optionText}>
+                  {option.text}
+                </ThemedText>
+              </Pressable>
+            ))}
+          </View>
+        </Animated.View>
+      )}
 
       <View style={[styles.footer, { paddingBottom: insets.bottom + Spacing.lg }]}>
         <ThemedText type="small" style={{ color: theme.textSecondary, textAlign: 'center' }}>
@@ -186,36 +198,6 @@ export default function AssessmentScreen({ navigation, route }: AssessmentScreen
       </View>
     </ThemedView>
   );
-}
-
-function getCategoryColor(category: string): string {
-  switch (category) {
-    case 'vocabulary':
-      return AppColors.secondary;
-    case 'comprehension':
-      return '#9B59B6';
-    case 'articulation':
-      return AppColors.primary;
-    case 'expression':
-      return AppColors.accent;
-    default:
-      return AppColors.primary;
-  }
-}
-
-function getCategoryName(category: string): string {
-  switch (category) {
-    case 'vocabulary':
-      return 'المفردات';
-    case 'comprehension':
-      return 'الفهم';
-    case 'articulation':
-      return 'النطق';
-    case 'expression':
-      return 'التعبير';
-    default:
-      return category;
-  }
 }
 
 const styles = StyleSheet.create({
@@ -230,45 +212,39 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.md,
   },
   backButton: {
-    width: 44,
-    height: 44,
-    alignItems: 'center',
-    justifyContent: 'center',
+    padding: Spacing.sm,
   },
   placeholder: {
-    width: 44,
+    width: 32,
   },
   progressContainer: {
-    paddingHorizontal: Spacing.xl,
+    paddingHorizontal: Spacing.lg,
     marginBottom: Spacing.xl,
   },
   progressBar: {
-    height: 8,
-    borderRadius: 4,
+    height: 4,
+    borderRadius: 2,
     overflow: 'hidden',
   },
   progressFill: {
     height: '100%',
-    borderRadius: 4,
+    borderRadius: 2,
   },
   questionContainer: {
     flex: 1,
     paddingHorizontal: Spacing.xl,
+    paddingVertical: Spacing.xl,
   },
   categoryBadge: {
-    alignSelf: 'flex-start',
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.xs,
     borderRadius: BorderRadius.full,
     marginBottom: Spacing.lg,
-  },
-  categoryText: {
-    color: '#FFFFFF',
-    fontWeight: '600',
+    alignSelf: 'flex-start',
   },
   questionText: {
-    textAlign: 'right',
     marginBottom: Spacing.xl,
+    lineHeight: 32,
   },
   optionsContainer: {
     gap: Spacing.md,
@@ -276,12 +252,17 @@ const styles = StyleSheet.create({
   optionButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: Spacing.lg,
-    borderRadius: BorderRadius.lg,
-    borderWidth: 2,
+    padding: Spacing.md,
+    borderRadius: BorderRadius.md,
+    borderWidth: 1.5,
+    gap: Spacing.md,
   },
   optionButtonSelected: {
-    backgroundColor: 'rgba(255, 107, 157, 0.1)',
+    elevation: 3,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
   },
   optionRadio: {
     width: 24,
@@ -290,14 +271,12 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
-    marginLeft: Spacing.md,
   },
   optionText: {
     flex: 1,
-    textAlign: 'right',
   },
   footer: {
     paddingHorizontal: Spacing.xl,
-    paddingTop: Spacing.md,
+    paddingTop: Spacing.lg,
   },
 });
