@@ -199,7 +199,7 @@ export default function MainHomeScreen() {
           </ThemedText>
 
           <Pressable
-            onPress={() => navigation.navigate('ResourceLibrary')}
+            onPress={() => navigation.navigate('ResourceLibrary', { libraryType: 'exercises' })}
             style={[styles.actionCard, { backgroundColor: theme.backgroundSecondary }]}
           >
             <View style={[styles.actionIcon, { backgroundColor: AppColors.secondary + '20' }]}>
@@ -213,7 +213,7 @@ export default function MainHomeScreen() {
           </Pressable>
 
           <Pressable
-            onPress={() => navigation.navigate('MainHome')}
+            onPress={() => navigation.navigate('Consultants')}
             style={[styles.actionCard, { backgroundColor: theme.backgroundSecondary, marginTop: Spacing.md }]}
           >
             <View style={[styles.actionIcon, { backgroundColor: AppColors.accent + '20' }]}>
