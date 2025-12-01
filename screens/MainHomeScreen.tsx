@@ -37,7 +37,7 @@ export default function MainHomeScreen() {
 
   const renderAssessmentModule = ({ item, index }: { item: any; index: number }) => (
     <Pressable
-      onPress={() => navigation.navigate('AssessmentSelection')}
+      onPress={() => navigation.navigate('AssessmentDashboard')}
       style={[
         styles.assessmentCard,
         {
