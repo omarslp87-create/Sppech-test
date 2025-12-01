@@ -1,71 +1,67 @@
 # نُطق - Speech Therapy App
 
 ## Overview
-نُطق (Nutq) is a comprehensive Arabic speech therapy mobile application built with Expo React Native. The app provides language assessment tools, personalized treatment plans, pictorial exercises for articulation therapy, and session booking with speech therapy consultants.
+نُطق (Nutq) is a comprehensive Arabic speech therapy mobile application built with Expo React Native. The app provides 8 clinical-grade standardized assessment modules, automated norm-based scoring, and personalized treatment plans for speech-language therapy.
 
-## Current State
-The app is fully functional with:
-- Complete authentication system (parent/adult user types)
-- Language assessment with 12 questions covering vocabulary, comprehension, articulation, and expression
-- Three therapy paths: Articulation, Language Delay, and Expression
-- Exercise system with all 28 Arabic letters and word examples
-- Consultant booking system with 3 sample consultants
-- Full RTL (Right-to-Left) Arabic layout support
+## Current State - COMPLETED SYSTEM
+The app is fully functional with clinical assessment infrastructure:
+- ✅ 8 Assessment modules (96 questions total, 12 per module) with clinical coverage
+- ✅ OWLS-II format image display (distinct images for each answer option)
+- ✅ Automated norm-based scoring (M=100, SD=15)
+- ✅ Automatic treatment plan generation with clinical pathways
+- ✅ Complete RTL Arabic interface
+
+## Implemented Assessments (12 items each)
+1. **Language Receptive** - Vocabulary, comprehension, spatial concepts
+2. **Language Expressive** - Single words, sentences, narration
+3. **Articulation** - Consonants, word positions, sound clarity
+4. **Phonology** - Sound patterns and organization
+5. **Fluency** - Speech smoothness and rhythm
+6. **Voice** - Pitch, loudness, vocal quality
+7. **Hearing** - Auditory processing and discrimination
+8. **Pragmatics** - Social communication and discourse
 
 ## Features
-1. **User Authentication**: Support for two user types - parents (managing children) and adults (self-treatment)
-2. **Language Assessment**: Comprehensive questionnaire to determine language age and developmental delays
-3. **Therapy Paths**: Personalized treatment paths based on assessment results
-4. **Exercises**: Pictorial exercises for articulation therapy (similar to "لثغة" app)
-5. **Consultant Booking**: Browse and book sessions with speech therapy specialists
-6. **Progress Tracking**: Track exercise completion and assessment history
+1. **Image-Based Assessment**: OWLS-II format with one distinct image per answer option
+2. **Clinical Scoring**: Norm-based standard scores, percentile ranks, severity categories
+3. **Automated Treatment Plans**: Personalized therapy pathways with phases and activities
+4. **Progress Tracking**: Exercise completion and assessment history
+5. **Full RTL Support**: Proper Arabic text direction and layout
 
 ## Project Architecture
 
-### Navigation
-- `navigation/RootNavigator.tsx` - Main navigation container with auth flow
-- `navigation/MainTabNavigator.tsx` - Bottom tab navigation (Home, Exercises, Consultants, Profile)
+### Assessment System
+- `data/assessmentQuestions.ts` - 96 clinical questions across 8 modules with image URLs
+- `utils/assessmentScoring.ts` - Norm-based scoring (M=100, SD=15)
+- `data/treatmentPlanGenerator.ts` - Automated treatment plan generator
+- `screens/AssessmentScreenWithImages.tsx` - Image-based assessment UI
+- `screens/AssessmentResultScreen.tsx` - Results with treatment plan display
 
-### Screens
-- `screens/WelcomeScreen.tsx` - Welcome/onboarding screen
-- `screens/AuthScreen.tsx` - Login/signup screen
-- `screens/AddChildScreen.tsx` - Add child profile
-- `screens/AssessmentScreen.tsx` - Language assessment questionnaire
-- `screens/AssessmentResultScreen.tsx` - Assessment results and recommendations
-- `screens/HomeScreen.tsx` - Main dashboard with progress
-- `screens/ExercisesScreen.tsx` - Exercise library by therapy path
-- `screens/ExerciseDetailScreen.tsx` - Individual exercise practice
-- `screens/ConsultantsScreen.tsx` - Consultant listings and sessions
-- `screens/ConsultantDetailScreen.tsx` - Consultant profile and booking
-- `screens/BookingScreen.tsx` - Session booking confirmation
-- `screens/ProfileScreen.tsx` - User profile and statistics
-- `screens/SettingsScreen.tsx` - App settings
-- `screens/ManageChildrenScreen.tsx` - Child profile management
+### Navigation & Screens
+- `navigation/RootNavigator.tsx` - Main navigation with auth flow
+- `navigation/MainTabNavigator.tsx` - Bottom tab navigation
 
-### Data
-- `types/index.ts` - TypeScript type definitions and Arabic letters data
-- `utils/storage.ts` - AsyncStorage utilities for data persistence
-- `data/assessmentQuestions.ts` - Assessment questions and scoring logic
-- `data/therapyPaths.ts` - Therapy paths, exercises, and consultant data
-- `contexts/AuthContext.tsx` - Authentication state management
-
-### Theme
+### Theme & Styling
 - `constants/theme.ts` - Colors, spacing, typography
   - Primary: #FF6B9D (Pink)
   - Secondary: #4ECDC4 (Teal)
   - Accent: #FFD93D (Yellow)
-  - Success: #6BCB77 (Green)
 
-## User Preferences
-- Full RTL (Right-to-Left) Arabic support throughout the app
-- No emojis in the application
-- iOS 26 liquid glass interface design principles
-- No drop shadows on cards/buttons except FAB component
+## Technical Notes
+- **Performance Optimization**: Reduced from 400 to 96 questions to ensure smooth performance
+- **Image Mapping**: All 96 questions have distinct clinical images
+- **Treatment Plans**: Generated with clinical severity categories (normal, below average, disordered)
+- **No Animations**: Professional, realistic content display as requested
 
-## Recent Changes
-- November 30, 2025: Initial implementation of complete speech therapy app
-  - Authentication system with parent/adult user types
-  - Language assessment with 12 questions
-  - Three therapy paths with exercises
-  - Consultant booking system
-  - Full RTL Arabic layout support
+## Design Principles
+- iOS 26 liquid glass interface design
+- No emojis in application
+- Professional clinical appearance
+- Complete RTL support for Arabic
+
+## Recent Updates (December 1, 2025)
+- Fixed image display in assessment options (OWLS-II format)
+- Integrated treatment plan generation and display
+- Added image URLs to all 96 assessment questions
+- Updated assessment result screen with full treatment plan visualization
+
