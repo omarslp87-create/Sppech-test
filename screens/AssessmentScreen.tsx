@@ -13,6 +13,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { storage, generateId } from '@/utils/storage';
 import { ASSESSMENT_MODULES } from '@/data/assessmentQuestions';
 import { scoreAssessment } from '@/data/assessmentScoringEngine';
+// This file kept for backward compatibility - routes to InteractiveAssessmentScreen
 import { Spacing, BorderRadius, AppColors } from '@/constants/theme';
 import type { AssessmentResult, AssessmentType } from '@/types';
 import type { RootStackParamList } from '@/navigation/RootNavigator';
