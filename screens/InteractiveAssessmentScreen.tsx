@@ -18,6 +18,7 @@ import { useTheme } from '@/hooks/useTheme';
 import { Colors, Spacing, Typography, BorderRadius } from '@/constants/theme';
 import { LANGUAGE_RECEPTIVE_QUESTIONS } from '@/data/arabicAssessmentQuestions';
 import { convertToStandardScore, getClinicalRecommendations, getScoreInterpretation } from '@/data/arabicScoringEngine';
+import { getImageSource } from '@/constants/assessmentImages';
 import type { AssessmentType } from '@/types';
 
 const { width } = Dimensions.get('window');
@@ -220,7 +221,7 @@ export default function InteractiveAssessmentScreen() {
           <Pressable
             style={[styles.button, { backgroundColor: colors.primary }]}
             onPress={() => {
-              navigation.navigate('TreatmentPlan' as any, {
+              (navigation as any).navigate('TreatmentPlan', {
                 childName: 'الطفل',
                 assessmentType: 'language_receptive',
                 standardScore: standardScore.standardScore,
@@ -293,30 +294,42 @@ export default function InteractiveAssessmentScreen() {
           </Text>
         </View>
 
-        {/* Answer Options - Picture Based Grid - Responsive */}
+        {/* Answer Options - Picture Based Grid - IMAGES INSIDE CARDS */}
         {currentQuestion.pictures && currentQuestion.pictures.length > 0 && (
-          <View style={[styles.pictureGridContainer, { width: '100%' }]}>
-            {currentQuestion.pictures.map((picture, idx) => (
-              <Pressable
-                key={`${currentQuestion.id}-${idx}`}
-                style={[styles.pictureOptionWrapper, { flex: 1, maxWidth: '50%' }]}
-                onPress={() => handleResponse(picture.isCorrect)}
-              >
-                <View style={[styles.pictureOptionCard, { borderColor: colors.primary, backgroundColor: colors.backgroundDefault }]}>
-                  <Image
-                    source={{ uri: picture.imageUrl.startsWith('http') ? picture.imageUrl : `http://localhost:3000${picture.imageUrl}` }}
-                    style={[styles.pictureImage, { width: '100%', height: undefined, aspectRatio: 1 }]}
-                    resizeMode="contain"
-                  />
-                  <View style={[styles.pictureLetterBadge, { backgroundColor: colors.primary }]}>
-                    <Text style={styles.pictureLetterText}>{String.fromCharCode(65 + idx)}</Text>
+          <View style={[styles.pictureGridContainer]}>
+            {currentQuestion.pictures.map((picture, idx) => {
+              const imageSource = getImageSource(picture.imageUrl);
+              return (
+                <Pressable
+                  key={`${currentQuestion.id}-${idx}`}
+                  style={styles.pictureOptionWrapper}
+                  onPress={() => handleResponse(picture.isCorrect)}
+                >
+                  {/* Picture Card with Image INSIDE */}
+                  <View style={[styles.pictureOptionCard, { borderColor: colors.primary, backgroundColor: colors.backgroundDefault }]}>
+                    {imageSource ? (
+                      <Image
+                        source={imageSource}
+                        style={styles.pictureImage}
+                        resizeMode="contain"
+                      />
+                    ) : (
+                      <View style={[styles.pictureImage, { backgroundColor: colors.border, justifyContent: 'center', alignItems: 'center' }]}>
+                        <Text style={{ color: colors.textSecondary }}>صورة</Text>
+                      </View>
+                    )}
+                    {/* Letter Badge OVERLAID on top */}
+                    <View style={[styles.pictureLetterBadge, { backgroundColor: colors.primary }]}>
+                      <Text style={styles.pictureLetterText}>{String.fromCharCode(65 + idx)}</Text>
+                    </View>
                   </View>
-                </View>
-                <Text style={[styles.pictureLabelText, { color: colors.text }]}>
-                  {picture.label}
-                </Text>
-              </Pressable>
-            ))}
+                  {/* Label BELOW card */}
+                  <Text style={[styles.pictureLabelText, { color: colors.text }]}>
+                    {picture.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
           </View>
         )}
 
@@ -444,10 +457,12 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: Spacing.md,
     marginVertical: Spacing.lg,
+    width: '100%',
   },
   pictureOptionWrapper: {
     width: '48%',
     alignItems: 'center',
+    marginBottom: Spacing.md,
   },
   pictureOptionCard: {
     width: '100%',
@@ -458,10 +473,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: Spacing.sm,
+    position: 'relative',
   },
   pictureImage: {
     width: '100%',
     height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   pictureLetterBadge: {
     position: 'absolute',
