@@ -261,7 +261,7 @@ export default function InteractiveAssessmentScreen() {
     >
       {/* Header */}
       <View style={styles.header}>
-        <Pressable onPress={() => navigation.goBack()}>
+        <Pressable onPress={() => (navigation as any).navigate('AssessmentSelection')}>
           <Feather name="arrow-left" size={24} color={colors.text} />
         </Pressable>
         <Text style={[styles.headerTitle, { color: colors.text }]}>التقييم التفاعلي</Text>

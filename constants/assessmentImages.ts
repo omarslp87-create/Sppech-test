@@ -52,10 +52,52 @@ export const ASSESSMENT_IMAGES = {
 
 // FOR WEB: Return the imageUrl string directly (works with Expo web)
 // FOR NATIVE: Use require() through ASSESSMENT_IMAGES if needed
+// For Expo web - return URI format that works with require()
 export function getImageSource(imageUrl: string | undefined) {
   if (!imageUrl) return null;
   
-  // For Expo web, return the URL string directly
-  // The Image component will fetch from public folder
-  return { uri: imageUrl };
+  // Extract filename from URL path
+  const filename = imageUrl.split('/').pop() || '';
+  
+  // Map filenames to required modules
+  const imageMap: { [key: string]: any } = {
+    'red_color_assessment.png': require('@/public/images/red_color_assessment.png'),
+    'blue_color_assessment.png': require('@/public/images/blue_color_assessment.png'),
+    'yellow_color_assessment.png': require('@/public/images/yellow_color_assessment.png'),
+    'green_color_assessment.png': require('@/public/images/green_color_assessment.png'),
+    'red_apple_single.png': require('@/public/images/red_apple_single.png'),
+    'yellow_banana_single.png': require('@/public/images/yellow_banana_single.png'),
+    'blue_bird_single.png': require('@/public/images/blue_bird_single.png'),
+    'green_leaf_single.png': require('@/public/images/green_leaf_single.png'),
+    'individual_wooden_chair.png': require('@/public/images/individual_wooden_chair.png'),
+    'individual_wooden_table.png': require('@/public/images/individual_wooden_table.png'),
+    'individual_bed.png': require('@/public/images/individual_bed.png'),
+    'individual_door.png': require('@/public/images/individual_door.png'),
+    'individual_hand.png': require('@/public/images/individual_hand.png'),
+    'individual_foot.png': require('@/public/images/individual_foot.png'),
+    'individual_head.png': require('@/public/images/individual_head.png'),
+    'individual_ear.png': require('@/public/images/individual_ear.png'),
+    'child_eating_action.png': require('@/public/images/child_eating_action.png'),
+    'child_drinking_action.png': require('@/public/images/child_drinking_action.png'),
+    'child_eating_food,_assessment_picture.png': require('@/public/images/child_eating_food,_assessment_picture.png'),
+    'boy_drinking_water,_assessment_picture.png': require('@/public/images/boy_drinking_water,_assessment_picture.png'),
+    'child_sleeping_in_bed,_assessment_picture.png': require('@/public/images/child_sleeping_in_bed,_assessment_picture.png'),
+    'child_running_fast,_assessment_picture.png': require('@/public/images/child_running_fast,_assessment_picture.png'),
+    'ball_rolling_motion,_assessment_picture.png': require('@/public/images/ball_rolling_motion,_assessment_picture.png'),
+    'cat_chasing_mouse_action_scene.png': require('@/public/images/cat_chasing_mouse_action_scene.png'),
+    'brown_dog_sitting,_clinical_picture.png': require('@/public/images/brown_dog_sitting,_clinical_picture.png'),
+    'colorful_fish_swimming,_assessment_picture.png': require('@/public/images/colorful_fish_swimming,_assessment_picture.png'),
+    'blue_bird_flying,_clinical_picture.png': require('@/public/images/blue_bird_flying,_clinical_picture.png'),
+    'dog_for_speech_assessment_card.png': require('@/public/images/dog_for_speech_assessment_card.png'),
+    'cat_for_speech_assessment_card.png': require('@/public/images/cat_for_speech_assessment_card.png'),
+    'bird_for_speech_assessment_card.png': require('@/public/images/bird_for_speech_assessment_card.png'),
+    'fish_for_speech_assessment_card.png': require('@/public/images/fish_for_speech_assessment_card.png'),
+    'action_verbs_for_assessment.png': require('@/public/images/action_verbs_for_assessment.png'),
+    'clothing_for_assessment.png': require('@/public/images/clothing_for_assessment.png'),
+    'animals_set_2_for_assessment.png': require('@/public/images/animals_set_2_for_assessment.png'),
+    'fruits_for_assessment.png': require('@/public/images/fruits_for_assessment.png'),
+  };
+  
+  return imageMap[filename] || null;
+};
 }
