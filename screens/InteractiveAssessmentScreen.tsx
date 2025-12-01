@@ -293,20 +293,20 @@ export default function InteractiveAssessmentScreen() {
           </Text>
         </View>
 
-        {/* Answer Options - Picture Based Grid */}
+        {/* Answer Options - Picture Based Grid - Responsive */}
         {currentQuestion.pictures && currentQuestion.pictures.length > 0 && (
-          <View style={styles.pictureGridContainer}>
+          <View style={[styles.pictureGridContainer, { width: '100%' }]}>
             {currentQuestion.pictures.map((picture, idx) => (
               <Pressable
                 key={`${currentQuestion.id}-${idx}`}
-                style={styles.pictureOptionWrapper}
+                style={[styles.pictureOptionWrapper, { flex: 1, maxWidth: '50%' }]}
                 onPress={() => handleResponse(picture.isCorrect)}
               >
                 <View style={[styles.pictureOptionCard, { borderColor: colors.primary, backgroundColor: colors.backgroundDefault }]}>
                   <Image
-                    source={{ uri: picture.imageUrl }}
-                    style={styles.pictureImage}
-                    resizeMode="cover"
+                    source={{ uri: picture.imageUrl.startsWith('http') ? picture.imageUrl : `http://localhost:3000${picture.imageUrl}` }}
+                    style={[styles.pictureImage, { width: '100%', height: undefined, aspectRatio: 1 }]}
+                    resizeMode="contain"
                   />
                   <View style={[styles.pictureLetterBadge, { backgroundColor: colors.primary }]}>
                     <Text style={styles.pictureLetterText}>{String.fromCharCode(65 + idx)}</Text>
