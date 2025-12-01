@@ -17,19 +17,18 @@ export interface InteractiveTask {
   taskNumber: number;
   assessmentType: AssessmentType;
   type: 'listening_comprehension' | 'oral_expression' | 'reading_comprehension' | 'written_expression';
-  stimulus: string; // What examiner says/shows
+  stimulus: string;
   linguisticStructure: LinguisticStructure;
-  difficulty: number; // 1-10 scale for adaptive testing
-  pictures: PictureOption[]; // 4 pictures for LC, visual prompt for OE
-  responseType: 'point' | 'verbal' | 'written'; // How child responds
-  scoringRules: string; // Manual scoring guidance
-  acceptableResponses?: string[]; // For OE - multiple correct responses
-  ageRange?: string; // Recommended age
+  difficulty: number;
+  pictures: PictureOption[];
+  responseType: 'point' | 'verbal' | 'written';
+  scoringRules: string;
+  acceptableResponses?: string[];
+  ageRange?: string;
 }
 
-// LISTENING COMPREHENSION - Picture-based tasks
+// LISTENING COMPREHENSION - Picture-based tasks with REAL clinical pictures
 export const LISTENING_COMPREHENSION_TASKS: InteractiveTask[] = [
-  // Easy items (age 3-4)
   {
     id: 'lc_001',
     taskNumber: 1,
@@ -39,10 +38,10 @@ export const LISTENING_COMPREHENSION_TASKS: InteractiveTask[] = [
     linguisticStructure: 'lexical_semantic',
     difficulty: 1,
     pictures: [
-      { id: 'dog', imageUrl: 'https://via.placeholder.com/120?text=Dog', label: 'Dog', isCorrect: true },
-      { id: 'cat', imageUrl: 'https://via.placeholder.com/120?text=Cat', label: 'Cat', isCorrect: false },
-      { id: 'bird', imageUrl: 'https://via.placeholder.com/120?text=Bird', label: 'Bird', isCorrect: false },
-      { id: 'fish', imageUrl: 'https://via.placeholder.com/120?text=Fish', label: 'Fish', isCorrect: false },
+      { id: 'dog', imageUrl: 'attached_assets/generated_images/brown_dog_sitting,_clinical_picture.png', label: 'Dog', isCorrect: true },
+      { id: 'cat', imageUrl: 'attached_assets/generated_images/gray_cat_sitting,_assessment_picture.png', label: 'Cat', isCorrect: false },
+      { id: 'bird', imageUrl: 'attached_assets/generated_images/blue_bird_flying,_clinical_picture.png', label: 'Bird', isCorrect: false },
+      { id: 'fish', imageUrl: 'attached_assets/generated_images/colorful_fish_swimming,_assessment_picture.png', label: 'Fish', isCorrect: false },
     ],
     responseType: 'point',
     scoringRules: 'Child must point to correct picture within 5 seconds. Accept any clear indication.',
@@ -57,17 +56,16 @@ export const LISTENING_COMPREHENSION_TASKS: InteractiveTask[] = [
     linguisticStructure: 'lexical_semantic',
     difficulty: 2,
     pictures: [
-      { id: 'drink1', imageUrl: 'https://via.placeholder.com/120?text=Child+Drinking', label: 'Child drinking', isCorrect: true },
-      { id: 'eat', imageUrl: 'https://via.placeholder.com/120?text=Eating', label: 'Eating', isCorrect: false },
-      { id: 'sleep', imageUrl: 'https://via.placeholder.com/120?text=Sleeping', label: 'Sleeping', isCorrect: false },
-      { id: 'run', imageUrl: 'https://via.placeholder.com/120?text=Running', label: 'Running', isCorrect: false },
+      { id: 'drink1', imageUrl: 'attached_assets/generated_images/boy_drinking_water,_assessment_picture.png', label: 'Child drinking', isCorrect: true },
+      { id: 'eat', imageUrl: 'attached_assets/generated_images/child_eating_food,_assessment_picture.png', label: 'Eating', isCorrect: false },
+      { id: 'sleep', imageUrl: 'attached_assets/generated_images/child_sleeping_in_bed,_assessment_picture.png', label: 'Sleeping', isCorrect: false },
+      { id: 'run', imageUrl: 'attached_assets/generated_images/child_running_fast,_assessment_picture.png', label: 'Running', isCorrect: false },
     ],
     responseType: 'point',
     scoringRules: 'Receptive action verb comprehension. Credit correct response.',
     ageRange: '4-5 years',
   },
   
-  // Moderate items (age 5-6) - Grammatical morphemes
   {
     id: 'lc_003',
     taskNumber: 3,
@@ -77,17 +75,16 @@ export const LISTENING_COMPREHENSION_TASKS: InteractiveTask[] = [
     linguisticStructure: 'syntactic',
     difficulty: 5,
     pictures: [
-      { id: 'girls_run', imageUrl: 'https://via.placeholder.com/120?text=2+Girls+Running', label: 'Two girls running', isCorrect: true },
-      { id: 'girl_run', imageUrl: 'https://via.placeholder.com/120?text=1+Girl+Running', label: 'One girl running', isCorrect: false },
-      { id: 'girls_walk', imageUrl: 'https://via.placeholder.com/120?text=Girls+Walking', label: 'Girls walking', isCorrect: false },
-      { id: 'boys_run', imageUrl: 'https://via.placeholder.com/120?text=Boys+Running', label: 'Boys running', isCorrect: false },
+      { id: 'girls_run', imageUrl: 'attached_assets/generated_images/two_girls_running_together,_assessment.png', label: 'Two girls running', isCorrect: true },
+      { id: 'girl_run', imageUrl: 'attached_assets/generated_images/one_girl_running,_assessment_picture.png', label: 'One girl running', isCorrect: false },
+      { id: 'girls_walk', imageUrl: 'attached_assets/generated_images/girls_walking_together,_assessment.png', label: 'Girls walking', isCorrect: false },
+      { id: 'boys_run', imageUrl: 'attached_assets/generated_images/two_boys_running_together,_assessment.png', label: 'Boys running', isCorrect: false },
     ],
     responseType: 'point',
     scoringRules: 'Test plural comprehension and present progressive verb form.',
     ageRange: '5-6 years',
   },
 
-  // Difficult items (age 7-8) - Figurative language
   {
     id: 'lc_004',
     taskNumber: 4,
@@ -97,10 +94,10 @@ export const LISTENING_COMPREHENSION_TASKS: InteractiveTask[] = [
     linguisticStructure: 'supralinguistic',
     difficulty: 8,
     pictures: [
-      { id: 'bright_smart', imageUrl: 'https://via.placeholder.com/120?text=Smart+Student', label: 'Smart student', isCorrect: true },
-      { id: 'bright_light', imageUrl: 'https://via.placeholder.com/120?text=Bright+Light', label: 'Bright light', isCorrect: false },
-      { id: 'bright_smile', imageUrl: 'https://via.placeholder.com/120?text=Bright+Smile', label: 'Bright smile', isCorrect: false },
-      { id: 'confused', imageUrl: 'https://via.placeholder.com/120?text=Confused', label: 'Confused student', isCorrect: false },
+      { id: 'bright_smart', imageUrl: 'attached_assets/generated_images/smart_student_studying,_assessment.png', label: 'Smart student', isCorrect: true },
+      { id: 'bright_light', imageUrl: 'attached_assets/generated_images/bright_glowing_light_bulb,_assessment.png', label: 'Bright light', isCorrect: false },
+      { id: 'bright_smile', imageUrl: 'attached_assets/generated_images/person_with_bright_smile,_assessment.png', label: 'Bright smile', isCorrect: false },
+      { id: 'confused', imageUrl: 'attached_assets/generated_images/confused_person_with_question_mark.png', label: 'Confused student', isCorrect: false },
     ],
     responseType: 'point',
     scoringRules: 'Assess understanding of figurative language (metaphor). "Bright" used to mean intelligent.',
@@ -108,7 +105,7 @@ export const LISTENING_COMPREHENSION_TASKS: InteractiveTask[] = [
   },
 ];
 
-// ORAL EXPRESSION - Child generates language
+// ORAL EXPRESSION - Child generates language with clinical pictures
 export const ORAL_EXPRESSION_TASKS: InteractiveTask[] = [
   {
     id: 'oe_001',
@@ -119,7 +116,7 @@ export const ORAL_EXPRESSION_TASKS: InteractiveTask[] = [
     linguisticStructure: 'syntactic',
     difficulty: 2,
     pictures: [
-      { id: 'rolling_pic', imageUrl: 'https://via.placeholder.com/200?text=Ball+Rolling', label: 'Visual prompt', isCorrect: true },
+      { id: 'rolling_pic', imageUrl: 'attached_assets/generated_images/ball_rolling_motion,_assessment_picture.png', label: 'Visual prompt', isCorrect: true },
     ],
     responseType: 'verbal',
     scoringRules: 'Accept: "rolling", "rolling down", "going". Do not accept: "ball", "move".',
@@ -135,8 +132,8 @@ export const ORAL_EXPRESSION_TASKS: InteractiveTask[] = [
     linguisticStructure: 'pragmatic',
     difficulty: 3,
     pictures: [
-      { id: 'boy_pic', imageUrl: 'https://via.placeholder.com/100?text=Boy', label: 'Boy' },
-      { id: 'girl_pic', imageUrl: 'https://via.placeholder.com/100?text=Girl', label: 'Girl' },
+      { id: 'boy_pic', imageUrl: 'attached_assets/generated_images/young_boy_smiling,_assessment_picture.png', label: 'Boy', isCorrect: true },
+      { id: 'girl_pic', imageUrl: 'attached_assets/generated_images/young_girl_smiling,_assessment_picture.png', label: 'Girl', isCorrect: true },
     ],
     responseType: 'verbal',
     scoringRules: 'Score: Boy/Girl answers = 2 points each. Pronoun reference and gender understanding.',
@@ -152,7 +149,7 @@ export const ORAL_EXPRESSION_TASKS: InteractiveTask[] = [
     linguisticStructure: 'supralinguistic',
     difficulty: 7,
     pictures: [
-      { id: 'action_pic', imageUrl: 'https://via.placeholder.com/200?text=Cat+Chasing+Mouse', label: 'Action scene', isCorrect: true },
+      { id: 'action_pic', imageUrl: 'attached_assets/generated_images/cat_chasing_mouse_action_scene.png', label: 'Action scene', isCorrect: true },
     ],
     responseType: 'verbal',
     scoringRules: 'Narrative ability. Score sentence complexity, use of multiple clauses, and descriptive detail. 0-3 points.',
@@ -178,9 +175,6 @@ export interface ItemResponse {
 }
 
 export function calculateBasalCeiling(responses: ItemResponse[], tasks: InteractiveTask[]): BasalCeiling {
-  // Basal: 5 consecutive correct responses
-  // Ceiling: 5 consecutive incorrect responses
-  
   let basalStart = -1;
   let ceilingEnd = -1;
   let consecutiveCorrect = 0;
@@ -191,13 +185,13 @@ export function calculateBasalCeiling(responses: ItemResponse[], tasks: Interact
       consecutiveCorrect++;
       consecutiveIncorrect = 0;
       if (consecutiveCorrect === 5 && basalStart === -1) {
-        basalStart = i - 4; // First of 5 correct
+        basalStart = i - 4;
       }
     } else {
       consecutiveIncorrect++;
       consecutiveCorrect = 0;
       if (consecutiveIncorrect === 5 && ceilingEnd === -1) {
-        ceilingEnd = i; // Last of 5 incorrect
+        ceilingEnd = i;
       }
     }
   }
@@ -211,13 +205,11 @@ export function calculateBasalCeiling(responses: ItemResponse[], tasks: Interact
   };
 }
 
-// Calculate raw score between basal and ceiling
 export function calculateRawScore(responses: ItemResponse[], basalCeiling: BasalCeiling): number {
   if (!basalCeiling.basalAchieved || basalCeiling.ceilingEnd === -1) {
     return responses.filter(r => r.isCorrect).length;
   }
 
-  // Score items from basal to ceiling
   let score = 0;
   for (let i = basalCeiling.basalStart; i <= basalCeiling.ceilingEnd; i++) {
     if (i >= 0 && i < responses.length && responses[i].isCorrect) {
@@ -227,7 +219,6 @@ export function calculateRawScore(responses: ItemResponse[], basalCeiling: Basal
   return score;
 }
 
-// Item analysis by linguistic structure
 export function analyzeByLinguisticStructure(responses: ItemResponse[]): {
   structure: LinguisticStructure;
   correct: number;
@@ -256,7 +247,6 @@ export function analyzeByLinguisticStructure(responses: ItemResponse[]): {
   }));
 }
 
-// Generate clinical recommendations from item analysis
 export function generateItemAnalysisRecommendations(analysis: ReturnType<typeof analyzeByLinguisticStructure>): string {
   let recommendations = '';
 

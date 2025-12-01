@@ -9,7 +9,7 @@ import WelcomeScreen from '@/screens/WelcomeScreen';
 import AuthScreen from '@/screens/AuthScreen';
 import AddChildScreen from '@/screens/AddChildScreen';
 import AssessmentSelectionScreen from '@/screens/AssessmentSelectionScreen';
-import AssessmentScreen from '@/screens/AssessmentScreen';
+import InteractiveAssessmentScreen from '@/screens/InteractiveAssessmentScreen';
 import AssessmentResultScreen from '@/screens/AssessmentResultScreen';
 import MainTabNavigator from '@/navigation/MainTabNavigator';
 import ExerciseDetailScreen from '@/screens/ExerciseDetailScreen';
@@ -68,7 +68,7 @@ export default function RootNavigator() {
       ) : needsAssessment ? (
         <>
           <Stack.Screen name="AssessmentSelection" component={AssessmentSelectionScreen} />
-          <Stack.Screen name="Assessment" component={AssessmentScreen} />
+          <Stack.Screen name="Assessment" component={InteractiveAssessmentScreen} />
           <Stack.Screen name="AssessmentResult" component={AssessmentResultScreen} />
         </>
       ) : (
@@ -123,7 +123,7 @@ export default function RootNavigator() {
           />
           <Stack.Screen 
             name="Assessment" 
-            component={AssessmentScreen}
+            component={InteractiveAssessmentScreen}
             options={{ animation: 'slide_from_bottom' }}
           />
           <Stack.Screen 
