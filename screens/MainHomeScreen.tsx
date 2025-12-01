@@ -213,7 +213,7 @@ export default function MainHomeScreen() {
           </Pressable>
 
           <Pressable
-            onPress={() => navigation.navigate('Home')}
+            onPress={() => navigation.navigate('MainHome')}
             style={[styles.actionCard, { backgroundColor: theme.backgroundSecondary, marginTop: Spacing.md }]}
           >
             <View style={[styles.actionIcon, { backgroundColor: AppColors.accent + '20' }]}>

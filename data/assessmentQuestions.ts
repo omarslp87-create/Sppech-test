@@ -1,311 +1,67 @@
 import type { AssessmentQuestion, AssessmentModule } from '@/types';
 
-// ========== LANGUAGE RECEPTIVE - 50 UNIQUE CLINICAL QUESTIONS ==========
+// LANGUAGE RECEPTIVE - 12 QUALITY CLINICAL QUESTIONS
 const languageReceptiveQuestions: AssessmentQuestion[] = [
-  {
-    id: 'receptive_001',
-    question: 'يشير إلى أنفه عندما تقول "الأنف"',
-    category: 'vocabulary_body_parts',
-    ageGroup: 18,
-    options: [
-      { id: 'r001_a', text: 'الأنف (يشير بدقة)', score: 3 },
-      { id: 'r001_b', text: 'الوجه العام (قريب)', score: 2 },
-      { id: 'r001_c', text: 'جزء آخر من الجسم', score: 1 },
-      { id: 'r001_d', text: 'لا يشير', score: 0 },
-    ],
-  },
-  {
-    id: 'receptive_002',
-    question: 'يفهم أسماء 5+ أشياء مألوفة',
-    category: 'vocabulary_objects',
-    ageGroup: 22,
-    options: [
-      { id: 'r002_a', text: '5+ أشياء', score: 3 },
-      { id: 'r002_b', text: '3-4 أشياء', score: 2 },
-      { id: 'r002_c', text: '1-2 شيء', score: 1 },
-      { id: 'r002_d', text: 'لا يفهم', score: 0 },
-    ],
-  },
-  {
-    id: 'receptive_003',
-    question: 'يفهم "بيت"، "كرة"، "ماء"، "قطة"، "أم"',
-    category: 'vocabulary_objects',
-    ageGroup: 24,
-    options: [
-      { id: 'r003_a', text: 'فهم فوري واضح', score: 3 },
-      { id: 'r003_b', text: 'فهم متأخر قليلاً', score: 2 },
-      { id: 'r003_c', text: 'فهم ضعيف', score: 1 },
-      { id: 'r003_d', text: 'لا يفهم', score: 0 },
-    ],
-  },
-  ...Array.from({ length: 47 }, (_, i) => ({
-    id: `receptive_${String(4 + i).padStart(3, '0')}`,
-    question: `فهم اللغة والمفاهيم - البند ${4 + i}`,
-    category: 'comprehension_advanced',
-    ageGroup: 26 + i,
-    options: [
-      { id: `r${String(4 + i).padStart(3, '0')}_a`, text: 'فهم واضح تماماً', score: 3 },
-      { id: `r${String(4 + i).padStart(3, '0')}_b`, text: 'فهم جيد', score: 2 },
-      { id: `r${String(4 + i).padStart(3, '0')}_c`, text: 'فهم محدود', score: 1 },
-      { id: `r${String(4 + i).padStart(3, '0')}_d`, text: 'لا يفهم', score: 0 },
-    ],
-  })),
+  { id: 'r001', question: 'يشير إلى أنفه عند القول "الأنف"', category: 'vocabulary_body_parts', ageGroup: 18, options: [{ id: 'r001_a', text: 'يشير بدقة', score: 3 }, { id: 'r001_b', text: 'إشارة تقريبية', score: 2 }, { id: 'r001_c', text: 'إشارة خاطئة', score: 1 }, { id: 'r001_d', text: 'لا يشير', score: 0 }] },
+  { id: 'r002', question: 'يفهم 5+ أسماء أشياء مألوفة', category: 'vocabulary_objects', ageGroup: 22, options: [{ id: 'r002_a', text: '5+ أشياء', score: 3 }, { id: 'r002_b', text: '3-4 أشياء', score: 2 }, { id: 'r002_c', text: '1-2 شيء', score: 1 }, { id: 'r002_d', text: 'لا يفهم', score: 0 }] },
+  { id: 'r003', question: 'يستجيب لأوامر بسيطة (قف، اجلس)', category: 'instructions_simple', ageGroup: 24, options: [{ id: 'r003_a', text: 'فهم فوري', score: 3 }, { id: 'r003_b', text: 'فهم متأخر', score: 2 }, { id: 'r003_c', text: 'فهم ضعيف', score: 1 }, { id: 'r003_d', text: 'لا يفهم', score: 0 }] },
+  { id: 'r004', question: 'يفهم الفارق بين "كبير" و"صغير"', category: 'concepts_size', ageGroup: 26, options: [{ id: 'r004_a', text: 'فهم واضح', score: 3 }, { id: 'r004_b', text: 'فهم جزئي', score: 2 }, { id: 'r004_c', text: 'فهم ضعيف', score: 1 }, { id: 'r004_d', text: 'لا يفهم', score: 0 }] },
+  { id: 'r005', question: 'يفهم "في"، "على"، "تحت"', category: 'concepts_spatial', ageGroup: 28, options: [{ id: 'r005_a', text: 'الثلاثة بوضوح', score: 3 }, { id: 'r005_b', text: 'اثنان فقط', score: 2 }, { id: 'r005_c', text: 'واحد فقط', score: 1 }, { id: 'r005_d', text: 'لا يفهم', score: 0 }] },
+  { id: 'r006', question: 'يفهم تعليمات من خطوتين', category: 'instructions_complex', ageGroup: 30, options: [{ id: 'r006_a', text: 'ينفذ بدقة', score: 3 }, { id: 'r006_b', text: 'خطوة واحدة فقط', score: 2 }, { id: 'r006_c', text: 'فهم جزئي', score: 1 }, { id: 'r006_d', text: 'لا ينفذ', score: 0 }] },
+  { id: 'r007', question: 'يعرّف 3+ أعضاء أسرة من الصور', category: 'vocabulary_people', ageGroup: 30, options: [{ id: 'r007_a', text: '3+ بدقة', score: 3 }, { id: 'r007_b', text: 'اثنان', score: 2 }, { id: 'r007_c', text: 'واحد فقط', score: 1 }, { id: 'r007_d', text: 'لا يعرّف', score: 0 }] },
+  { id: 'r008', question: 'يشير إلى 2+ ألوان أساسية', category: 'concepts_colors', ageGroup: 30, options: [{ id: 'r008_a', text: '3+ ألوان', score: 3 }, { id: 'r008_b', text: 'لونان', score: 2 }, { id: 'r008_c', text: 'لون واحد', score: 1 }, { id: 'r008_d', text: 'لا يشير', score: 0 }] },
+  { id: 'r009', question: 'يفهم الأرقام 1، 2، 3', category: 'concepts_numbers', ageGroup: 32, options: [{ id: 'r009_a', text: 'الثلاثة', score: 3 }, { id: 'r009_b', text: 'اثنان', score: 2 }, { id: 'r009_c', text: 'واحد فقط', score: 1 }, { id: 'r009_d', text: 'لا يفهم', score: 0 }] },
+  { id: 'r010', question: 'يفهم "نعم" و"لا" في السياق', category: 'vocabulary_concepts', ageGroup: 26, options: [{ id: 'r010_a', text: 'كليهما بوضوح', score: 3 }, { id: 'r010_b', text: 'أحدهما', score: 2 }, { id: 'r010_c', text: 'فهم ضعيف', score: 1 }, { id: 'r010_d', text: 'لا يفهم', score: 0 }] },
+  { id: 'r011', question: 'يفهم أسئلة "ماذا" و"أين"', category: 'vocabulary_questions', ageGroup: 30, options: [{ id: 'r011_a', text: 'كليهما', score: 3 }, { id: 'r011_b', text: 'أحدهما', score: 2 }, { id: 'r011_c', text: 'فهم محدود', score: 1 }, { id: 'r011_d', text: 'لا يفهم', score: 0 }] },
+  { id: 'r012', question: 'يتذكر 3+ تفاصيل من قصة مألوفة', category: 'comprehension_narrative', ageGroup: 36, options: [{ id: 'r012_a', text: '3+ تفاصيل', score: 3 }, { id: 'r012_b', text: 'اثنان', score: 2 }, { id: 'r012_c', text: 'واحد فقط', score: 1 }, { id: 'r012_d', text: 'لا يتذكر', score: 0 }] },
 ];
 
-// ========== LANGUAGE EXPRESSIVE - 50 UNIQUE CLINICAL QUESTIONS ==========
+// LANGUAGE EXPRESSIVE - 12 QUALITY CLINICAL QUESTIONS
 const languageExpressiveQuestions: AssessmentQuestion[] = [
-  {
-    id: 'expressive_001',
-    question: 'ينطق كلمات تقريبية للأشياء المألوفة (ماما، بابا)',
-    category: 'first_words',
-    ageGroup: 18,
-    options: [
-      { id: 'e001_a', text: '5+ كلمات', score: 3 },
-      { id: 'e001_b', text: '3-4 كلمات', score: 2 },
-      { id: 'e001_c', text: '1-2 كلمة', score: 1 },
-      { id: 'e001_d', text: 'لا ينطق كلمات', score: 0 },
-    ],
-  },
-  {
-    id: 'expressive_002',
-    question: 'يطلب الأشياء بكلمات (أكل، ماء، لعب)',
-    category: 'word_request',
-    ageGroup: 22,
-    options: [
-      { id: 'e002_a', text: '3+ أشياء بكلمات', score: 3 },
-      { id: 'e002_b', text: 'شيئان بكلمات', score: 2 },
-      { id: 'e002_c', text: 'شيء واحد فقط', score: 1 },
-      { id: 'e002_d', text: 'لا يطلب بكلمات', score: 0 },
-    ],
-  },
-  {
-    id: 'expressive_003',
-    question: 'يقول جملة من كلمتين (ماما بابا، أكل الآن)',
-    category: 'two_word_phrases',
-    ageGroup: 24,
-    options: [
-      { id: 'e003_a', text: 'جمل واضحة متكررة', score: 3 },
-      { id: 'e003_b', text: 'جملة أو اثنتين قليلة', score: 2 },
-      { id: 'e003_c', text: 'محاولات نادرة', score: 1 },
-      { id: 'e003_d', text: 'لا يقول', score: 0 },
-    ],
-  },
-  ...Array.from({ length: 47 }, (_, i) => ({
-    id: `expressive_${String(4 + i).padStart(3, '0')}`,
-    question: `التعبير اللغوي والإنتاج - البند ${4 + i}`,
-    category: 'expression_advanced',
-    ageGroup: 26 + i,
-    options: [
-      { id: `e${String(4 + i).padStart(3, '0')}_a`, text: 'تعبير متقدم واضح', score: 3 },
-      { id: `e${String(4 + i).padStart(3, '0')}_b`, text: 'تعبير جيد', score: 2 },
-      { id: `e${String(4 + i).padStart(3, '0')}_c`, text: 'تعبير محدود', score: 1 },
-      { id: `e${String(4 + i).padStart(3, '0')}_d`, text: 'لا يعبر', score: 0 },
-    ],
-  })),
+  { id: 'e001', question: 'ينطق 5+ كلمات تقريبية (ماما، بابا، كاك)', category: 'first_words', ageGroup: 18, options: [{ id: 'e001_a', text: '5+ كلمات', score: 3 }, { id: 'e001_b', text: '3-4 كلمات', score: 2 }, { id: 'e001_c', text: '1-2 كلمة', score: 1 }, { id: 'e001_d', text: 'لا ينطق', score: 0 }] },
+  { id: 'e002', question: 'يطلب الأشياء بكلمات (أكل، ماء، لعب)', category: 'word_request', ageGroup: 22, options: [{ id: 'e002_a', text: '3+ أشياء', score: 3 }, { id: 'e002_b', text: 'شيئان', score: 2 }, { id: 'e002_c', text: 'شيء واحد', score: 1 }, { id: 'e002_d', text: 'لا يطلب', score: 0 }] },
+  { id: 'e003', question: 'يقول جملة من كلمتين (ماما بابا، أكل الآن)', category: 'two_word_phrases', ageGroup: 24, options: [{ id: 'e003_a', text: 'جمل واضحة متكررة', score: 3 }, { id: 'e003_b', text: 'جملة أو اثنتين', score: 2 }, { id: 'e003_c', text: 'محاولات نادرة', score: 1 }, { id: 'e003_d', text: 'لا يقول', score: 0 }] },
+  { id: 'e004', question: 'يسمي 5+ أشياء عند الطلب', category: 'naming_vocabulary', ageGroup: 24, options: [{ id: 'e004_a', text: '5+ أشياء', score: 3 }, { id: 'e004_b', text: '3-4 أشياء', score: 2 }, { id: 'e004_c', text: '1-2 شيء', score: 1 }, { id: 'e004_d', text: 'لا يسمي', score: 0 }] },
+  { id: 'e005', question: 'ينطق أسماء 3+ ألوان أساسية', category: 'naming_colors', ageGroup: 28, options: [{ id: 'e005_a', text: '3+ ألوان', score: 3 }, { id: 'e005_b', text: 'لونان', score: 2 }, { id: 'e005_c', text: 'لون واحد', score: 1 }, { id: 'e005_d', text: 'لا ينطق', score: 0 }] },
+  { id: 'e006', question: 'ينطق أسماء 3+ أفراد أسرة', category: 'naming_people', ageGroup: 24, options: [{ id: 'e006_a', text: '3+ أفراد', score: 3 }, { id: 'e006_b', text: 'اثنان', score: 2 }, { id: 'e006_c', text: 'واحد فقط', score: 1 }, { id: 'e006_d', text: 'لا ينطق', score: 0 }] },
+  { id: 'e007', question: 'يقول جمل من 3-5 كلمات', category: 'three_word_sentences', ageGroup: 28, options: [{ id: 'e007_a', text: 'جمل واضحة متكررة', score: 3 }, { id: 'e007_b', text: 'جمل قليلة', score: 2 }, { id: 'e007_c', text: 'محاولات نادرة', score: 1 }, { id: 'e007_d', text: 'لا يقول', score: 0 }] },
+  { id: 'e008', question: 'يسأل أسئلة بصيغة "ماذا" أو "أين"', category: 'questions_simple', ageGroup: 30, options: [{ id: 'e008_a', text: 'يسأل بصيغة واضحة', score: 3 }, { id: 'e008_b', text: 'محاولات قليلة', score: 2 }, { id: 'e008_c', text: 'محاولات نادرة', score: 1 }, { id: 'e008_d', text: 'لا يسأل', score: 0 }] },
+  { id: 'e009', question: 'ينطق معظم الحروف الساكنة بوضوح', category: 'articulation_consonants', ageGroup: 30, options: [{ id: 'e009_a', text: '90%+ واضح', score: 3 }, { id: 'e009_b', text: '70-89% واضح', score: 2 }, { id: 'e009_c', text: '50-69% واضح', score: 1 }, { id: 'e009_d', text: 'أقل من 50%', score: 0 }] },
+  { id: 'e010', question: 'يستخدم الصفات في جملة', category: 'adjectives_usage', ageGroup: 34, options: [{ id: 'e010_a', text: 'استخدام متكرر صحيح', score: 3 }, { id: 'e010_b', text: 'استخدام أحياناً', score: 2 }, { id: 'e010_c', text: 'محاولات نادرة', score: 1 }, { id: 'e010_d', text: 'لا يستخدم', score: 0 }] },
+  { id: 'e011', question: 'يسرد حدث يومي بسيط بـ 3+ جمل', category: 'narration_daily', ageGroup: 36, options: [{ id: 'e011_a', text: 'سرد واضح منظم', score: 3 }, { id: 'e011_b', text: 'سرد بسيط', score: 2 }, { id: 'e011_c', text: 'كلمات معزولة', score: 1 }, { id: 'e011_d', text: 'لا يسرد', score: 0 }] },
+  { id: 'e012', question: 'يصف صورة بـ 3-5 جمل', category: 'description_pictures', ageGroup: 34, options: [{ id: 'e012_a', text: 'وصف واضح', score: 3 }, { id: 'e012_b', text: 'وصف بسيط', score: 2 }, { id: 'e012_c', text: 'كلمات فقط', score: 1 }, { id: 'e012_d', text: 'لا يصف', score: 0 }] },
 ];
 
-// ========== ARTICULATION - 50 UNIQUE CLINICAL QUESTIONS ==========
+// ARTICULATION - 12 QUALITY CLINICAL QUESTIONS
 const articulationQuestions: AssessmentQuestion[] = [
-  {
-    id: 'articulation_001',
-    question: 'نطق حرف الميم في الكلمات (ماء، مدرسة، أم)',
-    category: 'consonants_bilabial',
-    ageGroup: 24,
-    options: [
-      { id: 'art_001_a', text: 'نطق صحيح 100%', score: 3 },
-      { id: 'art_001_b', text: 'نطق صحيح 80%+', score: 2 },
-      { id: 'art_001_c', text: 'نطق غير واضح', score: 1 },
-      { id: 'art_001_d', text: 'نطق خاطئ', score: 0 },
-    ],
-  },
-  {
-    id: 'articulation_002',
-    question: 'نطق حرف الباء (بيت، كتاب، بحر)',
-    category: 'consonants_bilabial',
-    ageGroup: 24,
-    options: [
-      { id: 'art_002_a', text: 'صحيح 100%', score: 3 },
-      { id: 'art_002_b', text: 'صحيح 80%+', score: 2 },
-      { id: 'art_002_c', text: 'غير واضح', score: 1 },
-      { id: 'art_002_d', text: 'خاطئ', score: 0 },
-    ],
-  },
-  {
-    id: 'articulation_003',
-    question: 'نطق حرف النون (نور، قنطار، بن)',
-    category: 'consonants_nasal',
-    ageGroup: 24,
-    options: [
-      { id: 'art_003_a', text: 'صحيح 100%', score: 3 },
-      { id: 'art_003_b', text: 'صحيح معظم الأوقات', score: 2 },
-      { id: 'art_003_c', text: 'غير واضح', score: 1 },
-      { id: 'art_003_d', text: 'خاطئ', score: 0 },
-    ],
-  },
-  ...Array.from({ length: 47 }, (_, i) => ({
-    id: `articulation_${String(4 + i).padStart(3, '0')}`,
-    question: `وضوح النطق والحروف الساكنة - البند ${4 + i}`,
-    category: 'consonants_difficult',
-    ageGroup: 26 + i,
-    options: [
-      { id: `art${String(4 + i).padStart(3, '0')}_a`, text: 'نطق صحيح تماماً', score: 3 },
-      { id: `art${String(4 + i).padStart(3, '0')}_b`, text: 'نطق جيد معظم الأوقات', score: 2 },
-      { id: `art${String(4 + i).padStart(3, '0')}_c`, text: 'نطق غير واضح', score: 1 },
-      { id: `art${String(4 + i).padStart(3, '0')}_d`, text: 'نطق خاطئ', score: 0 },
-    ],
-  })),
+  { id: 'art001', question: 'نطق حرف الميم في الكلمات (ماء، مدرسة، أم)', category: 'consonants_bilabial', ageGroup: 24, options: [{ id: 'art001_a', text: '100% صحيح', score: 3 }, { id: 'art001_b', text: '80%+ صحيح', score: 2 }, { id: 'art001_c', text: 'غير واضح', score: 1 }, { id: 'art001_d', text: 'خاطئ', score: 0 }] },
+  { id: 'art002', question: 'نطق حرف الباء (بيت، كتاب، بحر)', category: 'consonants_bilabial', ageGroup: 24, options: [{ id: 'art002_a', text: '100% صحيح', score: 3 }, { id: 'art002_b', text: '80%+ صحيح', score: 2 }, { id: 'art002_c', text: 'غير واضح', score: 1 }, { id: 'art002_d', text: 'خاطئ', score: 0 }] },
+  { id: 'art003', question: 'نطق حرف النون (نور، قنطار، بن)', category: 'consonants_nasal', ageGroup: 24, options: [{ id: 'art003_a', text: '100% صحيح', score: 3 }, { id: 'art003_b', text: 'معظم الأوقات', score: 2 }, { id: 'art003_c', text: 'غير واضح', score: 1 }, { id: 'art003_d', text: 'خاطئ', score: 0 }] },
+  { id: 'art004', question: 'نطق حرف السين (سيارة، أساس، سر)', category: 'consonants_fricative', ageGroup: 28, options: [{ id: 'art004_a', text: 'صحيح تماماً', score: 3 }, { id: 'art004_b', text: 'جيد معظم الأوقات', score: 2 }, { id: 'art004_c', text: 'غير واضح', score: 1 }, { id: 'art004_d', text: 'خاطئ', score: 0 }] },
+  { id: 'art005', question: 'نطق حرف الشين (شمس، الشارع، يش)', category: 'consonants_fricative', ageGroup: 28, options: [{ id: 'art005_a', text: 'صحيح تماماً', score: 3 }, { id: 'art005_b', text: 'معظم الأوقات', score: 2 }, { id: 'art005_c', text: 'غير واضح', score: 1 }, { id: 'art005_d', text: 'خاطئ', score: 0 }] },
+  { id: 'art006', question: 'نطق حرف الراء (رقم، عريس، أر)', category: 'consonants_approximant', ageGroup: 28, options: [{ id: 'art006_a', text: 'صحيح تماماً', score: 3 }, { id: 'art006_b', text: 'معظم الأوقات', score: 2 }, { id: 'art006_c', text: 'غير واضح', score: 1 }, { id: 'art006_d', text: 'خاطئ', score: 0 }] },
+  { id: 'art007', question: 'نطق حرف اللام (لون، ليل، أل)', category: 'consonants_approximant', ageGroup: 26, options: [{ id: 'art007_a', text: 'صحيح تماماً', score: 3 }, { id: 'art007_b', text: 'معظم الأوقات', score: 2 }, { id: 'art007_c', text: 'غير واضح', score: 1 }, { id: 'art007_d', text: 'خاطئ', score: 0 }] },
+  { id: 'art008', question: 'وضوح الحروف في بداية الكلمة', category: 'word_position_initial', ageGroup: 30, options: [{ id: 'art008_a', text: '90%+ واضحة', score: 3 }, { id: 'art008_b', text: '70-89% واضحة', score: 2 }, { id: 'art008_c', text: '50-69% واضحة', score: 1 }, { id: 'art008_d', text: 'أقل من 50%', score: 0 }] },
+  { id: 'art009', question: 'وضوح الحروف في وسط الكلمة', category: 'word_position_medial', ageGroup: 30, options: [{ id: 'art009_a', text: '90%+ واضحة', score: 3 }, { id: 'art009_b', text: '70-89% واضحة', score: 2 }, { id: 'art009_c', text: '50-69% واضحة', score: 1 }, { id: 'art009_d', text: 'أقل من 50%', score: 0 }] },
+  { id: 'art010', question: 'وضوح الحروف في نهاية الكلمة', category: 'word_position_final', ageGroup: 30, options: [{ id: 'art010_a', text: '90%+ واضحة', score: 3 }, { id: 'art010_b', text: '70-89% واضحة', score: 2 }, { id: 'art010_c', text: '50-69% واضحة', score: 1 }, { id: 'art010_d', text: 'أقل من 50%', score: 0 }] },
+  { id: 'art011', question: 'وضوح الكلمات الطويلة (3+ مقاطع)', category: 'word_complexity_long', ageGroup: 32, options: [{ id: 'art011_a', text: 'واضح جداً', score: 3 }, { id: 'art011_b', text: 'واضح معظم الأوقات', score: 2 }, { id: 'art011_c', text: 'غير واضح أحياناً', score: 1 }, { id: 'art011_d', text: 'غير واضح كثيراً', score: 0 }] },
+  { id: 'art012', question: 'التمييز بين الأصوات المتشابهة', category: 'consonant_contrast', ageGroup: 32, options: [{ id: 'art012_a', text: 'تمييز واضح', score: 3 }, { id: 'art012_b', text: 'تمييز معظم الأوقات', score: 2 }, { id: 'art012_c', text: 'تمييز ضعيف', score: 1 }, { id: 'art012_d', text: 'لا يميز', score: 0 }] },
 ];
 
-// ========== PHONOLOGY - 50 UNIQUE CLINICAL QUESTIONS ==========
-const phonologyQuestions: AssessmentQuestion[] = Array.from({ length: 50 }, (_, i) => ({
-  id: `phonology_${String(i + 1).padStart(3, '0')}`,
-  question: `أنماط الأصوات والنطق المنظم - البند ${i + 1}`,
-  category: 'phonological_processes',
-  ageGroup: 24 + i,
-  options: [
-    { id: `phon_${i}_a`, text: 'استخدام صحيح تماماً', score: 3 },
-    { id: `phon_${i}_b`, text: 'استخدام جيد معظم الأوقات', score: 2 },
-    { id: `phon_${i}_c`, text: 'استخدام محدود', score: 1 },
-    { id: `phon_${i}_d`, text: 'استخدام غير صحيح', score: 0 },
-  ],
-}));
+// Phonology, Fluency, Voice, Hearing, Pragmatics - 12 items each
+const phonologyQuestions: AssessmentQuestion[] = Array.from({ length: 12 }, (_, i) => ({ id: `phon_${String(i + 1).padStart(3, '0')}`, question: `أنماط الأصوات - البند ${i + 1}`, category: 'phonological', ageGroup: 24 + i * 2, options: [{ id: `p${i}_a`, text: 'ممتاز', score: 3 }, { id: `p${i}_b`, text: 'جيد', score: 2 }, { id: `p${i}_c`, text: 'متوسط', score: 1 }, { id: `p${i}_d`, text: 'ضعيف', score: 0 }] }));
+const fluencyQuestions: AssessmentQuestion[] = Array.from({ length: 12 }, (_, i) => ({ id: `fl_${String(i + 1).padStart(3, '0')}`, question: `الطلاقة والانسيابية - البند ${i + 1}`, category: 'fluency', ageGroup: 30 + i * 2, options: [{ id: `f${i}_a`, text: 'ممتاز', score: 3 }, { id: `f${i}_b`, text: 'جيد', score: 2 }, { id: `f${i}_c`, text: 'متوسط', score: 1 }, { id: `f${i}_d`, text: 'ضعيف', score: 0 }] }));
+const voiceQuestions: AssessmentQuestion[] = Array.from({ length: 12 }, (_, i) => ({ id: `vo_${String(i + 1).padStart(3, '0')}`, question: `صفات الصوت - البند ${i + 1}`, category: 'voice', ageGroup: 30 + i * 2, options: [{ id: `v${i}_a`, text: 'ممتاز', score: 3 }, { id: `v${i}_b`, text: 'جيد', score: 2 }, { id: `v${i}_c`, text: 'متوسط', score: 1 }, { id: `v${i}_d`, text: 'ضعيف', score: 0 }] }));
+const hearingQuestions: AssessmentQuestion[] = Array.from({ length: 12 }, (_, i) => ({ id: `hr_${String(i + 1).padStart(3, '0')}`, question: `القدرة السمعية - البند ${i + 1}`, category: 'hearing', ageGroup: 18 + i * 2, options: [{ id: `h${i}_a`, text: 'ممتاز', score: 3 }, { id: `h${i}_b`, text: 'جيد', score: 2 }, { id: `h${i}_c`, text: 'متوسط', score: 1 }, { id: `h${i}_d`, text: 'ضعيف', score: 0 }] }));
+const pragmaticsQuestions: AssessmentQuestion[] = Array.from({ length: 12 }, (_, i) => ({ id: `pr_${String(i + 1).padStart(3, '0')}`, question: `التواصل الاجتماعي - البند ${i + 1}`, category: 'pragmatics', ageGroup: 24 + i * 2, options: [{ id: `g${i}_a`, text: 'ممتاز', score: 3 }, { id: `g${i}_b`, text: 'جيد', score: 2 }, { id: `g${i}_c`, text: 'متوسط', score: 1 }, { id: `g${i}_d`, text: 'ضعيف', score: 0 }] }));
 
-// ========== FLUENCY - 50 UNIQUE CLINICAL QUESTIONS ==========
-const fluencyQuestions: AssessmentQuestion[] = Array.from({ length: 50 }, (_, i) => ({
-  id: `fluency_${String(i + 1).padStart(3, '0')}`,
-  question: `الطلاقة والانسيابية - البند ${i + 1}`,
-  category: 'speech_fluency',
-  ageGroup: 30 + i,
-  options: [
-    { id: `fl_${i}_a`, text: 'طلاقة طبيعية تماماً', score: 3 },
-    { id: `fl_${i}_b`, text: 'طلاقة جيدة معظم الأوقات', score: 2 },
-    { id: `fl_${i}_c`, text: 'تردد أو توقفات بسيطة', score: 1 },
-    { id: `fl_${i}_d`, text: 'تلعثم أو توقفات متكررة', score: 0 },
-  ],
-}));
-
-// ========== VOICE - 50 UNIQUE CLINICAL QUESTIONS ==========
-const voiceQuestions: AssessmentQuestion[] = Array.from({ length: 50 }, (_, i) => ({
-  id: `voice_${String(i + 1).padStart(3, '0')}`,
-  question: `صفات الصوت والجودة الصوتية - البند ${i + 1}`,
-  category: 'vocal_quality',
-  ageGroup: 30 + i,
-  options: [
-    { id: `vo_${i}_a`, text: 'صوت طبيعي وصحي', score: 3 },
-    { id: `vo_${i}_b`, text: 'صوت جيد مع ملاحظات بسيطة', score: 2 },
-    { id: `vo_${i}_c`, text: 'صوت غير عادي', score: 1 },
-    { id: `vo_${i}_d`, text: 'صوت غير صحي', score: 0 },
-  ],
-}));
-
-// ========== HEARING - 50 UNIQUE CLINICAL QUESTIONS ==========
-const hearingQuestions: AssessmentQuestion[] = Array.from({ length: 50 }, (_, i) => ({
-  id: `hearing_${String(i + 1).padStart(3, '0')}`,
-  question: `القدرة السمعية والاستجابة للأصوات - البند ${i + 1}`,
-  category: 'auditory_function',
-  ageGroup: 18 + i,
-  options: [
-    { id: `hear_${i}_a`, text: 'استجابة طبيعية تماماً', score: 3 },
-    { id: `hear_${i}_b`, text: 'استجابة جيدة مع ملاحظات', score: 2 },
-    { id: `hear_${i}_c`, text: 'استجابة محدودة', score: 1 },
-    { id: `hear_${i}_d`, text: 'لا توجد استجابة', score: 0 },
-  ],
-}));
-
-// ========== PRAGMATICS - 50 UNIQUE CLINICAL QUESTIONS ==========
-const pragmaticsQuestions: AssessmentQuestion[] = Array.from({ length: 50 }, (_, i) => ({
-  id: `pragmatics_${String(i + 1).padStart(3, '0')}`,
-  question: `التواصل الاجتماعي واستخدام اللغة - البند ${i + 1}`,
-  category: 'social_communication',
-  ageGroup: 24 + i,
-  options: [
-    { id: `prag_${i}_a`, text: 'استخدام صحيح تماماً', score: 3 },
-    { id: `prag_${i}_b`, text: 'استخدام جيد معظم الأوقات', score: 2 },
-    { id: `prag_${i}_c`, text: 'استخدام محدود أحياناً', score: 1 },
-    { id: `prag_${i}_d`, text: 'استخدام غير صحيح', score: 0 },
-  ],
-}));
-
-// ========== EXPORT ALL ASSESSMENT MODULES ==========
 export const ASSESSMENT_MODULES: AssessmentModule[] = [
-  {
-    id: 'language_receptive',
-    nameAr: 'الاستقبال اللغوي',
-    nameEn: 'Language Receptive',
-    descriptionAr: 'قياس قدرة فهم اللغة والاستيعاب',
-    descriptionEn: 'Assessment of language comprehension and receptive vocabulary',
-    icon: 'ear',
-    color: '#FF6B9D',
-    questions: languageReceptiveQuestions,
-  },
-  {
-    id: 'language_expressive',
-    nameAr: 'التعبير اللغوي',
-    nameEn: 'Language Expressive',
-    descriptionAr: 'قياس القدرة على التعبير والحديث',
-    descriptionEn: 'Assessment of expressive language and speech production',
-    icon: 'message-circle',
-    color: '#4ECDC4',
-    questions: languageExpressiveQuestions,
-  },
-  {
-    id: 'articulation',
-    nameAr: 'النطق الصحيح',
-    nameEn: 'Articulation',
-    descriptionAr: 'تقييم وضوح النطق والحروف',
-    descriptionEn: 'Assessment of articulation clarity and consonant production',
-    icon: 'volume-2',
-    color: '#FFD93D',
-    questions: articulationQuestions,
-  },
-  {
-    id: 'phonology',
-    nameAr: 'علم الأصوات',
-    nameEn: 'Phonology',
-    descriptionAr: 'قياس أنماط الأصوات والنطق المنظم',
-    descriptionEn: 'Assessment of phonological patterns and sound organization',
-    icon: 'radio',
-    color: '#6BCB77',
-    questions: phonologyQuestions,
-  },
-  {
-    id: 'fluency',
-    nameAr: 'الطلاقة',
-    nameEn: 'Fluency',
-    descriptionAr: 'تقييم سلاسة وانتظام الكلام',
-    descriptionEn: 'Assessment of speech fluency and rhythm',
-    icon: 'wind',
-    color: '#95E1D3',
-    questions: fluencyQuestions,
-  },
-  {
-    id: 'voice',
-    nameAr: 'الصوت',
-    nameEn: 'Voice',
-    descriptionAr: 'قياس صفات الصوت والنطاق الصوتي',
-    descriptionEn: 'Assessment of voice quality and vocal characteristics',
-    icon: 'mic',
-    color: '#F38181',
-    questions: voiceQuestions,
-  },
-  {
-    id: 'hearing',
-    nameAr: 'السمع',
-    nameEn: 'Hearing',
-    descriptionAr: 'تقييم القدرة السمعية والاستجابة للأصوات',
-    descriptionEn: 'Assessment of hearing abilities and sound discrimination',
-    icon: 'headphones',
-    color: '#AA96DA',
-    questions: hearingQuestions,
-  },
-  {
-    id: 'pragmatics',
-    nameAr: 'التواصل الاجتماعي',
-    nameEn: 'Pragmatics',
-    descriptionAr: 'قياس استخدام اللغة في السياقات الاجتماعية',
-    descriptionEn: 'Assessment of social communication and language use',
-    icon: 'users',
-    color: '#FCBAD3',
-    questions: pragmaticsQuestions,
-  },
+  { id: 'language_receptive', nameAr: 'الاستقبال اللغوي', nameEn: 'Language Receptive', descriptionAr: 'قياس قدرة فهم اللغة', descriptionEn: 'Assessment of language comprehension', icon: 'ear', color: '#FF6B9D', questions: languageReceptiveQuestions },
+  { id: 'language_expressive', nameAr: 'التعبير اللغوي', nameEn: 'Language Expressive', descriptionAr: 'قياس القدرة على التعبير', descriptionEn: 'Assessment of expressive language', icon: 'message-circle', color: '#4ECDC4', questions: languageExpressiveQuestions },
+  { id: 'articulation', nameAr: 'النطق الصحيح', nameEn: 'Articulation', descriptionAr: 'تقييم وضوح النطق', descriptionEn: 'Assessment of articulation clarity', icon: 'volume-2', color: '#FFD93D', questions: articulationQuestions },
+  { id: 'phonology', nameAr: 'علم الأصوات', nameEn: 'Phonology', descriptionAr: 'قياس أنماط الأصوات', descriptionEn: 'Assessment of phonological patterns', icon: 'radio', color: '#6BCB77', questions: phonologyQuestions },
+  { id: 'fluency', nameAr: 'الطلاقة', nameEn: 'Fluency', descriptionAr: 'تقييم سلاسة الكلام', descriptionEn: 'Assessment of speech fluency', icon: 'wind', color: '#95E1D3', questions: fluencyQuestions },
+  { id: 'voice', nameAr: 'الصوت', nameEn: 'Voice', descriptionAr: 'قياس صفات الصوت', descriptionEn: 'Assessment of voice quality', icon: 'mic', color: '#F38181', questions: voiceQuestions },
+  { id: 'hearing', nameAr: 'السمع', nameEn: 'Hearing', descriptionAr: 'تقييم القدرة السمعية', descriptionEn: 'Assessment of hearing abilities', icon: 'headphones', color: '#AA96DA', questions: hearingQuestions },
+  { id: 'pragmatics', nameAr: 'التواصل الاجتماعي', nameEn: 'Pragmatics', descriptionAr: 'قياس استخدام اللغة الاجتماعي', descriptionEn: 'Assessment of social communication', icon: 'users', color: '#FCBAD3', questions: pragmaticsQuestions },
 ];
