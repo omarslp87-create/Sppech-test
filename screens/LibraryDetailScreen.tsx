@@ -25,7 +25,7 @@ interface LibraryItem {
 }
 
 interface RouteParams {
-  item: LibraryItem;
+  item: any;
   libraryType: string;
 }
 
@@ -45,15 +45,18 @@ export default function LibraryDetailScreen() {
   }
 
   // Select library data based on type
-  const libraryMap: any = {
-    exercises: LIBRARY_EXERCISES,
-    articles: LIBRARY_ARTICLES,
-    videos: LIBRARY_VIDEOS,
-  };
-
-  const selectedLibrary = libraryMap[libraryType] || [];
-  const currentCategory = selectedLibrary.find((cat: any) => cat.id === item.id);
-  const materials = currentCategory?.materials || [];
+  let materials: any[] = [];
+  
+  if (libraryType === 'exercises') {
+    const category = LIBRARY_EXERCISES.find((cat: any) => cat.id === item.id);
+    materials = category?.materials || [];
+  } else if (libraryType === 'articles') {
+    const category = LIBRARY_ARTICLES.find((cat: any) => cat.id === item.id);
+    materials = category?.materials || [];
+  } else if (libraryType === 'videos') {
+    const category = LIBRARY_VIDEOS.find((cat: any) => cat.id === item.id);
+    materials = category?.materials || [];
+  }
 
   const renderMaterialItem = ({ item: material, index }: { item: any; index: number }) => (
     <Animated.View entering={FadeInUp.delay(index * 50)}>
