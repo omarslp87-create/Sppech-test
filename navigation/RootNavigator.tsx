@@ -8,6 +8,7 @@ import { getCommonScreenOptions } from '@/navigation/screenOptions';
 import WelcomeScreen from '@/screens/WelcomeScreen';
 import AuthScreen from '@/screens/AuthScreen';
 import AddChildScreen from '@/screens/AddChildScreen';
+import AssessmentSelectionScreen from '@/screens/AssessmentSelectionScreen';
 import AssessmentScreen from '@/screens/AssessmentScreen';
 import AssessmentResultScreen from '@/screens/AssessmentResultScreen';
 import MainTabNavigator from '@/navigation/MainTabNavigator';
@@ -16,12 +17,14 @@ import ConsultantDetailScreen from '@/screens/ConsultantDetailScreen';
 import BookingScreen from '@/screens/BookingScreen';
 import SettingsScreen from '@/screens/SettingsScreen';
 import ManageChildrenScreen from '@/screens/ManageChildrenScreen';
+import type { AssessmentType } from '@/types';
 
 export type RootStackParamList = {
   Welcome: undefined;
   Auth: { mode: 'login' | 'signup' };
   AddChild: undefined;
-  Assessment: { childId?: string };
+  AssessmentSelection: undefined;
+  Assessment: { assessmentType: AssessmentType };
   AssessmentResult: { resultId: string };
   Main: undefined;
   ExerciseDetail: { exerciseId: string; levelId: string; pathId: string };
@@ -64,6 +67,7 @@ export default function RootNavigator() {
         <Stack.Screen name="AddChild" component={AddChildScreen} />
       ) : needsAssessment ? (
         <>
+          <Stack.Screen name="AssessmentSelection" component={AssessmentSelectionScreen} />
           <Stack.Screen name="Assessment" component={AssessmentScreen} />
           <Stack.Screen name="AssessmentResult" component={AssessmentResultScreen} />
         </>
@@ -111,6 +115,11 @@ export default function RootNavigator() {
               headerShown: true,
               headerTitle: 'إدارة الأطفال',
             }}
+          />
+          <Stack.Screen 
+            name="AssessmentSelection" 
+            component={AssessmentSelectionScreen}
+            options={{ animation: 'slide_from_bottom' }}
           />
           <Stack.Screen 
             name="Assessment" 

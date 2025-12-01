@@ -11,7 +11,8 @@ import { ThemedView } from '@/components/ThemedView';
 import { useTheme } from '@/hooks/useTheme';
 import { Spacing, BorderRadius, AppColors } from '@/constants/theme';
 import { ASSESSMENT_MODULES } from '@/data/assessmentQuestions';
-import type { AssessmentType, RootStackParamList } from '@/types';
+import type { AssessmentType } from '@/types';
+import type { RootStackParamList } from '@/navigation/RootNavigator';
 
 type AssessmentSelectionScreenProps = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'AssessmentSelection'>;
@@ -42,7 +43,7 @@ export default function AssessmentSelectionScreen({ navigation }: AssessmentSele
         </ThemedText>
 
         <View style={styles.modulesContainer}>
-          {ASSESSMENT_MODULES.map((module, index) => (
+          {ASSESSMENT_MODULES.map((module: any, index: number) => (
             <Animated.View
               key={module.id}
               entering={FadeInUp.delay(index * 100)}

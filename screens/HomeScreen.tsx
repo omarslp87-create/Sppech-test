@@ -150,11 +150,11 @@ export default function HomeScreen() {
               </View>
               <Pressable
                 style={styles.retakeButton}
-                onPress={() => navigation.navigate('Assessment', { childId: activeChild.id })}
+                onPress={() => navigation.navigate('AssessmentSelection')}
               >
                 <Feather name="refresh-cw" size={16} color="#FFFFFF" />
                 <ThemedText type="small" style={{ color: '#FFFFFF' }}>
-                  إعادة التقييم
+                  تقييم جديد
                 </ThemedText>
               </Pressable>
             </View>
@@ -239,14 +239,14 @@ export default function HomeScreen() {
         <View style={styles.quickAccessGrid}>
           <Pressable
             style={[styles.quickAccessCard, { backgroundColor: '#9B59B6' + '20' }]}
-            onPress={() => navigation.navigate('Assessment', { childId: activeChild?.id })}
+            onPress={() => navigation.navigate('AssessmentSelection')}
           >
             <View style={[styles.quickAccessIcon, { backgroundColor: '#9B59B6' }]}>
               <Feather name="clipboard" size={24} color="#FFFFFF" />
             </View>
             <ThemedText type="bodyBold">التقييم</ThemedText>
             <ThemedText type="small" style={{ color: theme.textSecondary }}>
-              تقييم العمر اللغوي
+              اختر نوع التقييم
             </ThemedText>
           </Pressable>
 
