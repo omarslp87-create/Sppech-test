@@ -10,7 +10,6 @@ import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
 import { useTheme } from '@/hooks/useTheme';
 import { Spacing, BorderRadius, AppColors } from '@/constants/theme';
-import { ASSESSMENT_MODULES } from '@/data/assessmentQuestions';
 
 const { width } = Dimensions.get('window');
 const BUTTON_WIDTH = (width - Spacing.lg * 2 - Spacing.md) / 2;
@@ -146,14 +145,13 @@ export default function ReceptiveLanguageScreen() {
     const percentage = (correctCount / totalItems) * 100;
     
     // Navigate to results with assessment data
-    navigation.navigate('AssessmentResult', {
+    navigation.navigate('AssessmentResult' as any, {
       resultId: `receptive_${Date.now()}`,
       moduleId: 'language_receptive',
       rawScore: correctCount,
       totalItems,
       percentage,
-      responses,
-    });
+    } as any);
   };
 
   const currentItemOptions = currentItem.options;
