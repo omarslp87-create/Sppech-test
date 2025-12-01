@@ -219,20 +219,23 @@ export default function InteractiveAssessmentScreen() {
         <View style={styles.buttonGroup}>
           <Pressable
             style={[styles.button, { backgroundColor: colors.primary }]}
-            onPress={() => navigation.goBack()}
+            onPress={() => {
+              navigation.navigate('TreatmentPlan' as any, {
+                childName: 'الطفل',
+                assessmentType: 'language_receptive',
+                standardScore: standardScore.standardScore,
+                clinicalCategory: standardScore.clinicalCategory
+              });
+            }}
           >
-            <Text style={[styles.buttonText, { color: '#FFFFFF' }]}>العودة للرئيسية</Text>
+            <Text style={[styles.buttonText, { color: '#FFFFFF' }]}>عرض خطة العلاج</Text>
           </Pressable>
 
           <Pressable
             style={[styles.button, { backgroundColor: colors.secondary, borderWidth: 2, borderColor: colors.primary }]}
-            onPress={() => {
-              setCurrentQuestionIndex(0);
-              setResponses([]);
-              setShowSummary(false);
-            }}
+            onPress={() => navigation.goBack()}
           >
-            <Text style={[styles.buttonText, { color: colors.primary }]}>تقييم جديد</Text>
+            <Text style={[styles.buttonText, { color: colors.primary }]}>العودة</Text>
           </Pressable>
         </View>
       </ScrollView>

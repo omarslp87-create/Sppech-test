@@ -11,6 +11,7 @@ import AddChildScreen from '@/screens/AddChildScreen';
 import AssessmentSelectionScreen from '@/screens/AssessmentSelectionScreen';
 import InteractiveAssessmentScreen from '@/screens/InteractiveAssessmentScreen';
 import AssessmentResultScreen from '@/screens/AssessmentResultScreen';
+import TreatmentPlanScreen from '@/screens/TreatmentPlanScreen';
 import MainTabNavigator from '@/navigation/MainTabNavigator';
 import ExerciseDetailScreen from '@/screens/ExerciseDetailScreen';
 import ConsultantDetailScreen from '@/screens/ConsultantDetailScreen';
@@ -26,6 +27,7 @@ export type RootStackParamList = {
   AssessmentSelection: undefined;
   Assessment: { assessmentType: AssessmentType };
   AssessmentResult: { resultId: string };
+  TreatmentPlan: { childName: string; assessmentType: string; standardScore: number; clinicalCategory: string };
   Main: undefined;
   ExerciseDetail: { exerciseId: string; levelId: string; pathId: string };
   ConsultantDetail: { consultantId: string };
@@ -70,6 +72,7 @@ export default function RootNavigator() {
           <Stack.Screen name="AssessmentSelection" component={AssessmentSelectionScreen} />
           <Stack.Screen name="Assessment" component={InteractiveAssessmentScreen} />
           <Stack.Screen name="AssessmentResult" component={AssessmentResultScreen} />
+          <Stack.Screen name="TreatmentPlan" component={TreatmentPlanScreen} />
         </>
       ) : (
         <>
