@@ -745,17 +745,3 @@ const styles = StyleSheet.create({
     marginTop: Spacing.xl,
   },
 });
-
-function getLinguisticLabel(structure: string): string {
-  const labels: {[key: string]: string} = {
-    lexical_semantic: 'دلالي لغوي',
-    syntactic: 'نحوي',
-    supralinguistic: 'فوق لغوي',
-    pragmatic: 'براغماتي',
-    phonological: 'صوتي',
-    fluency: 'طلاقة',
-    voice: 'صوت',
-    pragmatic_social: 'براغماتي اجتماعي'
-  };
-  return labels[structure] || structure;
-}
