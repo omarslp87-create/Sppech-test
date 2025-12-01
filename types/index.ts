@@ -20,10 +20,23 @@ export interface Child {
   createdAt: string;
 }
 
+export type AssessmentType = 'language_receptive' | 'language_expressive' | 'articulation' | 'phonology' | 'fluency' | 'voice' | 'hearing' | 'pragmatics';
+
+export interface AssessmentModule {
+  id: AssessmentType;
+  nameAr: string;
+  nameEn: string;
+  descriptionAr: string;
+  descriptionEn: string;
+  icon: string;
+  color: string;
+  questions: AssessmentQuestion[];
+}
+
 export interface AssessmentQuestion {
   id: string;
   question: string;
-  category: 'vocabulary' | 'comprehension' | 'articulation' | 'expression';
+  category: string;
   ageGroup: number;
   options: AssessmentOption[];
 }
@@ -38,16 +51,10 @@ export interface AssessmentResult {
   id: string;
   childId?: string;
   userId: string;
-  languageAge: number;
-  chronologicalAge: number;
-  delayMonths: number;
-  categoryScores: {
-    vocabulary: number;
-    comprehension: number;
-    articulation: number;
-    expression: number;
-  };
-  recommendedPathId: string;
+  assessmentType: AssessmentType;
+  score: number;
+  categoryScores: { [key: string]: number };
+  recommendations: string;
   completedAt: string;
 }
 

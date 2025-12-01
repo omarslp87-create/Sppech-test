@@ -1,4 +1,4 @@
-import type { AssessmentQuestion } from '@/types';
+import type { AssessmentQuestion, AssessmentModule } from '@/types';
 
 // PROFESSIONAL STANDARDIZED SPEECH & LANGUAGE THERAPY CLINICAL ASSESSMENTS
 // Based on clinical protocols used by speech-language pathologists
