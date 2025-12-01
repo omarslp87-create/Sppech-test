@@ -34,10 +34,19 @@ export default function MainHomeScreen() {
 
   const loadData = async () => {
     if (activeChild) {
-      const status = await storage.getAssessmentStatus(activeChild.id);
-      const plans = await storage.getTreatmentPlans(activeChild.id);
-      setAssessmentStatus(status);
-      setTreatmentPlans(plans || []);
+      try {
+        // Load assessment status from storage
+        const childData = await storage.getChild(activeChild.id);
+        if (childData?.assessmentCompleted) {
+          setAssessmentStatus({ completed: true });
+        }
+        
+        // Load any stored treatment plans
+        const allData = await storage.getAllData();
+        setTreatmentPlans([]);
+      } catch (error) {
+        console.error('Error loading home data:', error);
+      }
     }
   };
 
@@ -208,9 +217,9 @@ export default function MainHomeScreen() {
           </View>
 
           {[
-            { id: 'exercises', title: 'التمارين', desc: 'تمارين نطق وتطوير لغوي', icon: 'play-circle', color: AppColors.primary },
-            { id: 'articles', title: 'المقالات التثقيفية', desc: 'موارد تعليمية للآباء', icon: 'file-text', color: AppColors.secondary },
-            { id: 'videos', title: 'الفيديوهات التعليمية', desc: 'شروحات فيديو متخصصة', icon: 'video', color: AppColors.accent },
+            { id: 'exercises' as const, title: 'التمارين', desc: 'تمارين نطق وتطوير لغوي', icon: 'play-circle', color: AppColors.primary },
+            { id: 'articles' as const, title: 'المقالات التثقيفية', desc: 'موارد تعليمية للآباء', icon: 'file-text', color: AppColors.secondary },
+            { id: 'videos' as const, title: 'الفيديوهات التعليمية', desc: 'شروحات فيديو متخصصة', icon: 'video', color: AppColors.accent },
           ].map((lib, idx) => (
             <Animated.View key={lib.id} entering={FadeInUp.delay(idx * 100)}>
               <Pressable

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StyleSheet, View, Pressable, FlatList } from 'react-native';
+import { StyleSheet, View, Pressable, FlatList, TextInput } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import { useRoute, useNavigation } from '@react-navigation/native';
@@ -120,13 +120,14 @@ export default function ResourceLibraryScreen() {
       </View>
 
       {/* Search Bar */}
-      <View style={[styles.searchContainer, { paddingHorizontal: Spacing.lg, marginBottom: Spacing.lg }]}>
+      <View style={[styles.searchContainer, { paddingHorizontal: Spacing.lg, marginBottom: Spacing.lg, backgroundColor: theme.backgroundSecondary }]}>
         <Feather name="search" size={20} color={theme.textSecondary} />
-        <ThemedText
-          numberOfLines={1}
+        <TextInput
           placeholder="ابحث في المحتوى..."
-          style={[styles.searchInput, { color: theme.text }]}
           placeholderTextColor={theme.textSecondary}
+          value={searchText}
+          onChangeText={setSearchText}
+          style={[styles.searchInput, { color: theme.text }]}
         />
       </View>
 

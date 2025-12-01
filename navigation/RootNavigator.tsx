@@ -162,6 +162,7 @@ export default function RootNavigator() {
             options={{ 
               headerShown: false,
               animation: 'slide_from_bottom',
+            }}
           />
           <Stack.Screen 
             name="Assessment" 
