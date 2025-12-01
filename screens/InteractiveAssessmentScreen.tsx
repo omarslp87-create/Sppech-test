@@ -38,7 +38,7 @@ export default function InteractiveAssessmentScreen() {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
   const route = useRoute<Route>();
-  const { colors } = useTheme();
+  const { theme: colors } = useTheme();
 
   const { assessmentType, childAge } = route.params;
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -106,7 +106,7 @@ export default function InteractiveAssessmentScreen() {
       >
         {/* Header */}
         <View style={styles.header}>
-          <Pressable onPress={() => navigation.goBack()}>
+          <Pressable onPress={() => navigation.navigate('Main' as any)}>
             <Feather name="arrow-left" size={24} color={colors.text} />
           </Pressable>
           <Text style={[styles.headerTitle, { color: colors.text }]}>نتائج التقييم</Text>
@@ -147,7 +147,7 @@ export default function InteractiveAssessmentScreen() {
         </View>
 
         {/* Clinical Classification */}
-        <View style={[styles.card, { backgroundColor: colors.surface }]}>
+        <View style={[styles.card, { backgroundColor: colors.backgroundSecondary }]}>
           <Text style={[styles.cardTitle, { color: colors.primary }]}>التصنيف السريري</Text>
           <View
             style={[
@@ -166,7 +166,7 @@ export default function InteractiveAssessmentScreen() {
         </View>
 
         {/* Clinical Recommendations */}
-        <View style={[styles.card, { backgroundColor: colors.surface }]}>
+        <View style={[styles.card, { backgroundColor: colors.backgroundSecondary }]}>
           <Text style={[styles.cardTitle, { color: colors.primary }]}>التوصيات السريرية</Text>
           {recommendations.map((rec, idx) => (
             <Text key={idx} style={[styles.recommendation, { color: colors.text }]}>
@@ -196,7 +196,7 @@ export default function InteractiveAssessmentScreen() {
 
         {/* Age Equivalent */}
         {standardScore.ageEquivalent && (
-          <View style={[styles.card, { backgroundColor: colors.surface }]}>
+          <View style={[styles.card, { backgroundColor: colors.backgroundSecondary }]}>
             <Text style={[styles.cardTitle, { color: colors.primary }]}>المعادل العمري</Text>
             <Text style={[styles.ageEquivalent, { color: colors.primary }]}>
               {standardScore.ageEquivalent}
@@ -254,7 +254,7 @@ export default function InteractiveAssessmentScreen() {
       </View>
 
       {/* Progress Bar */}
-      <View style={[styles.progressContainer, { backgroundColor: colors.surface }]}>
+      <View style={[styles.progressContainer, { backgroundColor: colors.backgroundSecondary }]}>
         <View
           style={[
             styles.progressBar,
@@ -271,7 +271,7 @@ export default function InteractiveAssessmentScreen() {
       </Text>
 
       {/* Question Card */}
-      <View style={[styles.card, { backgroundColor: colors.surface }]}>
+      <View style={[styles.card, { backgroundColor: colors.backgroundSecondary }]}>
         {/* Stimulus - All in Arabic */}
         <View style={styles.stimulusContainer}>
           <Text style={[styles.stimulusText, { color: colors.text }]}>
