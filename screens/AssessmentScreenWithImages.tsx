@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, ScrollView, Pressable, StyleSheet, FlatList } from 'react-native';
+import { View, ScrollView, Pressable, StyleSheet, FlatList, Image, ActivityIndicator } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
@@ -16,7 +16,7 @@ type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 interface AssessmentQuestion {
   id: string;
   question: string;
-  options: { id: string; text: string; score: number }[];
+  options: { id: string; text: string; score: number; imageUrl?: string }[];
 }
 
 interface Props {
@@ -58,6 +58,12 @@ export default function AssessmentScreenWithImages({
     }
   };
 
+  // Get image source URL from attached assets
+  const getImageSource = (imageUrl?: string) => {
+    if (!imageUrl) return null;
+    return `https://replit.com/${imageUrl}`;
+  };
+
   return (
     <ThemedView style={styles.container}>
       {/* Header with Progress */}
@@ -68,7 +74,7 @@ export default function AssessmentScreenWithImages({
           </Pressable>
           <View style={{ flex: 1, marginHorizontal: Spacing.lg }}>
             <ThemedText type="bodyBold" style={{ fontSize: 16 }}>
-              تقييم {moduleId}
+              {moduleId}
             </ThemedText>
             <ThemedText type="small" style={{ color: theme.textSecondary, marginTop: Spacing.xs }}>
               السؤال {currentIndex + 1} من {questions.length}
@@ -101,7 +107,7 @@ export default function AssessmentScreenWithImages({
           </ThemedText>
         </View>
 
-        {/* Options - Each shows a visual representation */}
+        {/* Options - OWLS-II Format: Each option has distinct image */}
         <View style={{ gap: Spacing.md }}>
           {currentQuestion.options.map((option, index) => (
             <Pressable
@@ -111,27 +117,41 @@ export default function AssessmentScreenWithImages({
                 styles.optionCard,
                 {
                   backgroundColor: theme.backgroundSecondary,
-                  borderColor: theme.backgroundDefault,
-                  borderWidth: 2,
+                  borderColor: [AppColors.primary, AppColors.secondary, AppColors.accent, '#95E1D3'][index % 4],
+                  borderWidth: 3,
                 },
               ]}
             >
-              {/* Colored Badge with Option Letter */}
+              {/* Image Display Area */}
+              {option.imageUrl ? (
+                <Image
+                  source={{ uri: option.imageUrl }}
+                  style={styles.optionImage}
+                  resizeMode="contain"
+                />
+              ) : (
+                <View style={[styles.optionImagePlaceholder, { backgroundColor: theme.backgroundDefault }]}>
+                  <Feather name="image" size={40} color={theme.textSecondary} />
+                </View>
+              )}
+
+              {/* Option Letter Badge */}
               <View
                 style={{
-                  width: 60,
-                  height: 60,
-                  borderRadius: BorderRadius.lg,
+                  width: 48,
+                  height: 48,
+                  borderRadius: 24,
                   backgroundColor: [AppColors.primary, AppColors.secondary, AppColors.accent, '#95E1D3'][index % 4],
                   justifyContent: 'center',
                   alignItems: 'center',
-                  marginBottom: Spacing.md,
+                  marginTop: Spacing.md,
+                  marginBottom: Spacing.sm,
                 }}
               >
                 <ThemedText
                   type="bodyBold"
                   style={{
-                    fontSize: 24,
+                    fontSize: 20,
                     color: 'white',
                     fontWeight: '700',
                   }}
@@ -144,21 +164,14 @@ export default function AssessmentScreenWithImages({
               <ThemedText
                 type="bodyBold"
                 style={{
-                  fontSize: 14,
+                  fontSize: 13,
                   textAlign: 'center',
-                  lineHeight: 20,
+                  lineHeight: 18,
+                  marginHorizontal: Spacing.md,
                 }}
               >
                 {option.text}
               </ThemedText>
-
-              {/* Tap Indicator */}
-              <View style={{ marginTop: Spacing.md, flexDirection: 'row', justifyContent: 'center', alignItems: 'center' }}>
-                <Feather name="mouse-pointer" size={14} color={theme.textSecondary} />
-                <ThemedText type="small" style={{ color: theme.textSecondary, marginLeft: Spacing.xs }}>
-                  اضغط للاختيار
-                </ThemedText>
-              </View>
             </Pressable>
           ))}
         </View>
@@ -191,17 +204,28 @@ export default function AssessmentScreenWithImages({
             </ThemedText>
           </Pressable>
 
-          <ThemedText
-            type="small"
-            style={{
-              flex: 1,
-              textAlign: 'center',
-              color: theme.textSecondary,
-              fontSize: 12,
-            }}
+          <Pressable
+            onPress={() => handleSelectOption(currentQuestion.options[0]?.score || 0)}
+            style={[
+              styles.button,
+              {
+                backgroundColor: AppColors.primary,
+                flex: 1,
+              },
+            ]}
           >
-            استخدم الخيارات أعلاه
-          </ThemedText>
+            <Feather name="arrow-right" size={20} color="white" />
+            <ThemedText
+              type="bodyBold"
+              style={{
+                color: 'white',
+                marginLeft: Spacing.sm,
+                fontSize: 14,
+              }}
+            >
+              {currentIndex === questions.length - 1 ? 'إنهاء' : 'التالي'}
+            </ThemedText>
+          </Pressable>
         </View>
       </View>
     </ThemedView>
@@ -218,30 +242,45 @@ const styles = StyleSheet.create({
   },
   progressContainer: {
     height: 8,
-    borderRadius: BorderRadius.lg,
+    borderRadius: 4,
     overflow: 'hidden',
+    marginBottom: Spacing.md,
   },
   progressFill: {
     height: '100%',
-    borderRadius: BorderRadius.lg,
-  },
-  optionCard: {
-    padding: Spacing.lg,
-    borderRadius: BorderRadius.lg,
-    alignItems: 'center',
-    justifyContent: 'center',
+    borderRadius: 4,
   },
   footer: {
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.lg,
-    borderTopWidth: 1,
-    borderTopColor: '#f0f0f0',
   },
   button: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: Spacing.md,
+    paddingHorizontal: Spacing.lg,
     borderRadius: BorderRadius.lg,
+  },
+  optionCard: {
+    paddingVertical: Spacing.lg,
+    paddingHorizontal: Spacing.md,
+    borderRadius: BorderRadius.lg,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  optionImage: {
+    width: 140,
+    height: 140,
+    borderRadius: BorderRadius.md,
+    marginBottom: Spacing.md,
+  },
+  optionImagePlaceholder: {
+    width: 140,
+    height: 140,
+    borderRadius: BorderRadius.md,
+    marginBottom: Spacing.md,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });

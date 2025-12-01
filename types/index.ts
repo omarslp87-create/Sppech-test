@@ -45,12 +45,14 @@ export interface AssessmentOption {
   id: string;
   text: string;
   score: number;
+  imageUrl?: string;
 }
 
 export interface AssessmentResult {
   id: string;
   childId?: string;
   userId: string;
+  moduleId?: string;
   assessmentType: AssessmentType;
   score: number;
   categoryScores: { [key: string]: number };

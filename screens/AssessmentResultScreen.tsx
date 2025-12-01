@@ -12,6 +12,7 @@ import { ThemedView } from '@/components/ThemedView';
 import { useTheme } from '@/hooks/useTheme';
 import { storage } from '@/utils/storage';
 import { Spacing, BorderRadius, AppColors } from '@/constants/theme';
+import { generateTreatmentPlan } from '@/data/treatmentPlanGenerator';
 import type { AssessmentResult } from '@/types';
 import type { RootStackParamList } from '@/navigation/RootNavigator';
 
@@ -27,6 +28,7 @@ export default function AssessmentResultScreen({ navigation, route }: Assessment
 
   const [result, setResult] = useState<AssessmentResult | null>(null);
   const [clinicalData, setClinicalData] = useState<any>(null);
+  const [treatmentPlan, setTreatmentPlan] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -48,7 +50,24 @@ export default function AssessmentResultScreen({ navigation, route }: Assessment
           standardScore: found.score,
           percentileRank: found.categoryScores?.percentile || 0,
           interpretation: found.score >= 85 ? 'Average' : found.score >= 70 ? 'Below Average' : 'Possibly Disordered',
+          severity: found.score >= 85 ? 'normal' : found.score >= 70 ? 'below_average' : 'severe',
         });
+      }
+
+      // Generate treatment plan based on assessment results
+      if (found.clinicalData) {
+        try {
+          const data = JSON.parse(found.clinicalData);
+          const plan = generateTreatmentPlan(
+            'الطفل',
+            found.moduleId || 'language_receptive',
+            data.standardScore || found.score,
+            data.categoryAr || 'متوسط'
+          );
+          setTreatmentPlan(plan);
+        } catch (error) {
+          console.log('Error generating treatment plan');
+        }
       }
     }
     setIsLoading(false);
@@ -180,6 +199,96 @@ export default function AssessmentResultScreen({ navigation, route }: Assessment
             {result.recommendations}
           </ThemedText>
         </Animated.View>
+
+        {/* Treatment Plan Section */}
+        {treatmentPlan && (
+          <Animated.View entering={FadeInUp.delay(900)} style={[styles.treatmentContainer, { backgroundColor: theme.backgroundSecondary }]}>
+            <View style={styles.treatmentHeader}>
+              <Feather name="activity" size={20} color={AppColors.secondary} />
+              <ThemedText type="h3" style={styles.treatmentTitle}>
+                خطة العلاج الشخصية
+              </ThemedText>
+            </View>
+
+            {/* Long-term Goals */}
+            <View style={styles.treatmentSection}>
+              <ThemedText type="bodyBold" style={{ color: AppColors.secondary, marginBottom: Spacing.md }}>
+                الأهداف طويلة المدى:
+              </ThemedText>
+              {treatmentPlan.longTermGoalsAr.map((goal: string, index: number) => (
+                <View key={index} style={{ flexDirection: 'row', marginBottom: Spacing.sm, alignItems: 'flex-start' }}>
+                  <ThemedText type="body" style={{ color: AppColors.secondary, marginRight: Spacing.sm }}>
+                    •
+                  </ThemedText>
+                  <ThemedText type="body" style={{ flex: 1 }}>
+                    {goal}
+                  </ThemedText>
+                </View>
+              ))}
+            </View>
+
+            {/* Treatment Phases */}
+            <View style={styles.treatmentSection}>
+              <ThemedText type="bodyBold" style={{ color: AppColors.secondary, marginBottom: Spacing.md }}>
+                مراحل العلاج:
+              </ThemedText>
+              {treatmentPlan.phases.map((phase: any, idx: number) => (
+                <View key={idx} style={[styles.phaseCard, { backgroundColor: theme.backgroundDefault, marginBottom: Spacing.md }]}>
+                  <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: Spacing.sm }}>
+                    <ThemedText type="bodyBold">
+                      المرحلة {phase.phaseNumber}: {phase.titleAr}
+                    </ThemedText>
+                    <ThemedText type="small" style={{ color: AppColors.accent }}>
+                      {phase.durationWeeks} أسابيع
+                    </ThemedText>
+                  </View>
+                  <ThemedText type="small" style={{ color: theme.textSecondary, marginBottom: Spacing.md }}>
+                    {phase.focusAr}
+                  </ThemedText>
+                  {phase.activities.map((activity: any) => (
+                    <View key={activity.id} style={{ marginBottom: Spacing.sm }}>
+                      <ThemedText type="bodyBold" style={{ fontSize: 12 }}>
+                        • {activity.titleAr}
+                      </ThemedText>
+                      <ThemedText type="small" style={{ color: theme.textSecondary, marginLeft: Spacing.lg }}>
+                        {activity.descriptionAr}
+                      </ThemedText>
+                    </View>
+                  ))}
+                </View>
+              ))}
+            </View>
+
+            {/* Parent Guidance */}
+            <View style={styles.treatmentSection}>
+              <ThemedText type="bodyBold" style={{ color: AppColors.secondary, marginBottom: Spacing.sm }}>
+                إرشادات الوالدين:
+              </ThemedText>
+              <ThemedText type="small" style={{ color: theme.textSecondary }}>
+                {treatmentPlan.parentGuidanceAr}
+              </ThemedText>
+            </View>
+
+            {/* Precautions */}
+            {treatmentPlan.precautionsAr.length > 0 && (
+              <View style={[styles.treatmentSection, { backgroundColor: '#FFE5E5', borderRadius: BorderRadius.md, padding: Spacing.md }]}>
+                <ThemedText type="bodyBold" style={{ color: '#FF6B6B', marginBottom: Spacing.sm }}>
+                  ملاحظات مهمة:
+                </ThemedText>
+                {treatmentPlan.precautionsAr.map((precaution: string, index: number) => (
+                  <View key={index} style={{ flexDirection: 'row', marginBottom: Spacing.sm, alignItems: 'flex-start' }}>
+                    <ThemedText type="body" style={{ color: '#FF6B6B', marginRight: Spacing.sm }}>
+                      ⚠
+                    </ThemedText>
+                    <ThemedText type="small" style={{ flex: 1 }}>
+                      {precaution}
+                    </ThemedText>
+                  </View>
+                ))}
+              </View>
+            )}
+          </Animated.View>
+        )}
 
         {/* Clinical Summary */}
         {clinicalData.clinicalSummary && (
