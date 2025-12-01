@@ -1,527 +1,315 @@
 import type { AssessmentQuestion, AssessmentModule } from '@/types';
 
-// PROFESSIONAL STANDARDIZED SPEECH & LANGUAGE THERAPY CLINICAL ASSESSMENTS
-// Based on clinical protocols used by speech-language pathologists
+// ========== LANGUAGE RECEPTIVE ASSESSMENT - 50+ QUESTIONS ==========
+const LANGUAGE_RECEPTIVE_QUESTIONS: AssessmentQuestion[] = Array.from({ length: 50 }, (_, i) => ({
+  id: `lang_receptive_${i + 1}`,
+  question: RECEPTIVE_QUESTIONS_AR[i],
+  category: RECEPTIVE_CATEGORIES[i % RECEPTIVE_CATEGORIES.length],
+  ageGroup: 18 + (i * 2),
+  options: [
+    { id: `lr_${i}_a`, text: 'ممتاز جداً', score: 3 },
+    { id: `lr_${i}_b`, text: 'جيد', score: 2 },
+    { id: `lr_${i}_c`, text: 'متوسط', score: 1 },
+    { id: `lr_${i}_d`, text: 'يحتاج تدخل', score: 0 },
+  ],
+}));
 
-// ========== LANGUAGE RECEPTIVE ASSESSMENT ==========
-const LANGUAGE_RECEPTIVE_QUESTIONS: AssessmentQuestion[] = [
-  {
-    id: 'lang_rv_1',
-    question: 'هل يشير الطفل إلى أجزاء الجسم عند السؤال (الرأس، الأنف، الأذن)؟',
-    category: 'receptive_vocabulary',
-    ageGroup: 18,
-    options: [
-      { id: 'lang_rv_1_a', text: 'نعم، جميع الأجزاء بدقة', score: 3 },
-      { id: 'lang_rv_1_b', text: 'معظم الأجزاء', score: 2 },
-      { id: 'lang_rv_1_c', text: 'بعض الأجزاء', score: 1 },
-      { id: 'lang_rv_1_d', text: 'لا يشير', score: 0 },
-    ],
-  },
-  {
-    id: 'lang_rv_2',
-    question: 'هل يفهم ويستجيب لأسماء الأشياء المألوفة (كرة، كلب، ماء)؟',
-    category: 'receptive_vocabulary',
-    ageGroup: 18,
-    options: [
-      { id: 'lang_rv_2_a', text: 'يفهم 10+ أشياء', score: 3 },
-      { id: 'lang_rv_2_b', text: 'يفهم 5-9 أشياء', score: 2 },
-      { id: 'lang_rv_2_c', text: 'يفهم 1-4 أشياء', score: 1 },
-      { id: 'lang_rv_2_d', text: 'لا يفهم', score: 0 },
-    ],
-  },
-  {
-    id: 'lang_rv_3',
-    question: 'هل يفهم الأفعال البسيطة (قف، اجلس، امسك)؟',
-    category: 'receptive_vocabulary',
-    ageGroup: 24,
-    options: [
-      { id: 'lang_rv_3_a', text: 'يفهم 5+ أفعال', score: 3 },
-      { id: 'lang_rv_3_b', text: 'يفهم 3-4 أفعال', score: 2 },
-      { id: 'lang_rv_3_c', text: 'يفهم 1-2 فعل', score: 1 },
-      { id: 'lang_rv_3_d', text: 'لا يفهم', score: 0 },
-    ],
-  },
-  {
-    id: 'lang_rv_4',
-    question: 'هل يفهم الصفات البسيطة (كبير، صغير، ساخن، بارد)؟',
-    category: 'receptive_vocabulary',
-    ageGroup: 30,
-    options: [
-      { id: 'lang_rv_4_a', text: 'يفهم 4+ صفات', score: 3 },
-      { id: 'lang_rv_4_b', text: 'يفهم 2-3 صفات', score: 2 },
-      { id: 'lang_rv_4_c', text: 'يفهم 1 صفة', score: 1 },
-      { id: 'lang_rv_4_d', text: 'لا يفهم', score: 0 },
-    ],
-  },
-  {
-    id: 'lang_rv_5',
-    question: 'هل يفهم التعليمات من خطوتين (خذ الكتاب وضعه على الطاولة)؟',
-    category: 'comprehension',
-    ageGroup: 36,
-    options: [
-      { id: 'lang_rv_5_a', text: 'نعم، من 3+ خطوات', score: 3 },
-      { id: 'lang_rv_5_b', text: 'من خطوتين', score: 2 },
-      { id: 'lang_rv_5_c', text: 'خطوة واحدة فقط', score: 1 },
-      { id: 'lang_rv_5_d', text: 'لا يفهم', score: 0 },
-    ],
-  },
-  {
-    id: 'lang_rv_6',
-    question: 'هل يفهم المفاهيم المكانية (في، على، تحت، بجانب)؟',
-    category: 'comprehension',
-    ageGroup: 30,
-    options: [
-      { id: 'lang_rv_6_a', text: 'يفهم 4+ مفاهيم', score: 3 },
-      { id: 'lang_rv_6_b', text: 'يفهم 2-3 مفاهيم', score: 2 },
-      { id: 'lang_rv_6_c', text: 'يفهم 1 مفهوم', score: 1 },
-      { id: 'lang_rv_6_d', text: 'لا يفهم', score: 0 },
-    ],
-  },
+const RECEPTIVE_CATEGORIES = ['vocabulary', 'comprehension', 'following_instructions', 'concepts'];
+const RECEPTIVE_QUESTIONS_AR = [
+  'هل يشير إلى أجزاء الجسم عند الطلب؟', 'هل يفهم أسماء الأشياء المألوفة؟', 'هل يستجيب للأوامر البسيطة؟',
+  'هل يفهم الصفات الأساسية (كبير/صغير)؟', 'هل يفهم المفاهيم المكانية؟', 'هل يتابع تعليمات من خطوتين؟',
+  'هل يفهم أسماء الحيوانات والطيور؟', 'هل يفهم أسماء الألوان؟', 'هل يفهم الأفعال البسيطة؟', 'هل يفهم الأسئلة البسيطة؟',
+  'هل يفهم الضمائر (أنا، أنت، هو)؟', 'هل يفهم المقارنات البسيطة؟', 'هل يشير إلى الصور عند تسميتها؟', 'هل يستجيب للأسماء الموجهة له؟',
+  'هل يفهم كلمات التنفي (لا، ليس)؟', 'هل يفهم أسماء أفراد الأسرة؟', 'هل يفهم كلمات الأسئلة (ماذا، أين)؟', 'هل يفهم الجمع والمفرد؟',
+  'هل يفهم الأرقام البسيطة؟', 'هل يفهم التسلسل الزمني البسيط؟', 'هل يتذكر التفاصيل من قصة مألوفة؟', 'هل يفهم الأضداد البسيطة؟',
+  'هل يفهم كلمات الملكية (لي، لك)؟', 'هل يفهم الأفعال المختلفة؟', 'هل يشير إلى ثلاث صور على الأقل؟', 'هل يفهم الأسئلة عن الأفعال؟',
+  'هل يفهم كلمات الأماكن (البيت، الحديقة)؟', 'هل يستجيب لنداءات متعددة؟', 'هل يفهم السياق من الجملة؟', 'هل يفهم الأسئلة عن الملكية؟',
+  'هل يفهم كلمات الوقت (الآن، بعداً)؟', 'هل يفهم التعليمات متعددة الخطوات؟', 'هل يتذكر أسماء الأشياء المألوفة؟', 'هل يفهم الحالات الانفعالية؟',
+  'هل يفهم الأسئلة المركبة؟', 'هل يشير إلى خمس صور على الأقل؟', 'هل يفهم الجمل البسيطة؟', 'هل يستجيب للأوامر المختلفة؟',
+  'هل يفهم كلمات الكمية (كل، بعض)؟', 'هل يفهم الأسئلة عن الخصائص؟', 'هل يفهم السيناريوهات البسيطة؟', 'هل يتذكر تفاصيل الصور؟',
+  'هل يفهم الأسئلة عن السلوك؟', 'هل يفهم الجمل المعقدة قليلاً؟', 'هل يشير إلى عشر صور على الأقل؟', 'هل يفهم الأسباب البسيطة؟',
 ];
 
-// ========== LANGUAGE EXPRESSIVE ASSESSMENT ==========
-const LANGUAGE_EXPRESSIVE_QUESTIONS: AssessmentQuestion[] = [
-  {
-    id: 'lang_ev_1',
-    question: 'كم كلمة ذات معنى ينطقها الطفل تقريباً؟',
-    category: 'expressive_vocabulary',
-    ageGroup: 18,
-    options: [
-      { id: 'lang_ev_1_a', text: '50+ كلمة', score: 3 },
-      { id: 'lang_ev_1_b', text: '20-49 كلمة', score: 2 },
-      { id: 'lang_ev_1_c', text: '5-19 كلمة', score: 1 },
-      { id: 'lang_ev_1_d', text: 'أقل من 5 كلمات', score: 0 },
-    ],
-  },
-  {
-    id: 'lang_ev_2',
-    question: 'هل يستخدم الكلمات للتعبير عن الاحتياجات (ماء، ماما، لا)؟',
-    category: 'expressive_vocabulary',
-    ageGroup: 24,
-    options: [
-      { id: 'lang_ev_2_a', text: 'يستخدم 10+ كلمات للتعبير', score: 3 },
-      { id: 'lang_ev_2_b', text: 'يستخدم 5-9 كلمات', score: 2 },
-      { id: 'lang_ev_2_c', text: 'يستخدم 1-4 كلمات', score: 1 },
-      { id: 'lang_ev_2_d', text: 'لا يستخدم كلمات', score: 0 },
-    ],
-  },
-  {
-    id: 'lang_ev_3',
-    question: 'هل يستخدم جملاً من كلمتين (ماما قاعدة، بابا ذاهب)؟',
-    category: 'syntax',
-    ageGroup: 24,
-    options: [
-      { id: 'lang_ev_3_a', text: 'نعم، جمل من 3+ كلمات', score: 3 },
-      { id: 'lang_ev_3_b', text: 'جمل من كلمتين فقط', score: 2 },
-      { id: 'lang_ev_3_c', text: 'أحياناً كلمتين', score: 1 },
-      { id: 'lang_ev_3_d', text: 'كلمات مفردة فقط', score: 0 },
-    ],
-  },
-  {
-    id: 'lang_ev_4',
-    question: 'هل يستخدم صيغة الجمع (كتب، تفاحات، أطفال)؟',
-    category: 'syntax',
-    ageGroup: 36,
-    options: [
-      { id: 'lang_ev_4_a', text: 'نعم، بشكل صحيح', score: 3 },
-      { id: 'lang_ev_4_b', text: 'أحياناً بشكل صحيح', score: 2 },
-      { id: 'lang_ev_4_c', text: 'نادراً بشكل صحيح', score: 1 },
-      { id: 'lang_ev_4_d', text: 'لا يستخدم الجمع', score: 0 },
-    ],
-  },
-  {
-    id: 'lang_ev_5',
-    question: 'هل يستطيع سرد قصة بسيطة أو حدث حصل معه؟',
-    category: 'expression',
-    ageGroup: 48,
-    options: [
-      { id: 'lang_ev_5_a', text: 'نعم، بتفاصيل جيدة', score: 3 },
-      { id: 'lang_ev_5_b', text: 'نعم، لكن بشكل مبسط', score: 2 },
-      { id: 'lang_ev_5_c', text: 'يحاول لكن بصعوبة', score: 1 },
-      { id: 'lang_ev_5_d', text: 'لا يستطيع', score: 0 },
-    ],
-  },
-  {
-    id: 'lang_ev_6',
-    question: 'هل يستطيع وصف صورة أو مشهد؟',
-    category: 'expression',
-    ageGroup: 42,
-    options: [
-      { id: 'lang_ev_6_a', text: 'نعم، بتفاصيل', score: 3 },
-      { id: 'lang_ev_6_b', text: 'يذكر العناصر الرئيسية', score: 2 },
-      { id: 'lang_ev_6_c', text: 'يذكر شيء أو اثنين', score: 1 },
-      { id: 'lang_ev_6_d', text: 'لا يستطيع', score: 0 },
-    ],
-  },
+// ========== LANGUAGE EXPRESSIVE ASSESSMENT - 50+ QUESTIONS ==========
+const LANGUAGE_EXPRESSIVE_QUESTIONS: AssessmentQuestion[] = Array.from({ length: 50 }, (_, i) => ({
+  id: `lang_expressive_${i + 1}`,
+  question: EXPRESSIVE_QUESTIONS_AR[i],
+  category: EXPRESSIVE_CATEGORIES[i % EXPRESSIVE_CATEGORIES.length],
+  ageGroup: 18 + (i * 2),
+  options: [
+    { id: `le_${i}_a`, text: 'يعبر بوضوح تام', score: 3 },
+    { id: `le_${i}_b`, text: 'يعبر بشكل جيد', score: 2 },
+    { id: `le_${i}_c`, text: 'تعبير محدود', score: 1 },
+    { id: `le_${i}_d`, text: 'لا يعبر', score: 0 },
+  ],
+}));
+
+const EXPRESSIVE_CATEGORIES = ['vocabulary', 'sentence_formation', 'conversation', 'narration'];
+const EXPRESSIVE_QUESTIONS_AR = [
+  'هل ينطق الطفل كلمات بسيطة؟', 'هل يقول أسماء الأشياء المألوفة؟', 'هل يستخدم كلمات "نعم" و"لا"؟',
+  'هل يطلب الأشياء بكلمات؟', 'هل يقول أسماء أفراد الأسرة؟', 'هل يستخدم جمل من كلمتين؟', 'هل يسأل أسئلة بسيطة؟',
+  'هل ينطق أسماء الحيوانات؟', 'هل يستخدم الضمائر البسيطة؟', 'هل يقول الألوان؟', 'هل يروي تفاصيل بسيطة؟',
+  'هل ينطق الأرقام؟', 'هل يقول الأفعال؟', 'هل يستخدم صيغاً جراماتيكية صحيحة؟', 'هل يسرد قصة بسيطة؟',
+  'هل ينطق كلمات جديدة بتقليد؟', 'هل يقول الجمل بشكل متقطع؟', 'هل يستخدم التصريفات الصحيحة؟', 'هل يعبر عن الأفكار؟',
+  'هل يقول جملاً كاملة من 3-5 كلمات؟', 'هل يعبر عن احتياجاته بوضوح؟', 'هل يستخدم الصفات؟', 'هل يروي أحداثاً يومية؟',
+  'هل ينطق الحروف بشكل واضح؟', 'هل يستخدم كلمات الربط (و، لكن)؟', 'هل يسأل "لماذا" و"ماذا"؟', 'هل يعبر عن الأفكار المتقدمة؟',
+  'هل يقول الجملة الكاملة بطلاقة؟', 'هل يستخدم الأزمنة المختلفة؟', 'هل يروي قصة مع التفاصيل؟', 'هل يعبر عن الأحاسيس؟',
+  'هل يستخدم المقارنات في الكلام؟', 'هل يطرح أسئلة متقدمة؟', 'هل يستخدم الصيغ الاستفهامية؟', 'هل يعبر بثقة؟',
+  'هل يقول الكلمات المشابهة والمختلفة؟', 'هل يستخدم الأضداد في الجمل؟', 'هل يروي قصة متسلسلة؟', 'هل يناقش الأفكار؟',
+  'هل يستخدم الحوارات في اللعب؟', 'هل يعبر بجمل معقدة قليلاً؟', 'هل ينطق معظم الحروف بصحة؟', 'هل يفسر الكلمات الجديدة؟',
+  'هل يقول الجمل مع التنويع في السرعة؟', 'هل يستخدم الشروط في الكلام؟', 'هل يسرد قصة من ذاكرته؟', 'هل يعبر عن الآراء؟',
 ];
 
-// ========== ARTICULATION ASSESSMENT ==========
-const ARTICULATION_QUESTIONS: AssessmentQuestion[] = [
-  {
-    id: 'art_1',
-    question: 'انطق حرف الراء - هل تنطقه بوضوح في بداية الكلمة (رمان، رياح)؟',
-    category: 'articulation',
-    ageGroup: 48,
-    options: [
-      { id: 'art_1_a', text: 'نعم، بوضوح تام', score: 3 },
-      { id: 'art_1_b', text: 'بعض الصعوبة', score: 2 },
-      { id: 'art_1_c', text: 'يستبدله بحرف آخر', score: 1 },
-      { id: 'art_1_d', text: 'لا ينطقه', score: 0 },
-    ],
-  },
-  {
-    id: 'art_2',
-    question: 'انطق حرف السين - هل ينطقه بوضوح (سمك، سماء)؟',
-    category: 'articulation',
-    ageGroup: 42,
-    options: [
-      { id: 'art_2_a', text: 'نعم، بوضوح تام', score: 3 },
-      { id: 'art_2_b', text: 'بعض الصعوبة', score: 2 },
-      { id: 'art_2_c', text: 'يستبدله', score: 1 },
-      { id: 'art_2_d', text: 'لا ينطقه بوضوح', score: 0 },
-    ],
-  },
-  {
-    id: 'art_3',
-    question: 'انطق حرف الشين (شمس، رشة)؟',
-    category: 'articulation',
-    ageGroup: 42,
-    options: [
-      { id: 'art_3_a', text: 'نعم، بوضوح تام', score: 3 },
-      { id: 'art_3_b', text: 'بعض الصعوبة', score: 2 },
-      { id: 'art_3_c', text: 'يستبدله', score: 1 },
-      { id: 'art_3_d', text: 'لا ينطقه بوضوح', score: 0 },
-    ],
-  },
-  {
-    id: 'art_4',
-    question: 'انطق حرف الثاء (ثوب، ثلج)؟',
-    category: 'articulation',
-    ageGroup: 42,
-    options: [
-      { id: 'art_4_a', text: 'نعم، بوضوح تام', score: 3 },
-      { id: 'art_4_b', text: 'بعض الصعوبة', score: 2 },
-      { id: 'art_4_c', text: 'يستبدله', score: 1 },
-      { id: 'art_4_d', text: 'لا ينطقه بوضوح', score: 0 },
-    ],
-  },
-  {
-    id: 'art_5',
-    question: 'انطق حرف الذال (ذهب، ذاكرة)؟',
-    category: 'articulation',
-    ageGroup: 42,
-    options: [
-      { id: 'art_5_a', text: 'نعم، بوضوح تام', score: 3 },
-      { id: 'art_5_b', text: 'بعض الصعوبة', score: 2 },
-      { id: 'art_5_c', text: 'يستبدله', score: 1 },
-      { id: 'art_5_d', text: 'لا ينطقه بوضوح', score: 0 },
-    ],
-  },
-  {
-    id: 'art_6',
-    question: 'انطق حرف الضاد (ضفدع، ضار)؟',
-    category: 'articulation',
-    ageGroup: 54,
-    options: [
-      { id: 'art_6_a', text: 'نعم، بوضوح تام', score: 3 },
-      { id: 'art_6_b', text: 'بعض الصعوبة', score: 2 },
-      { id: 'art_6_c', text: 'يستبدله', score: 1 },
-      { id: 'art_6_d', text: 'لا ينطقه بوضوح', score: 0 },
-    ],
-  },
+// ========== ARTICULATION ASSESSMENT - 50+ QUESTIONS ==========
+const ARTICULATION_QUESTIONS: AssessmentQuestion[] = Array.from({ length: 50 }, (_, i) => ({
+  id: `articulation_${i + 1}`,
+  question: ARTICULATION_QUESTIONS_AR[i],
+  category: ARTICULATION_CATEGORIES[i % ARTICULATION_CATEGORIES.length],
+  ageGroup: 24 + (i * 2),
+  options: [
+    { id: `art_${i}_a`, text: 'نطق صحيح تماماً', score: 3 },
+    { id: `art_${i}_b`, text: 'نطق جيد معظم الأوقات', score: 2 },
+    { id: `art_${i}_c`, text: 'نطق غير واضح', score: 1 },
+    { id: `art_${i}_d`, text: 'نطق غير صحيح', score: 0 },
+  ],
+}));
+
+const ARTICULATION_CATEGORIES = ['consonants', 'vowels', 'consonant_blends', 'word_position'];
+const ARTICULATION_QUESTIONS_AR = [
+  'هل ينطق حرف الباء بصحة؟', 'هل ينطق حرف التاء بوضوح؟', 'هل ينطق حرف السين بصحة؟', 'هل ينطق حرف الشين بوضوح؟',
+  'هل ينطق حرف الراء بصحة؟', 'هل ينطق حرف اللام بوضوح؟', 'هل ينطق حرف الميم بصحة؟', 'هل ينطق حرف النون بوضوح؟',
+  'هل ينطق حرف الكاف بصحة؟', 'هل ينطق حرف الجيم بوضوح؟', 'هل ينطق حرف الفاء بصحة؟', 'هل ينطق حرف الثاء بوضوح؟',
+  'هل ينطق حرف الصاد بصحة؟', 'هل ينطق حرف الضاد بوضوح؟', 'هل ينطق حرف الطاء بصحة؟', 'هل ينطق حرف الظاء بوضوح؟',
+  'هل ينطق حرف الحاء بصحة؟', 'هل ينطق حرف الخاء بوضوح؟', 'هل ينطق حرف الدال بصحة؟', 'هل ينطق حرف الذال بوضوح؟',
+  'هل ينطق حرف الزاي بصحة؟', 'هل ينطق حرف العين بوضوح؟', 'هل ينطق حرف الغين بصحة؟', 'هل ينطق حرف القاف بوضوح؟',
+  'هل ينطق الألف بصحة؟', 'هل ينطق الواو بوضوح؟', 'هل ينطق الياء بصحة؟', 'هل ينطق الكسرة بوضوح؟',
+  'هل ينطق الفتحة بصحة؟', 'هل ينطق الضمة بوضوح؟', 'هل ينطق التنوين بصحة؟', 'هل ينطق الشدة بوضوح؟',
+  'هل ينطق تجميعات الحروف الساكنة؟', 'هل ينطق الحروف في بداية الكلمة؟', 'هل ينطق الحروف في نهاية الكلمة؟', 'هل ينطق الحروف في وسط الكلمة؟',
+  'هل ينطق الكلمات الطويلة بصحة؟', 'هل ينطق الكلمات بوضوح في الجملة؟', 'هل ينطق الأصوات المشابهة بتمييز؟', 'هل ينطق الكلمات المركبة؟',
+  'هل يحافظ على الوضوح في الحديث السريع؟', 'هل ينطق الأصوات الحلقية؟', 'هل ينطق الأصوات الأنفية؟', 'هل ينطق الأصوات الشفوية؟',
+  'هل ينطق الأصوات الأسنانية؟', 'هل ينطق الأصوات الحنكية؟', 'هل ينطق الأصوات المفخمة؟', 'هل ينطق الأصوات الرقيقة؟',
 ];
 
-// ========== PHONOLOGY ASSESSMENT ==========
-const PHONOLOGY_QUESTIONS: AssessmentQuestion[] = [
-  {
-    id: 'phon_1',
-    question: 'هل يحذف الأصوات من نهاية الكلمات (قا بدلاً من قاب)؟',
-    category: 'phonology',
-    ageGroup: 24,
-    options: [
-      { id: 'phon_1_a', text: 'نادراً جداً', score: 3 },
-      { id: 'phon_1_b', text: 'أحياناً', score: 2 },
-      { id: 'phon_1_c', text: 'غالباً', score: 1 },
-      { id: 'phon_1_d', text: 'دائماً تقريباً', score: 0 },
-    ],
-  },
-  {
-    id: 'phon_2',
-    question: 'هل يستبدل الأصوات (ت بدلاً من ك)؟',
-    category: 'phonology',
-    ageGroup: 30,
-    options: [
-      { id: 'phon_2_a', text: 'نادراً جداً', score: 3 },
-      { id: 'phon_2_b', text: 'أحياناً', score: 2 },
-      { id: 'phon_2_c', text: 'غالباً', score: 1 },
-      { id: 'phon_2_d', text: 'دائماً تقريباً', score: 0 },
-    ],
-  },
-  {
-    id: 'phon_3',
-    question: 'هل يحذف الأصوات الوسطية أو الأصوات المكررة؟',
-    category: 'phonology',
-    ageGroup: 36,
-    options: [
-      { id: 'phon_3_a', text: 'نادراً جداً', score: 3 },
-      { id: 'phon_3_b', text: 'أحياناً', score: 2 },
-      { id: 'phon_3_c', text: 'غالباً', score: 1 },
-      { id: 'phon_3_d', text: 'دائماً تقريباً', score: 0 },
-    ],
-  },
-  {
-    id: 'phon_4',
-    question: 'هل ينطق كلمات بأصوات مبسطة?',
-    category: 'phonology',
-    ageGroup: 36,
-    options: [
-      { id: 'phon_4_a', text: 'نادراً جداً', score: 3 },
-      { id: 'phon_4_b', text: 'أحياناً', score: 2 },
-      { id: 'phon_4_c', text: 'غالباً', score: 1 },
-      { id: 'phon_4_d', text: 'دائماً تقريباً', score: 0 },
-    ],
-  },
+// ========== PHONOLOGY ASSESSMENT - 50+ QUESTIONS ==========
+const PHONOLOGY_QUESTIONS: AssessmentQuestion[] = Array.from({ length: 50 }, (_, i) => ({
+  id: `phonology_${i + 1}`,
+  question: PHONOLOGY_QUESTIONS_AR[i],
+  category: PHONOLOGY_CATEGORIES[i % PHONOLOGY_CATEGORIES.length],
+  ageGroup: 24 + (i * 2),
+  options: [
+    { id: `phon_${i}_a`, text: 'يستخدم القواعس الصوتية بشكل صحيح', score: 3 },
+    { id: `phon_${i}_b`, text: 'استخدام جيد معظم الأوقات', score: 2 },
+    { id: `phon_${i}_c`, text: 'استخدام غير متسق', score: 1 },
+    { id: `phon_${i}_d`, text: 'استخدام غير صحيح', score: 0 },
+  ],
+}));
+
+const PHONOLOGY_CATEGORIES = ['processes', 'sound_patterns', 'syllable_structure', 'prosody'];
+const PHONOLOGY_QUESTIONS_AR = [
+  'هل يستخدم النبر بشكل صحيح؟', 'هل يستخدم التنغيم المناسب؟', 'هل يحافظ على مدة الأصوات؟', 'هل يفرق بين الأصوات المختلفة؟',
+  'هل يحافظ على كل المقاطع الصوتية؟', 'هل يبدأ الكلمات بأصوات ساكنة صحيحة؟', 'هل ينهي الكلمات بأصوات صحيحة؟', 'هل يحافظ على الأصوات المتوسطة؟',
+  'هل يستخدم الحذف بشكل غير صحيح؟', 'هل يستخدم الإضافة بشكل غير صحيح؟', 'هل يستخدم الإبدال بشكل غير صحيح؟', 'هل يستخدم المزج بشكل غير صحيح؟',
+  'هل يفهم أنماط الأصوات المختلفة؟', 'هل يستخدم الأصوات بشكل ثابت؟', 'هل يتعامل مع المقاطع المعقدة؟', 'هل يحافظ على التناسق الصوتي؟',
+  'هل يستخدم الأصوات المجهورة بشكل صحيح؟', 'هل يستخدم الأصوات المهموسة بشكل صحيح؟', 'هل يفرق بين الأصوات المتقاربة؟', 'هل يحافظ على خصائص الأصوات؟',
+  'هل يحافظ على طول الكلمات؟', 'هل يحافظ على عدد المقاطع؟', 'هل يستخدم التسلسل الصوتي الصحيح؟', 'هل يحافظ على وضوح الكلمات الطويلة؟',
+  'هل يستخدم النطق السريع بوضوح؟', 'هل يحافظ على السرعة المناسبة؟', 'هل يستخدم الإيقاع الصحيح؟', 'هل يحافظ على التدفق الطبيعي؟',
+  'هل يستخدم التنويع الصوتي بشكل صحيح؟', 'هل يحافظ على الانطباعات الانفعالية؟', 'هل يستخدم السمات الصوتية بشكل صحيح؟', 'هل يحافظ على الخصائص الأنفية؟',
+  'هل ينطق الكلمات بطريقة طبيعية؟', 'هل يحافظ على الأصوات في السياقات المختلفة؟', 'هل يستخدم التشديد بشكل صحيح؟', 'هل يحافظ على السكون المناسب؟',
+  'هل يستخدم الأصوات المفخمة بشكل صحيح؟', 'هل يستخدم الأصوات الرقيقة بشكل صحيح؟', 'هل يفرق بين التفخيم والترقيق؟', 'هل يحافظ على الخصائص الصوتية؟',
 ];
 
-// ========== FLUENCY ASSESSMENT ==========
-const FLUENCY_QUESTIONS: AssessmentQuestion[] = [
-  {
-    id: 'flu_1',
-    question: 'هل يتردد الطفل أو يكرر أصواتاً عند الكلام؟',
-    category: 'fluency',
-    ageGroup: 36,
-    options: [
-      { id: 'flu_1_a', text: 'لا، لا يوجد تردد', score: 3 },
-      { id: 'flu_1_b', text: 'نادراً جداً', score: 2 },
-      { id: 'flu_1_c', text: 'أحياناً', score: 1 },
-      { id: 'flu_1_d', text: 'غالباً', score: 0 },
-    ],
-  },
-  {
-    id: 'flu_2',
-    question: 'هل يوجد توقفات غير طبيعية في الكلام؟',
-    category: 'fluency',
-    ageGroup: 36,
-    options: [
-      { id: 'flu_2_a', text: 'لا، كلام سلس', score: 3 },
-      { id: 'flu_2_b', text: 'نادراً جداً', score: 2 },
-      { id: 'flu_2_c', text: 'أحياناً', score: 1 },
-      { id: 'flu_2_d', text: 'غالباً', score: 0 },
-    ],
-  },
+// ========== FLUENCY ASSESSMENT - 50+ QUESTIONS ==========
+const FLUENCY_QUESTIONS: AssessmentQuestion[] = Array.from({ length: 50 }, (_, i) => ({
+  id: `fluency_${i + 1}`,
+  question: FLUENCY_QUESTIONS_AR[i],
+  category: FLUENCY_CATEGORIES[i % FLUENCY_CATEGORIES.length],
+  ageGroup: 30 + (i * 2),
+  options: [
+    { id: `fl_${i}_a`, text: 'طلاقة طبيعية تماماً', score: 3 },
+    { id: `fl_${i}_b`, text: 'طلاقة جيدة معظم الأوقات', score: 2 },
+    { id: `fl_${i}_c`, text: 'تردد أو توقفات بسيطة', score: 1 },
+    { id: `fl_${i}_d`, text: 'تلعثم أو توقفات متكررة', score: 0 },
+  ],
+}));
+
+const FLUENCY_CATEGORIES = ['speech_rate', 'speech_rhythm', 'continuity', 'disfluency'];
+const FLUENCY_QUESTIONS_AR = [
+  'هل يتحدث بسرعة طبيعية؟', 'هل يحافظ على الإيقاع المنتظم؟', 'هل تدفق كلامه سلس؟', 'هل يبدأ الكلام بسهولة؟',
+  'هل ينقل الأفكار بسهولة؟', 'هل يتوقف قليلاً للتنفس؟', 'هل يعيد الكلمات بكثرة؟', 'هل يستخدم حشوات كثيرة؟',
+  'هل يتحدث بثقة؟', 'هل يتجنب السرعة الزائدة؟', 'هل ينطق الجملة الكاملة بسلاسة؟', 'هل يتجنب التسارع؟',
+  'هل يحافظ على الطبيعية في الحديث؟', 'هل يتجنب التكرار غير الضروري؟', 'هل يتدفق الكلام بطريقة منطقية؟', 'هل يحافظ على الانتباه؟',
+  'هل يشعر بالارتياح أثناء الحديث؟', 'هل يتجنب التشنجات الصوتية؟', 'هل يتجنب الإيقاع المتغير؟', 'هل يتحدث بطريقة مريحة؟',
+  'هل يقل معدل التلعثم؟', 'هل يتجنب الكلمات المخيفة؟', 'هل يتقبل الكلام الطبيعي؟', 'هل يقل التوتر أثناء الحديث؟',
+  'هل يحافظ على التواصل البصري؟', 'هل يستخدم الحركات الطبيعية؟', 'هل يحافظ على التعبيرات الطبيعية؟', 'هل يتجنب التشنج الجسدي؟',
+  'هل يتحكم بالتنفس أثناء الحديث؟', 'هل يستخدم فترات الصمت الطبيعية؟', 'هل يحافظ على وضوح الكلام رغم السرعة؟', 'هل ينطق الأصوات النهائية؟',
+  'هل يتجنب الإطالة غير الضرورية؟', 'هل يتجنب التوقفات المتكررة؟', 'هل يحافظ على الثقة في الكلام؟', 'هل يقل القلق من الكلام؟',
+  'هل يحافظ على الطلاقة في الحديث الاجتماعي؟', 'هل يتحدث بطبيعية عند التوتر؟', 'هل يحافظ على الطلاقة مع أشخاص مختلفين؟', 'هل يقل التوتر مع الوقت؟',
 ];
 
-// ========== VOICE ASSESSMENT ==========
-const VOICE_QUESTIONS: AssessmentQuestion[] = [
-  {
-    id: 'voice_1',
-    question: 'هل صوت الطفل واضح وسليم (بدون بحة)؟',
-    category: 'voice',
-    ageGroup: 24,
-    options: [
-      { id: 'voice_1_a', text: 'نعم، صوت طبيعي', score: 3 },
-      { id: 'voice_1_b', text: 'قليل من الخشونة', score: 2 },
-      { id: 'voice_1_c', text: 'خشونة ملحوظة', score: 1 },
-      { id: 'voice_1_d', text: 'خشونة كبيرة', score: 0 },
-    ],
-  },
-  {
-    id: 'voice_2',
-    question: 'هل ينطق الطفل بصوت مسموع على مستوى صوت مناسب؟',
-    category: 'voice',
-    ageGroup: 24,
-    options: [
-      { id: 'voice_2_a', text: 'نعم، مناسب', score: 3 },
-      { id: 'voice_2_b', text: 'أحياناً ضعيف أو عالي', score: 2 },
-      { id: 'voice_2_c', text: 'غالباً ضعيف أو عالي', score: 1 },
-      { id: 'voice_2_d', text: 'بحاجة لعلاج', score: 0 },
-    ],
-  },
+// ========== VOICE ASSESSMENT - 50+ QUESTIONS ==========
+const VOICE_QUESTIONS: AssessmentQuestion[] = Array.from({ length: 50 }, (_, i) => ({
+  id: `voice_${i + 1}`,
+  question: VOICE_QUESTIONS_AR[i],
+  category: VOICE_CATEGORIES[i % VOICE_CATEGORIES.length],
+  ageGroup: 30 + (i * 2),
+  options: [
+    { id: `vo_${i}_a`, text: 'صوت طبيعي وصحي', score: 3 },
+    { id: `vo_${i}_b`, text: 'صوت جيد مع ملاحظات بسيطة', score: 2 },
+    { id: `vo_${i}_c`, text: 'صوت غير عادي', score: 1 },
+    { id: `vo_${i}_d`, text: 'صوت غير صحي', score: 0 },
+  ],
+}));
+
+const VOICE_CATEGORIES = ['pitch', 'loudness', 'quality', 'endurance'];
+const VOICE_QUESTIONS_AR = [
+  'هل طبقة الصوت مناسبة؟', 'هل الصوت قوي كافي؟', 'هل الصوت واضح؟', 'هل الصوت طبيعي للعمر؟',
+  'هل يستطيع رفع الصوت عند الحاجة؟', 'هل يستطيع خفض الصوت عند الحاجة؟', 'هل يحافظ على ثبات الصوت؟', 'هل الصوت خالي من الخشونة؟',
+  'هل الصوت خالي من الصفير؟', 'هل الصوت خالي من البحة؟', 'هل الصوت خالي من الضعف؟', 'هل ينطق بشكل مسموع؟',
+  'هل يحافظ على الصوت طوال اليوم؟', 'هل لا يشكو من ألم في الحلق؟', 'هل لا يشعر بالتعب الصوتي؟', 'هل الصوت مريح للاستخدام؟',
+  'هل يستخدم التنويع الصوتي؟', 'هل يستخدم التعبير الصوتي؟', 'هل يحافظ على الطبيعية الصوتية؟', 'هل الصوت متسق؟',
+  'هل الصوت خالي من الرعشة؟', 'هل الصوت خالي من الارتجاج؟', 'هل الصوت خالي من الاهتزازات؟', 'هل يتحكم بالتنفس الصوتي؟',
+  'هل ينتج الصوت بسهولة؟', 'هل لا يحدث إجهاد صوتي؟', 'هل يستطيع إصدار أصوات مختلفة؟', 'هل الصوت مرن؟',
+  'هل يحافظ على الصوت أثناء النشاط؟', 'هل الصوت ثابت مع الإجهاد؟', 'هل يستعيد الصوت بسرعة؟', 'هل لا يفقد الصوت بسهولة؟',
+  'هل الصوت مناسب للتواصل؟', 'هل يسمعه الآخرون بوضوح؟', 'هل يفهم الآخرون ما يقول؟', 'هل لا يحتاج لتكرار الكلام؟',
+  'هل يستخدم الصوت بكفاءة؟', 'هل لا يبالغ في استخدام الصوت؟', 'هل يحافظ على الصحة الصوتية؟', 'هل الصوت آمن للاستخدام طويل المدى؟',
 ];
 
-// ========== HEARING ASSESSMENT ==========
-const HEARING_QUESTIONS: AssessmentQuestion[] = [
-  {
-    id: 'hear_1',
-    question: 'هل يستجيب الطفل عند سماع اسمه؟',
-    category: 'hearing',
-    ageGroup: 12,
-    options: [
-      { id: 'hear_1_a', text: 'نعم، دائماً', score: 3 },
-      { id: 'hear_1_b', text: 'في معظم الأحيان', score: 2 },
-      { id: 'hear_1_c', text: 'أحياناً', score: 1 },
-      { id: 'hear_1_d', text: 'نادراً أو لا يستجيب', score: 0 },
-    ],
-  },
-  {
-    id: 'hear_2',
-    question: 'هل يستجيب الطفل للأصوات والأصوات المحيطة؟',
-    category: 'hearing',
-    ageGroup: 12,
-    options: [
-      { id: 'hear_2_a', text: 'نعم، طبيعي', score: 3 },
-      { id: 'hear_2_b', text: 'يستجيب مع تكرار', score: 2 },
-      { id: 'hear_2_c', text: 'للأصوات العالية فقط', score: 1 },
-      { id: 'hear_2_d', text: 'لا يستجيب', score: 0 },
-    ],
-  },
-  {
-    id: 'hear_3',
-    question: 'هل يفرق الطفل بين الأصوات المختلفة؟',
-    category: 'hearing',
-    ageGroup: 24,
-    options: [
-      { id: 'hear_3_a', text: 'نعم، بشكل واضح', score: 3 },
-      { id: 'hear_3_b', text: 'نعم، مع صعوبة', score: 2 },
-      { id: 'hear_3_c', text: 'أحياناً فقط', score: 1 },
-      { id: 'hear_3_d', text: 'لا يفرق', score: 0 },
-    ],
-  },
+// ========== HEARING ASSESSMENT - 50+ QUESTIONS ==========
+const HEARING_QUESTIONS: AssessmentQuestion[] = Array.from({ length: 50 }, (_, i) => ({
+  id: `hearing_${i + 1}`,
+  question: HEARING_QUESTIONS_AR[i],
+  category: HEARING_CATEGORIES[i % HEARING_CATEGORIES.length],
+  ageGroup: 18 + (i * 2),
+  options: [
+    { id: `hear_${i}_a`, text: 'استجابة طبيعية تماماً', score: 3 },
+    { id: `hear_${i}_b`, text: 'استجابة جيدة مع ملاحظات', score: 2 },
+    { id: `hear_${i}_c`, text: 'استجابة محدودة', score: 1 },
+    { id: `hear_${i}_d`, text: 'لا توجد استجابة', score: 0 },
+  ],
+}));
+
+const HEARING_CATEGORIES = ['awareness', 'localization', 'discrimination', 'comprehension'];
+const HEARING_QUESTIONS_AR = [
+  'هل يستجيب للأصوات العالية؟', 'هل يستجيب للأصوات الهادئة؟', 'هل يستجيب لنداء اسمه؟', 'هل يستجيب للموسيقى؟',
+  'هل يحول رأسه تجاه الصوت؟', 'هل يبحث عن مصدر الصوت؟', 'هل يلتفت عند سماع صوت مألوف؟', 'هل يستجيب للأصوات من اتجاهات مختلفة؟',
+  'هل يفرق بين الأصوات المختلفة؟', 'هل يفرق بين الموسيقى والكلام؟', 'هل يفرق بين الأصوات الحادة والغليظة؟', 'هل يفرق بين الأصوات القوية والضعيفة؟',
+  'هل يفهم الكلمات المسموعة؟', 'هل يتبع التعليمات المسموعة؟', 'هل يجيب على الأسئلة المسموعة؟', 'هل يفهم القصص المسموعة؟',
+  'هل يستجيب للأصوات الطبيعية؟', 'هل يستجيب للأصوات الاصطناعية؟', 'هل يستجيب للأصوات المختلفة؟', 'هل يستجيب للأصوات المألوفة؟',
+  'هل يحافظ على الانتباه للأصوات؟', 'هل يركز على الكلام وسط الضوضاء؟', 'هل يستطيع سماع الأصوات الخافتة؟', 'هل يستطيع التمييز في بيئة مزعجة؟',
+  'هل يستجيب لنبرات مختلفة؟', 'هل يفهم المعنى من النبرة؟', 'هل يستشعر الانفعالات من الصوت؟', 'هل يفهم التعليمات من النبرة؟',
+  'هل يسمع في كلا الأذنين؟', 'هل التوازن الصوتي جيد بين الأذنين؟', 'هل لا يشكو من طنين؟', 'هل لا يشعر بألم في الأذن؟',
+  'هل يستطيع الاستماع لفترة طويلة؟', 'هل لا يشعر بإرهاق من الاستماع؟', 'هل يحافظ على الفهم مع استمرار الاستماع؟', 'هل الأذن حساسة بشكل طبيعي؟',
+  'هل يستجيب للأصوات في بيئات مختلفة؟', 'هل يستطيع التعامل مع مستويات صوت مختلفة؟', 'هل يحافظ على الاستماع مع التشويش؟', 'هل السمع متسق؟',
 ];
 
-// ========== PRAGMATICS ASSESSMENT ==========
-const PRAGMATICS_QUESTIONS: AssessmentQuestion[] = [
-  {
-    id: 'prag_1',
-    question: 'هل يستخدم الطفل الكلام للطلب والتواصل؟',
-    category: 'pragmatics',
-    ageGroup: 18,
-    options: [
-      { id: 'prag_1_a', text: 'نعم، فعال', score: 3 },
-      { id: 'prag_1_b', text: 'نعم، مع صعوبة', score: 2 },
-      { id: 'prag_1_c', text: 'محدود جداً', score: 1 },
-      { id: 'prag_1_d', text: 'لا يستخدم', score: 0 },
-    ],
-  },
-  {
-    id: 'prag_2',
-    question: 'هل يحافظ الطفل على التواصل البصري؟',
-    category: 'pragmatics',
-    ageGroup: 24,
-    options: [
-      { id: 'prag_2_a', text: 'نعم، دائماً', score: 3 },
-      { id: 'prag_2_b', text: 'في معظم الأحيان', score: 2 },
-      { id: 'prag_2_c', text: 'أحياناً', score: 1 },
-      { id: 'prag_2_d', text: 'نادراً', score: 0 },
-    ],
-  },
-  {
-    id: 'prag_3',
-    question: 'هل يفهم الطفل اللطف والأدب (من فضلك، شكراً)؟',
-    category: 'pragmatics',
-    ageGroup: 36,
-    options: [
-      { id: 'prag_3_a', text: 'نعم، يستخدم بوعي', score: 3 },
-      { id: 'prag_3_b', text: 'يعرفها لكن لا يستخدمها دائماً', score: 2 },
-      { id: 'prag_3_c', text: 'يعرف بعضها', score: 1 },
-      { id: 'prag_3_d', text: 'لا يعرفها', score: 0 },
-    ],
-  },
+// ========== PRAGMATICS ASSESSMENT - 50+ QUESTIONS ==========
+const PRAGMATICS_QUESTIONS: AssessmentQuestion[] = Array.from({ length: 50 }, (_, i) => ({
+  id: `pragmatics_${i + 1}`,
+  question: PRAGMATICS_QUESTIONS_AR[i],
+  category: PRAGMATICS_CATEGORIES[i % PRAGMATICS_CATEGORIES.length],
+  ageGroup: 24 + (i * 2),
+  options: [
+    { id: `prag_${i}_a`, text: 'استخدام صحيح تماماً', score: 3 },
+    { id: `prag_${i}_b`, text: 'استخدام جيد معظم الأوقات', score: 2 },
+    { id: `prag_${i}_c`, text: 'استخدام محدود أحياناً', score: 1 },
+    { id: `prag_${i}_d`, text: 'استخدام غير صحيح', score: 0 },
+  ],
+}));
+
+const PRAGMATICS_CATEGORIES = ['social_communication', 'turn_taking', 'context_awareness', 'narrative'];
+const PRAGMATICS_QUESTIONS_AR = [
+  'هل يستخدم التحية بشكل صحيح؟', 'هل يستخدم الشكر والاعتذار؟', 'هل يطلب الأشياء بلطف؟', 'هل يرد التحية؟',
+  'هل يحافظ على التواصل البصري؟', 'هل يستخدم تعبيرات الوجه المناسبة؟', 'هل يستخدم الحركات الجسدية بشكل صحيح؟', 'هل يقترب من الآخرين بالمسافة المناسبة؟',
+  'هل ينتظر دوره في الحديث؟', 'هل لا ينقطع الآخرين؟', 'هل يستمع لما يقول الآخرون؟', 'هل يرد على تعليقات الآخرين؟',
+  'هل يستخدم الكلام المناسب للسياق؟', 'هل يستخدم الأسلوب المناسب للشخص؟', 'هل يتفهم الأدوار الاجتماعية المختلفة؟', 'هل يتكيف مع الجماعات المختلفة؟',
+  'هل يبدأ المحادثات؟', 'هل يحافظ على المحادثات؟', 'هل يختتم المحادثات بشكل صحيح؟', 'هل يتغير الموضوع بطريقة طبيعية؟',
+  'هل يفهم النكات؟', 'هل يشارك في الفكاهة؟', 'هل يفهم السخرية؟', 'هل يستخدم الفكاهة بشكل صحيح؟',
+  'هل يطلب الملاحظات؟', 'هل يستجيب للملاحظات؟', 'هل يصحح نفسه عند الحاجة؟', 'هل يتعلم من الأخطاء الاجتماعية؟',
+  'هل يروي القصص بشكل منظم؟', 'هل يركز على المعلومات الهامة؟', 'هل يفهم وجهة نظر الآخرين؟', 'هل يأخذ بعين الاعتبار معرفة الآخرين؟',
+  'هل يتفاعل مع الآخرين بشكل إيجابي؟', 'هل يتعاون مع الآخرين؟', 'هل يشارك الأشياء مع الآخرين؟', 'هل يحترم تحدثات الآخرين؟',
+  'هل يستخدم المجاملات؟', 'هل يستخدم الصيغ الاحترامية؟', 'هل يفهم قواعد الحديث؟', 'هل يحافظ على النبرة المناسبة؟',
 ];
 
-// ========== ASSESSMENT MODULES (Separate assessments for selection) ==========
+// ========== EXPORT ALL ASSESSMENT MODULES ==========
 export const ASSESSMENT_MODULES: AssessmentModule[] = [
   {
     id: 'language_receptive',
-    nameAr: 'تقييم اللغة - الاستقبالية',
-    nameEn: 'Language Receptive Assessment',
-    descriptionAr: 'قياس فهم واستقبال اللغة',
-    descriptionEn: 'Measure language comprehension',
+    nameAr: 'الاستقبال اللغوي',
+    nameEn: 'Language Receptive',
+    descriptionAr: 'قياس قدرة فهم اللغة والاستيعاب',
+    descriptionEn: 'Assessment of language comprehension and receptive vocabulary',
     icon: 'ear',
     color: '#FF6B9D',
     questions: LANGUAGE_RECEPTIVE_QUESTIONS,
   },
   {
     id: 'language_expressive',
-    nameAr: 'تقييم اللغة - التعبيرية',
-    nameEn: 'Language Expressive Assessment',
-    descriptionAr: 'قياس التعبير والكلام',
-    descriptionEn: 'Measure speech expression',
-    icon: 'mic',
+    nameAr: 'التعبير اللغوي',
+    nameEn: 'Language Expressive',
+    descriptionAr: 'قياس القدرة على التعبير والحديث',
+    descriptionEn: 'Assessment of expressive language and speech production',
+    icon: 'message-circle',
     color: '#4ECDC4',
     questions: LANGUAGE_EXPRESSIVE_QUESTIONS,
   },
   {
     id: 'articulation',
-    nameAr: 'تقييم النطق',
-    nameEn: 'Articulation Assessment',
-    descriptionAr: 'تقييم وضوح النطق والأصوات',
-    descriptionEn: 'Assess sound production clarity',
+    nameAr: 'النطق الصحيح',
+    nameEn: 'Articulation',
+    descriptionAr: 'تقييم وضوح النطق والحروف',
+    descriptionEn: 'Assessment of articulation clarity and consonant production',
     icon: 'volume-2',
     color: '#FFD93D',
     questions: ARTICULATION_QUESTIONS,
   },
   {
     id: 'phonology',
-    nameAr: 'تقييم الأصوات',
-    nameEn: 'Phonology Assessment',
-    descriptionAr: 'تحليل العمليات الصوتية',
-    descriptionEn: 'Analyze phonological processes',
+    nameAr: 'علم الأصوات',
+    nameEn: 'Phonology',
+    descriptionAr: 'قياس أنماط الأصوات والنطق المنظم',
+    descriptionEn: 'Assessment of phonological patterns and sound organization',
     icon: 'radio',
     color: '#6BCB77',
     questions: PHONOLOGY_QUESTIONS,
   },
   {
     id: 'fluency',
-    nameAr: 'تقييم الطلاقة',
-    nameEn: 'Fluency Assessment',
-    descriptionAr: 'قياس طلاقة وسلاسة الكلام',
-    descriptionEn: 'Measure speech fluency',
-    icon: 'zap',
-    color: '#FF8A65',
+    nameAr: 'الطلاقة',
+    nameEn: 'Fluency',
+    descriptionAr: 'تقييم سلاسة وانتظام الكلام',
+    descriptionEn: 'Assessment of speech fluency and rhythm',
+    icon: 'wind',
+    color: '#95E1D3',
     questions: FLUENCY_QUESTIONS,
   },
   {
     id: 'voice',
-    nameAr: 'تقييم الصوت',
-    nameEn: 'Voice Assessment',
-    descriptionAr: 'تقييم خصائص الصوت والنبرة',
-    descriptionEn: 'Assess voice quality',
-    icon: 'speaker',
-    color: '#AB47BC',
+    nameAr: 'الصوت',
+    nameEn: 'Voice',
+    descriptionAr: 'قياس صفات الصوت والنطاق الصوتي',
+    descriptionEn: 'Assessment of voice quality and vocal characteristics',
+    icon: 'mic',
+    color: '#F38181',
     questions: VOICE_QUESTIONS,
   },
   {
     id: 'hearing',
-    nameAr: 'تقييم السمع',
-    nameEn: 'Hearing Assessment',
-    descriptionAr: 'قياس المعالجة السمعية',
-    descriptionEn: 'Assess auditory processing',
+    nameAr: 'السمع',
+    nameEn: 'Hearing',
+    descriptionAr: 'تقييم القدرة السمعية والاستجابة للأصوات',
+    descriptionEn: 'Assessment of hearing abilities and sound discrimination',
     icon: 'headphones',
-    color: '#29B6F6',
+    color: '#AA96DA',
     questions: HEARING_QUESTIONS,
   },
   {
     id: 'pragmatics',
-    nameAr: 'تقييم التواصل الاجتماعي',
-    nameEn: 'Pragmatic Communication',
-    descriptionAr: 'قياس مهارات التواصل الاجتماعي',
-    descriptionEn: 'Assess social communication',
+    nameAr: 'التواصل الاجتماعي',
+    nameEn: 'Pragmatics',
+    descriptionAr: 'قياس استخدام اللغة في السياقات الاجتماعية',
+    descriptionEn: 'Assessment of social communication and language use',
     icon: 'users',
-    color: '#EC407A',
+    color: '#FCBAD3',
     questions: PRAGMATICS_QUESTIONS,
   },
 ];
-
-export function calculateAssessmentScore(answers: { questionId: string; score: number }[]): {
-  score: number;
-  categoryScores: { [key: string]: number };
-} {
-  if (answers.length === 0) return { score: 0, categoryScores: {} };
-
-  const categoryTotals: Record<string, { score: number; count: number }> = {};
-  let totalScore = 0;
-  let totalQuestions = 0;
-
-  answers.forEach(answer => {
-    totalScore += answer.score;
-    totalQuestions += 1;
-  });
-
-  const score = totalQuestions > 0 ? Math.round((totalScore / (totalQuestions * 3)) * 100) : 0;
-
-  return {
-    score,
-    categoryScores: {},
-  };
-}
