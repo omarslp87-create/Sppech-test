@@ -46,22 +46,21 @@ export default function InteractiveAssessmentScreen() {
   const [showSummary, setShowSummary] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Get ALL relevant questions based on age - NO LIMIT
+  // Get ALL relevant questions based on age - calculated directly
   const allQuestions = LANGUAGE_RECEPTIVE_QUESTIONS.filter(
     q => q.ageRange.min <= childAge && childAge <= q.ageRange.max
   );
 
-  const [questions, setQuestions] = useState<typeof LANGUAGE_RECEPTIVE_QUESTIONS>([]);
-
   useEffect(() => {
-    // Load all questions
-    setQuestions(allQuestions);
+    // Just hide loading once component mounts
     setTimeout(() => setIsLoading(false), 300);
   }, []);
 
-  const currentQuestion = questions[currentQuestionIndex];
+  const currentQuestion = allQuestions[currentQuestionIndex];
 
   const handleResponse = (isCorrect: boolean) => {
+    if (!currentQuestion) return;
+    
     const newResponse = {
       questionId: currentQuestion.id,
       isCorrect,
@@ -71,7 +70,7 @@ export default function InteractiveAssessmentScreen() {
     setResponses([...responses, newResponse]);
 
     // Move to next question or show summary
-    if (currentQuestionIndex < questions.length - 1) {
+    if (currentQuestionIndex < allQuestions.length - 1) {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     } else {
       setShowSummary(true);
@@ -126,7 +125,7 @@ export default function InteractiveAssessmentScreen() {
 
           <View style={styles.scoreRow}>
             <Text style={[styles.label, { color: colors.text }]}>الدرجة الخام:</Text>
-            <Text style={[styles.value, { color: colors.primary }]}>{rawScore} / {questions.length}</Text>
+            <Text style={[styles.value, { color: colors.primary }]}>{rawScore} / {allQuestions.length}</Text>
           </View>
 
           <View style={styles.scoreRow}>
@@ -184,14 +183,14 @@ export default function InteractiveAssessmentScreen() {
               style={[
                 styles.performanceFill,
                 {
-                  width: `${(rawScore / questions.length) * 100}%`,
+                  width: `${(rawScore / allQuestions.length) * 100}%`,
                   backgroundColor: colors.primary,
                 },
               ]}
             />
           </View>
           <Text style={[styles.performanceText, { color: colors.text }]}>
-            {Math.round((rawScore / questions.length) * 100)}% من الأسئلة صحيحة
+            {Math.round((rawScore / allQuestions.length) * 100)}% من الأسئلة صحيحة
           </Text>
         </View>
 
@@ -260,7 +259,7 @@ export default function InteractiveAssessmentScreen() {
           style={[
             styles.progressBar,
             {
-              width: `${((currentQuestionIndex + 1) / questions.length) * 100}%`,
+              width: `${((currentQuestionIndex + 1) / allQuestions.length) * 100}%`,
               backgroundColor: colors.primary,
             },
           ]}
@@ -268,7 +267,7 @@ export default function InteractiveAssessmentScreen() {
       </View>
 
       <Text style={[styles.progressText, { color: colors.text }]}>
-        السؤال {currentQuestionIndex + 1} من {questions.length}
+        السؤال {currentQuestionIndex + 1} من {allQuestions.length}
       </Text>
 
       {/* Question Card */}
@@ -363,8 +362,10 @@ export default function InteractiveAssessmentScreen() {
         <Pressable
           style={[styles.navButton, { borderColor: colors.primary, borderWidth: 2 }]}
           onPress={() => {
-            setResponses([...responses, { questionId: currentQuestion.id, isCorrect: false, questionNumber: currentQuestion.questionNumber }]);
-            if (currentQuestionIndex < questions.length - 1) {
+            if (currentQuestion) {
+              setResponses([...responses, { questionId: currentQuestion.id, isCorrect: false, questionNumber: currentQuestion.questionNumber }]);
+            }
+            if (currentQuestionIndex < allQuestions.length - 1) {
               setCurrentQuestionIndex(currentQuestionIndex + 1);
             } else {
               setShowSummary(true);
