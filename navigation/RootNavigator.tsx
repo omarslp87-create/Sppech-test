@@ -12,6 +12,7 @@ import MainHomeScreen from '@/screens/MainHomeScreen';
 import AssessmentDashboardScreen from '@/screens/AssessmentDashboardScreen';
 import AssessmentSelectionScreen from '@/screens/AssessmentSelectionScreen';
 import InteractiveAssessmentScreen from '@/screens/InteractiveAssessmentScreen';
+import ReceptiveLanguageScreen from '@/screens/ReceptiveLanguageScreen';
 import AssessmentResultScreen from '@/screens/AssessmentResultScreen';
 import TreatmentPlanScreen from '@/screens/TreatmentPlanScreen';
 import ResourceLibraryScreen from '@/screens/ResourceLibraryScreen';
@@ -34,10 +35,11 @@ export type RootStackParamList = {
   AssessmentDashboard: undefined;
   AssessmentSelection: undefined;
   Assessment: { assessmentType: AssessmentType };
-  AssessmentResult: { resultId: string };
+  AssessmentResult: { resultId: string; moduleId?: string; rawScore?: number; totalItems?: number; percentage?: number; responses?: any };
   TreatmentPlan: { childName: string; assessmentType: string; standardScore: number; clinicalCategory: string };
   ResourceLibrary: { libraryType: 'exercises' | 'articles' | 'videos' };
   LibraryDetail: { item: any; libraryType: string };
+  ReceptiveLanguage: undefined;
   Main: undefined;
   Exercises: undefined;
   Consultants: undefined;
@@ -181,6 +183,11 @@ export default function RootNavigator() {
             name="Assessment" 
             component={InteractiveAssessmentScreen}
             options={{ animation: 'slide_from_bottom' }}
+          />
+          <Stack.Screen 
+            name="ReceptiveLanguage" 
+            component={ReceptiveLanguageScreen}
+            options={{ headerShown: false, animation: 'slide_from_bottom' }}
           />
           <Stack.Screen 
             name="AssessmentResult" 

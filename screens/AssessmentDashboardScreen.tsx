@@ -20,7 +20,12 @@ export default function AssessmentDashboardScreen() {
   const navigation = useNavigation<NavigationProp>();
 
   const handleSelectAssessment = (assessmentId: string) => {
-    navigation.navigate('Assessment', { assessmentType: assessmentId as any });
+    // Navigate to Receptive Language screen for now (demo)
+    if (assessmentId === 'language_receptive') {
+      navigation.navigate('ReceptiveLanguage' as any);
+    } else {
+      navigation.navigate('Assessment', { assessmentType: assessmentId as any });
+    }
   };
 
   const renderAssessmentCard = ({ item }: { item: any }) => (
