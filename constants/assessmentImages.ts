@@ -1,5 +1,6 @@
 // Clinical Assessment Images - Imported for proper Expo loading
 // All images use require() for reliable cross-platform loading
+// OWLS-II FORMAT: Each option has DISTINCT individual picture
 
 export const ASSESSMENT_IMAGES = {
   // Animals
@@ -7,12 +8,20 @@ export const ASSESSMENT_IMAGES = {
   cat: require('@/public/images/cat_for_speech_assessment_card.png'),
   bird: require('@/public/images/bird_for_speech_assessment_card.png'),
   fish: require('@/public/images/fish_for_speech_assessment_card.png'),
+  blue_bird: require('@/public/images/blue_bird_single.png'),
   animals_set_2: require('@/public/images/animals_set_2_for_assessment.png'),
   
-  // Food & Fruits
+  // Food & Fruits - INDIVIDUAL
+  red_apple: require('@/public/images/red_apple_single.png'),
+  yellow_banana: require('@/public/images/yellow_banana_single.png'),
+  green_leaf: require('@/public/images/green_leaf_single.png'),
   fruits: require('@/public/images/fruits_for_assessment.png'),
   
-  // Colors
+  // Colors - INDIVIDUAL DISTINCT
+  red_color: require('@/public/images/red_color_assessment.png'),
+  blue_color: require('@/public/images/blue_color_assessment.png'),
+  yellow_color: require('@/public/images/yellow_color_assessment.png'),
+  green_color: require('@/public/images/green_color_assessment.png'),
   colors: require('@/public/images/colors_for_assessment.png'),
   
   // Household Objects
@@ -42,16 +51,25 @@ export const ASSESSMENT_IMAGES = {
 };
 
 // Map image URLs to actual imported images
+// OWLS-II FORMAT: Each image is distinct and individual
 export function getImageSource(imageUrl: string | undefined) {
   if (!imageUrl) return null;
   
-  const urlMap: { [key: string]: string } = {
+  const urlMap: { [key: string]: keyof typeof ASSESSMENT_IMAGES } = {
     'dog_for_speech_assessment_card.png': 'dog',
     'cat_for_speech_assessment_card.png': 'cat',
     'bird_for_speech_assessment_card.png': 'bird',
     'fish_for_speech_assessment_card.png': 'fish',
+    'blue_bird_single.png': 'blue_bird',
     'animals_set_2_for_assessment.png': 'animals_set_2',
+    'red_apple_single.png': 'red_apple',
+    'yellow_banana_single.png': 'yellow_banana',
+    'green_leaf_single.png': 'green_leaf',
     'fruits_for_assessment.png': 'fruits',
+    'red_color_assessment.png': 'red_color',
+    'blue_color_assessment.png': 'blue_color',
+    'yellow_color_assessment.png': 'yellow_color',
+    'green_color_assessment.png': 'green_color',
     'colors_for_assessment.png': 'colors',
     'household_objects_for_assessment.png': 'household_objects',
     'body_parts_for_assessment.png': 'body_parts',
@@ -65,6 +83,6 @@ export function getImageSource(imageUrl: string | undefined) {
   };
 
   const filename = imageUrl.split('/').pop() || '';
-  const key = urlMap[filename] as keyof typeof ASSESSMENT_IMAGES;
+  const key = urlMap[filename];
   return key && ASSESSMENT_IMAGES[key] ? ASSESSMENT_IMAGES[key] : null;
 }
