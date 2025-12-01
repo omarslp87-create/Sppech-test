@@ -8,27 +8,35 @@ import { getCommonScreenOptions } from '@/navigation/screenOptions';
 import WelcomeScreen from '@/screens/WelcomeScreen';
 import AuthScreen from '@/screens/AuthScreen';
 import AddChildScreen from '@/screens/AddChildScreen';
+import MainHomeScreen from '@/screens/MainHomeScreen';
 import AssessmentSelectionScreen from '@/screens/AssessmentSelectionScreen';
 import InteractiveAssessmentScreen from '@/screens/InteractiveAssessmentScreen';
 import AssessmentResultScreen from '@/screens/AssessmentResultScreen';
 import TreatmentPlanScreen from '@/screens/TreatmentPlanScreen';
+import ResourceLibraryScreen from '@/screens/ResourceLibraryScreen';
 import MainTabNavigator from '@/navigation/MainTabNavigator';
 import ExerciseDetailScreen from '@/screens/ExerciseDetailScreen';
 import ConsultantDetailScreen from '@/screens/ConsultantDetailScreen';
 import BookingScreen from '@/screens/BookingScreen';
 import SettingsScreen from '@/screens/SettingsScreen';
 import ManageChildrenScreen from '@/screens/ManageChildrenScreen';
+import ExercisesScreen from '@/screens/ExercisesScreen';
+import ConsultantsScreen from '@/screens/ConsultantsScreen';
 import type { AssessmentType } from '@/types';
 
 export type RootStackParamList = {
   Welcome: undefined;
   Auth: { mode: 'login' | 'signup' };
   AddChild: undefined;
+  MainHome: undefined;
   AssessmentSelection: undefined;
   Assessment: { assessmentType: AssessmentType };
   AssessmentResult: { resultId: string };
   TreatmentPlan: { childName: string; assessmentType: string; standardScore: number; clinicalCategory: string };
+  ResourceLibrary: { libraryType: 'exercises' | 'articles' | 'videos' };
   Main: undefined;
+  Exercises: undefined;
+  Consultants: undefined;
   ExerciseDetail: { exerciseId: string; levelId: string; pathId: string };
   ConsultantDetail: { consultantId: string };
   Booking: { consultantId: string; slotId: string };
@@ -69,13 +77,18 @@ export default function RootNavigator() {
         <Stack.Screen name="AddChild" component={AddChildScreen} />
       ) : needsAssessment ? (
         <>
+          <Stack.Screen name="MainHome" component={MainHomeScreen} />
           <Stack.Screen name="AssessmentSelection" component={AssessmentSelectionScreen} />
           <Stack.Screen name="Assessment" component={InteractiveAssessmentScreen} />
           <Stack.Screen name="AssessmentResult" component={AssessmentResultScreen} />
           <Stack.Screen name="TreatmentPlan" component={TreatmentPlanScreen} />
+          <Stack.Screen name="ResourceLibrary" component={ResourceLibraryScreen} />
+          <Stack.Screen name="Exercises" component={ExercisesScreen} />
+          <Stack.Screen name="Consultants" component={ConsultantsScreen} />
         </>
       ) : (
         <>
+          <Stack.Screen name="MainHome" component={MainHomeScreen} />
           <Stack.Screen name="Main" component={MainTabNavigator} />
           <Stack.Screen 
             name="ExerciseDetail" 
@@ -122,7 +135,33 @@ export default function RootNavigator() {
           <Stack.Screen 
             name="AssessmentSelection" 
             component={AssessmentSelectionScreen}
-            options={{ animation: 'slide_from_bottom' }}
+            options={{ 
+              animation: 'slide_from_bottom',
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen 
+            name="ResourceLibrary" 
+            component={ResourceLibraryScreen}
+            options={{ 
+              headerShown: false,
+              animation: 'slide_from_bottom',
+            }}
+          />
+          <Stack.Screen 
+            name="Exercises" 
+            component={ExercisesScreen}
+            options={{ 
+              headerShown: false,
+              animation: 'slide_from_bottom',
+            }}
+          />
+          <Stack.Screen 
+            name="Consultants" 
+            component={ConsultantsScreen}
+            options={{ 
+              headerShown: false,
+              animation: 'slide_from_bottom',
           />
           <Stack.Screen 
             name="Assessment" 
