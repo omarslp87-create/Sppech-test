@@ -50,39 +50,12 @@ export const ASSESSMENT_IMAGES = {
   voice: require('@/public/images/voice_quality_assessment.png'),
 };
 
-// Map image URLs to actual imported images
-// OWLS-II FORMAT: Each image is distinct and individual
+// FOR WEB: Return the imageUrl string directly (works with Expo web)
+// FOR NATIVE: Use require() through ASSESSMENT_IMAGES if needed
 export function getImageSource(imageUrl: string | undefined) {
   if (!imageUrl) return null;
   
-  const urlMap: { [key: string]: keyof typeof ASSESSMENT_IMAGES } = {
-    'dog_for_speech_assessment_card.png': 'dog',
-    'cat_for_speech_assessment_card.png': 'cat',
-    'bird_for_speech_assessment_card.png': 'bird',
-    'fish_for_speech_assessment_card.png': 'fish',
-    'blue_bird_single.png': 'blue_bird',
-    'animals_set_2_for_assessment.png': 'animals_set_2',
-    'red_apple_single.png': 'red_apple',
-    'yellow_banana_single.png': 'yellow_banana',
-    'green_leaf_single.png': 'green_leaf',
-    'fruits_for_assessment.png': 'fruits',
-    'red_color_assessment.png': 'red_color',
-    'blue_color_assessment.png': 'blue_color',
-    'yellow_color_assessment.png': 'yellow_color',
-    'green_color_assessment.png': 'green_color',
-    'colors_for_assessment.png': 'colors',
-    'household_objects_for_assessment.png': 'household_objects',
-    'body_parts_for_assessment.png': 'body_parts',
-    'action_verbs_for_assessment.png': 'action_verbs',
-    'size_concepts_for_assessment.png': 'size_concepts',
-    'clothing_for_assessment.png': 'clothing',
-    'articulation_phoneme_s.png': 'articulation_s',
-    'articulation_phoneme_sh.png': 'articulation_sh',
-    'fluency_assessment_indicators.png': 'fluency',
-    'voice_quality_assessment.png': 'voice',
-  };
-
-  const filename = imageUrl.split('/').pop() || '';
-  const key = urlMap[filename];
-  return key && ASSESSMENT_IMAGES[key] ? ASSESSMENT_IMAGES[key] : null;
+  // For Expo web, return the URL string directly
+  // The Image component will fetch from public folder
+  return { uri: imageUrl };
 }
