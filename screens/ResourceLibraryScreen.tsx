@@ -75,7 +75,7 @@ export default function ResourceLibraryScreen() {
       <Pressable
         style={[styles.libraryItem, { backgroundColor: theme.backgroundSecondary, marginBottom: Spacing.md }]}
         onPress={() => {
-          // Navigate to library detail if needed
+          navigation.navigate('LibraryDetail', { item, libraryType });
         }}
       >
         <View style={[styles.itemIconContainer, { backgroundColor: AppColors.primary + '15' }]}>
