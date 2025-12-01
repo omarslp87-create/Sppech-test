@@ -22,10 +22,10 @@ const RECEPTIVE_TEST_ITEMS = [
     questionEn: 'Point to: Book',
     category: 'Objects',
     options: [
-      { id: 'a', text: 'كتاب', emoji: '📚', isCorrect: true },
-      { id: 'b', text: 'قلم', emoji: '✏️', isCorrect: false },
-      { id: 'c', text: 'طاولة', emoji: '🪑', isCorrect: false },
-      { id: 'd', text: 'كرسي', emoji: '🛏️', isCorrect: false },
+      { id: 'a', text: 'Book', isCorrect: true },
+      { id: 'b', text: 'Pen', isCorrect: false },
+      { id: 'c', text: 'Table', isCorrect: false },
+      { id: 'd', text: 'Chair', isCorrect: false },
     ]
   },
   {
@@ -34,10 +34,10 @@ const RECEPTIVE_TEST_ITEMS = [
     questionEn: 'Point to: Apple',
     category: 'Food',
     options: [
-      { id: 'a', text: 'عصير', emoji: '🧃', isCorrect: false },
-      { id: 'b', text: 'تفاحة', emoji: '🍎', isCorrect: true },
-      { id: 'c', text: 'خبز', emoji: '🍞', isCorrect: false },
-      { id: 'd', text: 'موز', emoji: '🍌', isCorrect: false },
+      { id: 'a', text: 'Juice', isCorrect: false },
+      { id: 'b', text: 'Apple', isCorrect: true },
+      { id: 'c', text: 'Bread', isCorrect: false },
+      { id: 'd', text: 'Banana', isCorrect: false },
     ]
   },
   {
@@ -46,10 +46,10 @@ const RECEPTIVE_TEST_ITEMS = [
     questionEn: 'Point to: Lion',
     category: 'Animals',
     options: [
-      { id: 'a', text: 'قرد', emoji: '🐵', isCorrect: false },
-      { id: 'b', text: 'أسد', emoji: '🦁', isCorrect: true },
-      { id: 'c', text: 'فيل', emoji: '🐘', isCorrect: false },
-      { id: 'd', text: 'ببغاء', emoji: '🦜', isCorrect: false },
+      { id: 'a', text: 'Monkey', isCorrect: false },
+      { id: 'b', text: 'أسد',  isCorrect: true },
+      { id: 'c', text: 'فيل',  isCorrect: false },
+      { id: 'd', text: 'ببغاء',  isCorrect: false },
     ]
   },
   {
@@ -58,10 +58,10 @@ const RECEPTIVE_TEST_ITEMS = [
     questionEn: 'Point to: Nose',
     category: 'Body Parts',
     options: [
-      { id: 'a', text: 'العين', emoji: '👁️', isCorrect: false },
-      { id: 'b', text: 'الأنف', emoji: '👃', isCorrect: true },
-      { id: 'c', text: 'الأذن', emoji: '👂', isCorrect: false },
-      { id: 'd', text: 'الفم', emoji: '👄', isCorrect: false },
+      { id: 'a', text: 'العين',  isCorrect: false },
+      { id: 'b', text: 'الأنف',  isCorrect: true },
+      { id: 'c', text: 'الأذن',  isCorrect: false },
+      { id: 'd', text: 'الفم',  isCorrect: false },
     ]
   },
   {
@@ -70,10 +70,10 @@ const RECEPTIVE_TEST_ITEMS = [
     questionEn: 'Point to: Sun',
     category: 'Nature',
     options: [
-      { id: 'a', text: 'القمر', emoji: '🌙', isCorrect: false },
-      { id: 'b', text: 'النجم', emoji: '⭐', isCorrect: false },
-      { id: 'c', text: 'الشمس', emoji: '☀️', isCorrect: true },
-      { id: 'd', text: 'السحابة', emoji: '☁️', isCorrect: false },
+      { id: 'a', text: 'القمر',  isCorrect: false },
+      { id: 'b', text: 'النجم',  isCorrect: false },
+      { id: 'c', text: 'الشمس',  isCorrect: true },
+      { id: 'd', text: 'السحابة',  isCorrect: false },
     ]
   },
   {
@@ -82,10 +82,10 @@ const RECEPTIVE_TEST_ITEMS = [
     questionEn: 'Point to: Running',
     category: 'Actions',
     options: [
-      { id: 'a', text: 'يجلس', emoji: '🪑', isCorrect: false },
-      { id: 'b', text: 'يركض', emoji: '🏃', isCorrect: true },
-      { id: 'c', text: 'ينام', emoji: '😴', isCorrect: false },
-      { id: 'd', text: 'يأكل', emoji: '🍴', isCorrect: false },
+      { id: 'a', text: 'يجلس',  isCorrect: false },
+      { id: 'b', text: 'يركض',  isCorrect: true },
+      { id: 'c', text: 'ينام',  isCorrect: false },
+      { id: 'd', text: 'يأكل',  isCorrect: false },
     ]
   },
 ];
