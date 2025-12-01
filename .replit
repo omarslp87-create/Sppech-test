@@ -4,46 +4,6 @@ modules = ["nodejs-22"]
 [nix]
 channel = "stable-24_05"
 
-[[ports]]
-localPort = 8081
-externalPort = 80
-
-[[ports]]
-localPort = 8082
-externalPort = 3000
-
-[[ports]]
-localPort = 33437
-externalPort = 4200
-
-[[ports]]
-localPort = 34189
-externalPort = 3003
-
-[[ports]]
-localPort = 36191
-externalPort = 6000
-
-[[ports]]
-localPort = 36793
-externalPort = 5173
-
-[[ports]]
-localPort = 38937
-externalPort = 3002
-
-[[ports]]
-localPort = 39029
-externalPort = 3001
-
-[[ports]]
-localPort = 39461
-externalPort = 6800
-
-[[ports]]
-localPort = 45767
-externalPort = 5000
-
 [workflows]
 runButton = "Project"
 
@@ -116,3 +76,7 @@ value = "1"
 path = "/*"
 name = "expo-sfv-version"
 value = "0"
+
+[[ports]]
+localPort = 36287
+externalPort = 80

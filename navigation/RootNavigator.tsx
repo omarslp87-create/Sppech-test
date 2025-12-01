@@ -9,6 +9,7 @@ import WelcomeScreen from '@/screens/WelcomeScreen';
 import AuthScreen from '@/screens/AuthScreen';
 import AddChildScreen from '@/screens/AddChildScreen';
 import MainHomeScreen from '@/screens/MainHomeScreen';
+import AssessmentDashboardScreen from '@/screens/AssessmentDashboardScreen';
 import AssessmentSelectionScreen from '@/screens/AssessmentSelectionScreen';
 import InteractiveAssessmentScreen from '@/screens/InteractiveAssessmentScreen';
 import AssessmentResultScreen from '@/screens/AssessmentResultScreen';
@@ -30,6 +31,7 @@ export type RootStackParamList = {
   Auth: { mode: 'login' | 'signup' };
   AddChild: undefined;
   MainHome: undefined;
+  AssessmentDashboard: undefined;
   AssessmentSelection: undefined;
   Assessment: { assessmentType: AssessmentType };
   AssessmentResult: { resultId: string };
