@@ -110,8 +110,6 @@ export function getImageSource(imageUrl: string | undefined) {
     'child_sleeping_in_bed,_assessment_picture.png': require('@/public/images/child_sleeping_in_bed,_assessment_picture.png'),
     'child_running_fast,_assessment_picture.png': require('@/public/images/child_running_fast,_assessment_picture.png'),
     'ball_rolling_motion,_assessment_picture.png': require('@/public/images/ball_rolling_motion,_assessment_picture.png'),
-    'blue_bird_single.png': require('@/public/images/blue_bird_single.png'),
-    'green_leaf_single.png': require('@/public/images/green_leaf_single.png'),
   };
   
   return imageMap[filename] || null;
