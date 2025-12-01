@@ -49,78 +49,17 @@ const articulationQuestions: AssessmentQuestion[] = [
   { id: 'art012', question: 'التمييز بين الأصوات المتشابهة (ب/ف، س/ش، ت/ط)', category: 'consonant_contrast', ageGroup: 32, options: [{ id: 'art012_a', text: 'تمييز واضح', score: 3, imageUrl: CLINICAL_IMAGES.articulation_position_initial }, { id: 'art012_b', text: 'تمييز معظم الأوقات', score: 2, imageUrl: CLINICAL_IMAGES.articulation_position_medial }, { id: 'art012_c', text: 'تمييز ضعيف', score: 1, imageUrl: CLINICAL_IMAGES.articulation_position_final }, { id: 'art012_d', text: 'لا يميز', score: 0, imageUrl: CLINICAL_IMAGES.articulation_position_example }] },
 ];
 
-// ===== PHONOLOGY: SOUND PATTERNS (12 items) =====
-const phonologyQuestions = Array.from({ length: 12 }, (_, i) => ({
-  id: `phon_${String(i + 1).padStart(3, '0')}`,
-  question: `أنماط الأصوات - البند ${i + 1}: تحليل النمط الصوتي`,
-  category: 'phonological',
-  ageGroup: 24 + i * 2,
-  options: [
-    { id: `p${i}_a`, text: 'ممتاز - نمط صحيح', score: 3, imageUrl: (Object.values(CLINICAL_IMAGES) as string[])[i * 2 % Object.values(CLINICAL_IMAGES).length] },
-    { id: `p${i}_b`, text: 'جيد - نمط غالباً صحيح', score: 2, imageUrl: (Object.values(CLINICAL_IMAGES) as string[])[(i * 2 + 1) % Object.values(CLINICAL_IMAGES).length] },
-    { id: `p${i}_c`, text: 'متوسط - نمط أحياناً خاطئ', score: 1, imageUrl: (Object.values(CLINICAL_IMAGES) as string[])[(i * 3) % Object.values(CLINICAL_IMAGES).length] },
-    { id: `p${i}_d`, text: 'ضعيف - نمط دائماً خاطئ', score: 0, imageUrl: (Object.values(CLINICAL_IMAGES) as string[])[(i * 3 + 1) % Object.values(CLINICAL_IMAGES).length] },
-  ],
-}));
+// SIMPLIFIED: Phonology, Fluency, Voice, Hearing, Pragmatics use direct image references
+const imageArr = [CLINICAL_IMAGES.phonology_pattern1, CLINICAL_IMAGES.phonology_pattern2, CLINICAL_IMAGES.phonology_pattern3, CLINICAL_IMAGES.phonology_pattern4, CLINICAL_IMAGES.phonology_pattern5, CLINICAL_IMAGES.phonology_pattern6, CLINICAL_IMAGES.phonology_pattern7, CLINICAL_IMAGES.phonology_pattern8, CLINICAL_IMAGES.phonology_pattern9, CLINICAL_IMAGES.phonology_pattern10, CLINICAL_IMAGES.phonology_pattern11, CLINICAL_IMAGES.phonology_pattern12];
 
-// ===== FLUENCY: SPEECH SMOOTHNESS (12 items) =====
-const fluencyQuestions = Array.from({ length: 12 }, (_, i) => ({
-  id: `fl_${String(i + 1).padStart(3, '0')}`,
-  question: `الطلاقة والانسيابية - البند ${i + 1}: سلاسة الكلام`,
-  category: 'fluency',
-  ageGroup: 30 + i * 2,
-  options: [
-    { id: `f${i}_a`, text: 'ممتاز - كلام سلس جداً', score: 3, imageUrl: (Object.values(CLINICAL_IMAGES) as string[])[i % Object.values(CLINICAL_IMAGES).length] },
-    { id: `f${i}_b`, text: 'جيد - كلام سلس معظماً', score: 2, imageUrl: (Object.values(CLINICAL_IMAGES) as string[])[(i + 1) % Object.values(CLINICAL_IMAGES).length] },
-    { id: `f${i}_c`, text: 'متوسط - بعض التردد', score: 1, imageUrl: (Object.values(CLINICAL_IMAGES) as string[])[(i + 2) % Object.values(CLINICAL_IMAGES).length] },
-    { id: `f${i}_d`, text: 'ضعيف - تردد كبير', score: 0, imageUrl: (Object.values(CLINICAL_IMAGES) as string[])[(i + 3) % Object.values(CLINICAL_IMAGES).length] },
-  ],
-}));
-
-// ===== VOICE: VOCAL QUALITY (12 items) =====
-const voiceQuestions = Array.from({ length: 12 }, (_, i) => ({
-  id: `vo_${String(i + 1).padStart(3, '0')}`,
-  question: `صفات الصوت - البند ${i + 1}: جودة الصوت`,
-  category: 'voice',
-  ageGroup: 30 + i * 2,
-  options: [
-    { id: `v${i}_a`, text: 'ممتاز - صوت واضح قوي', score: 3, imageUrl: (Object.values(CLINICAL_IMAGES) as string[])[i % Object.values(CLINICAL_IMAGES).length] },
-    { id: `v${i}_b`, text: 'جيد - صوت واضح معظماً', score: 2, imageUrl: (Object.values(CLINICAL_IMAGES) as string[])[(i + 1) % Object.values(CLINICAL_IMAGES).length] },
-    { id: `v${i}_c`, text: 'متوسط - صوت ضعيف أحياناً', score: 1, imageUrl: (Object.values(CLINICAL_IMAGES) as string[])[(i + 2) % Object.values(CLINICAL_IMAGES).length] },
-    { id: `v${i}_d`, text: 'ضعيف - صوت غير واضح', score: 0, imageUrl: (Object.values(CLINICAL_IMAGES) as string[])[(i + 3) % Object.values(CLINICAL_IMAGES).length] },
-  ],
-}));
-
-// ===== HEARING: AUDITORY PROCESSING (12 items) =====
-const hearingQuestions = Array.from({ length: 12 }, (_, i) => ({
-  id: `hr_${String(i + 1).padStart(3, '0')}`,
-  question: `القدرة السمعية - البند ${i + 1}: معالجة سمعية`,
-  category: 'hearing',
-  ageGroup: 18 + i * 2,
-  options: [
-    { id: `h${i}_a`, text: 'ممتاز - استجابة فورية', score: 3, imageUrl: (Object.values(CLINICAL_IMAGES) as string[])[i % Object.values(CLINICAL_IMAGES).length] },
-    { id: `h${i}_b`, text: 'جيد - استجابة صحيحة', score: 2, imageUrl: (Object.values(CLINICAL_IMAGES) as string[])[(i + 1) % Object.values(CLINICAL_IMAGES).length] },
-    { id: `h${i}_c`, text: 'متوسط - استجابة متأخرة', score: 1, imageUrl: (Object.values(CLINICAL_IMAGES) as string[])[(i + 2) % Object.values(CLINICAL_IMAGES).length] },
-    { id: `h${i}_d`, text: 'ضعيف - لا استجابة', score: 0, imageUrl: (Object.values(CLINICAL_IMAGES) as string[])[(i + 3) % Object.values(CLINICAL_IMAGES).length] },
-  ],
-}));
-
-// ===== PRAGMATICS: SOCIAL COMMUNICATION (12 items) =====
-const pragmaticsQuestions = Array.from({ length: 12 }, (_, i) => ({
-  id: `pr_${String(i + 1).padStart(3, '0')}`,
-  question: `التواصل الاجتماعي - البند ${i + 1}: استخدام اللغة الاجتماعي`,
-  category: 'pragmatics',
-  ageGroup: 24 + i * 2,
-  options: [
-    { id: `g${i}_a`, text: 'ممتاز - تواصل مناسب', score: 3, imageUrl: (Object.values(CLINICAL_IMAGES) as string[])[i % Object.values(CLINICAL_IMAGES).length] },
-    { id: `g${i}_b`, text: 'جيد - تواصل عادة مناسب', score: 2, imageUrl: (Object.values(CLINICAL_IMAGES) as string[])[(i + 1) % Object.values(CLINICAL_IMAGES).length] },
-    { id: `g${i}_c`, text: 'متوسط - تواصل أحياناً غير مناسب', score: 1, imageUrl: (Object.values(CLINICAL_IMAGES) as string[])[(i + 2) % Object.values(CLINICAL_IMAGES).length] },
-    { id: `g${i}_d`, text: 'ضعيف - تواصل غير مناسب', score: 0, imageUrl: (Object.values(CLINICAL_IMAGES) as string[])[(i + 3) % Object.values(CLINICAL_IMAGES).length] },
-  ],
-}));
+const phonologyQuestions = Array.from({ length: 12 }, (_, i) => ({ id: `phon_${String(i + 1).padStart(3, '0')}`, question: `أنماط الأصوات - البند ${i + 1}: تحليل النمط الصوتي`, category: 'phonological', ageGroup: 24 + i * 2, options: [{ id: `p${i}_a`, text: 'ممتاز - نمط صحيح', score: 3, imageUrl: imageArr[i % 12] }, { id: `p${i}_b`, text: 'جيد - نمط غالباً صحيح', score: 2, imageUrl: imageArr[(i + 1) % 12] }, { id: `p${i}_c`, text: 'متوسط - نمط أحياناً خاطئ', score: 1, imageUrl: imageArr[(i + 2) % 12] }, { id: `p${i}_d`, text: 'ضعيف - نمط دائماً خاطئ', score: 0, imageUrl: imageArr[(i + 3) % 12] }] }));
+const fluencyQuestions = Array.from({ length: 12 }, (_, i) => ({ id: `fl_${String(i + 1).padStart(3, '0')}`, question: `الطلاقة والانسيابية - البند ${i + 1}: سلاسة الكلام`, category: 'fluency', ageGroup: 30 + i * 2, options: [{ id: `f${i}_a`, text: 'ممتاز - كلام سلس جداً', score: 3, imageUrl: imageArr[i % 12] }, { id: `f${i}_b`, text: 'جيد - كلام سلس معظماً', score: 2, imageUrl: imageArr[(i + 1) % 12] }, { id: `f${i}_c`, text: 'متوسط - بعض التردد', score: 1, imageUrl: imageArr[(i + 2) % 12] }, { id: `f${i}_d`, text: 'ضعيف - تردد كبير', score: 0, imageUrl: imageArr[(i + 3) % 12] }] }));
+const voiceQuestions = Array.from({ length: 12 }, (_, i) => ({ id: `vo_${String(i + 1).padStart(3, '0')}`, question: `صفات الصوت - البند ${i + 1}: جودة الصوت`, category: 'voice', ageGroup: 30 + i * 2, options: [{ id: `v${i}_a`, text: 'ممتاز - صوت واضح قوي', score: 3, imageUrl: imageArr[i % 12] }, { id: `v${i}_b`, text: 'جيد - صوت واضح معظماً', score: 2, imageUrl: imageArr[(i + 1) % 12] }, { id: `v${i}_c`, text: 'متوسط - صوت ضعيف أحياناً', score: 1, imageUrl: imageArr[(i + 2) % 12] }, { id: `v${i}_d`, text: 'ضعيف - صوت غير واضح', score: 0, imageUrl: imageArr[(i + 3) % 12] }] }));
+const hearingQuestions = Array.from({ length: 12 }, (_, i) => ({ id: `hr_${String(i + 1).padStart(3, '0')}`, question: `القدرة السمعية - البند ${i + 1}: معالجة سمعية`, category: 'hearing', ageGroup: 18 + i * 2, options: [{ id: `h${i}_a`, text: 'ممتاز - استجابة فورية', score: 3, imageUrl: imageArr[i % 12] }, { id: `h${i}_b`, text: 'جيد - استجابة صحيحة', score: 2, imageUrl: imageArr[(i + 1) % 12] }, { id: `h${i}_c`, text: 'متوسط - استجابة متأخرة', score: 1, imageUrl: imageArr[(i + 2) % 12] }, { id: `h${i}_d`, text: 'ضعيف - لا استجابة', score: 0, imageUrl: imageArr[(i + 3) % 12] }] }));
+const pragmaticsQuestions = Array.from({ length: 12 }, (_, i) => ({ id: `pr_${String(i + 1).padStart(3, '0')}`, question: `التواصل الاجتماعي - البند ${i + 1}: استخدام اللغة الاجتماعي`, category: 'pragmatics', ageGroup: 24 + i * 2, options: [{ id: `g${i}_a`, text: 'ممتاز - تواصل مناسب', score: 3, imageUrl: imageArr[i % 12] }, { id: `g${i}_b`, text: 'جيد - تواصل عادة مناسب', score: 2, imageUrl: imageArr[(i + 1) % 12] }, { id: `g${i}_c`, text: 'متوسط - تواصل أحياناً غير مناسب', score: 1, imageUrl: imageArr[(i + 2) % 12] }, { id: `g${i}_d`, text: 'ضعيف - تواصل غير مناسب', score: 0, imageUrl: imageArr[(i + 3) % 12] }] }));
 
 export const ASSESSMENT_MODULES: AssessmentModule[] = [
-  { id: 'language_receptive', nameAr: 'الاستقبال اللغوي', nameEn: 'Language Receptive', descriptionAr: 'قياس قدرة فهم وإستيعاب اللغة', descriptionEn: 'Assessment of language comprehension', icon: 'ear', color: '#FF6B9D', questions: languageReceptiveQuestions },
+  { id: 'language_receptive', nameAr: 'الاستقبال اللغوي', nameEn: 'Language Receptive', descriptionAr: 'قياس قدرة فهم وإستيعاب اللغة', descriptionEn: 'Assessment of language comprehension', icon: 'list', color: '#FF6B9D', questions: languageReceptiveQuestions },
   { id: 'language_expressive', nameAr: 'التعبير اللغوي', nameEn: 'Language Expressive', descriptionAr: 'قياس القدرة على إنتاج وتعبير اللغة', descriptionEn: 'Assessment of expressive language', icon: 'message-circle', color: '#4ECDC4', questions: languageExpressiveQuestions },
   { id: 'articulation', nameAr: 'النطق الصحيح', nameEn: 'Articulation', descriptionAr: 'تقييم وضوح وصحة النطق الصوتي', descriptionEn: 'Assessment of articulation clarity', icon: 'volume-2', color: '#FFD93D', questions: articulationQuestions },
   { id: 'phonology', nameAr: 'علم الأصوات', nameEn: 'Phonology', descriptionAr: 'قياس أنماط الأصوات والتنظيم الصوتي', descriptionEn: 'Assessment of phonological patterns', icon: 'radio', color: '#6BCB77', questions: phonologyQuestions },
