@@ -56,6 +56,7 @@ export interface AssessmentResult {
   categoryScores: { [key: string]: number };
   recommendations: string;
   completedAt: string;
+  clinicalData?: string;
 }
 
 export interface TherapyPath {

@@ -11,7 +11,8 @@ import { ThemedView } from '@/components/ThemedView';
 import { useTheme } from '@/hooks/useTheme';
 import { useAuth } from '@/contexts/AuthContext';
 import { storage, generateId } from '@/utils/storage';
-import { ASSESSMENT_MODULES, calculateAssessmentScore } from '@/data/assessmentQuestions';
+import { ASSESSMENT_MODULES } from '@/data/assessmentQuestions';
+import { scoreAssessment } from '@/data/assessmentScoringEngine';
 import { Spacing, BorderRadius, AppColors } from '@/constants/theme';
 import type { AssessmentResult, AssessmentType } from '@/types';
 import type { RootStackParamList } from '@/navigation/RootNavigator';
@@ -60,29 +61,38 @@ export default function AssessmentScreen({ navigation, route }: AssessmentScreen
   };
 
   const completeAssessment = async (finalAnswers: { questionId: string; score: number }[]) => {
-    const { score, categoryScores } = calculateAssessmentScore(finalAnswers);
+    // Calculate child age in months
+    const childAgeMonths = activeChild?.age ? activeChild.age * 12 : 0;
     
-    // Generate recommendations based on score
-    let recommendations = '';
-    if (score >= 80) {
-      recommendations = 'أداء ممتاز - الطفل في مستوى جيد جداً';
-    } else if (score >= 60) {
-      recommendations = 'أداء جيد - قد يحتاج لتعزيز بعض المهارات';
-    } else if (score >= 40) {
-      recommendations = 'أداء متوسط - يوصى بالعمل على تحسين المهارات';
-    } else {
-      recommendations = 'أداء متأخر - يوصى بالتقييم والتدخل المتخصص';
-    }
-
+    // Use professional standardized scoring engine
+    const scoreResult = scoreAssessment(assessmentType, finalAnswers, childAgeMonths);
+    
+    // Store assessment result with full clinical data
     const result: AssessmentResult = {
       id: generateId(),
       childId: activeChild?.id,
       userId: user?.id || '',
       assessmentType,
-      score,
-      categoryScores,
-      recommendations,
+      score: scoreResult.standardScore,
+      categoryScores: {
+        raw_score: scoreResult.rawScore,
+        standard_score: scoreResult.standardScore,
+        percentile: scoreResult.percentileRank,
+      },
+      recommendations: scoreResult.recommendations,
       completedAt: new Date().toISOString(),
+      // Store full clinical data as JSON string
+      clinicalData: JSON.stringify({
+        rawScore: scoreResult.rawScore,
+        maxRawScore: scoreResult.maxRawScore,
+        standardScore: scoreResult.standardScore,
+        percentileRank: scoreResult.percentileRank,
+        ageEquivalent: scoreResult.ageEquivalent,
+        confidenceInterval: scoreResult.confidenceInterval,
+        interpretation: scoreResult.interpretation,
+        severity: scoreResult.severity,
+        clinicalSummary: scoreResult.clinicalSummary,
+      }),
     };
 
     await storage.addAssessmentResult(result);
