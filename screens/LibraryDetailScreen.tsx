@@ -59,29 +59,75 @@ export default function LibraryDetailScreen() {
   }
 
   const renderMaterialItem = ({ item: material, index }: { item: any; index: number }) => (
-    <Animated.View entering={FadeInUp.delay(index * 30)}>
+    <Animated.View entering={FadeInUp.delay(index * 20)}>
       <Pressable
-        style={[styles.materialItem, { backgroundColor: theme.backgroundSecondary, marginBottom: Spacing.lg, paddingVertical: Spacing.xl, paddingHorizontal: Spacing.lg }]}
+        style={[
+          styles.materialItem,
+          {
+            backgroundColor: theme.backgroundSecondary,
+            marginBottom: Spacing.xl,
+            paddingVertical: Spacing.xl + 4,
+            paddingHorizontal: Spacing.lg,
+            borderRadius: BorderRadius.lg,
+            flexDirection: 'row',
+            alignItems: 'center',
+          },
+        ]}
         onPress={() => {
           // Material selection action
         }}
       >
-        <View style={[styles.numberBadge, { backgroundColor: AppColors.primary, width: 50, height: 50 }]}>
-          <ThemedText type="bodyBold" style={{ color: 'white', fontWeight: '700', fontSize: 18 }}>
-            {index + 1}
-          </ThemedText>
-        </View>
-
-        <View style={{ flex: 1, marginHorizontal: Spacing.lg }}>
-          <ThemedText type="bodyBold" style={[styles.materialTitle, { fontSize: 16, marginBottom: Spacing.sm }]}>
+        <View
+          style={{
+            flexDirection: 'column',
+            flex: 1,
+            marginRight: Spacing.lg,
+          }}
+        >
+          <ThemedText
+            type="bodyBold"
+            style={{
+              fontSize: 18,
+              fontWeight: '700',
+              marginBottom: Spacing.sm,
+              color: theme.text,
+            }}
+          >
             {material.titleAr}
           </ThemedText>
-          <ThemedText type="body" style={[styles.materialDesc, { color: theme.textSecondary, fontSize: 14, lineHeight: 20 }]}>
+          <ThemedText
+            type="body"
+            style={{
+              color: theme.textSecondary,
+              fontSize: 13,
+              lineHeight: 18,
+            }}
+          >
             {material.descAr}
           </ThemedText>
         </View>
 
-        <Feather name="chevron-left" size={24} color={AppColors.primary} />
+        <View
+          style={{
+            backgroundColor: AppColors.primary,
+            width: 56,
+            height: 56,
+            borderRadius: 16,
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}
+        >
+          <ThemedText
+            type="bodyBold"
+            style={{
+              color: 'white',
+              fontWeight: '700',
+              fontSize: 20,
+            }}
+          >
+            {index + 1}
+          </ThemedText>
+        </View>
       </Pressable>
     </Animated.View>
   );
@@ -156,12 +202,15 @@ export default function LibraryDetailScreen() {
             المواد والموارد ({materials.length})
           </ThemedText>
 
-          <FlatList
-            data={materials}
-            renderItem={renderMaterialItem}
-            keyExtractor={(material) => material.id}
-            scrollEnabled={false}
-          />
+          <View style={{ marginTop: Spacing.lg }}>
+            <FlatList
+              data={materials}
+              renderItem={renderMaterialItem}
+              keyExtractor={(item, idx) => `${item.id}-${idx}`}
+              scrollEnabled={false}
+              contentContainerStyle={{ paddingHorizontal: 0 }}
+            />
+          </View>
 
           <Pressable
             style={[styles.accessButton, { backgroundColor: AppColors.primary, marginTop: Spacing.xl }]}
