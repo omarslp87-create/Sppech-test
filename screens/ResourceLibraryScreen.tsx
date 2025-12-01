@@ -34,7 +34,7 @@ const LIBRARY_DATA = {
       { id: 'development', titleAr: 'تطور اللغة عند الأطفال', descAr: 'مراحل النمو اللغوي الطبيعي', icon: 'book-open', count: 50 },
       { id: 'delay', titleAr: 'تأخر اللغة عند الأطفال', descAr: 'الأسباب والتدخل المبكر', icon: 'alert-circle', count: 50 },
       { id: 'fluency-disorders', titleAr: 'التلعثم والطلاقة', descAr: 'فهم وعلاج مشاكل الطلاقة', icon: 'help-circle', count: 50 },
-      { id: 'articulation-tips', titleAr: 'تحسين النطق عند الأطفال', descAr: 'نصائح عملية للآباء', icon: 'lightbulb', count: 50 },
+      { id: 'articulation-tips', titleAr: 'تحسين النطق عند الأطفال', descAr: 'نصائح عملية للآباء', icon: 'star', count: 50 },
       { id: 'home-activities', titleAr: 'الأنشطة المنزلية للتطور اللغوي', descAr: 'ألعاب وأنشطة سهلة', icon: 'home', count: 50 },
       { id: 'bilingualism', titleAr: 'ثنائية اللغة والنمو اللغوي', descAr: 'تأثير تعدد اللغات على الأطفال', icon: 'globe', count: 50 },
     ],
