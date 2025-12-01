@@ -29,7 +29,7 @@ export default function AssessmentSelectionScreen({ navigation }: AssessmentSele
   return (
     <ThemedView style={styles.container}>
       <View style={[styles.header, { paddingTop: insets.top + Spacing.xl }]}>
-        <Pressable onPress={() => navigation.navigate('Home')} style={styles.backButton}>
+        <Pressable onPress={() => navigation.navigate('MainHome')} style={styles.backButton}>
           <Feather name="arrow-right" size={24} color={theme.text} />
         </Pressable>
         <ThemedText type="h1" style={styles.title}>
