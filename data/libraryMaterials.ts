@@ -4,6 +4,9 @@ export interface Material {
   descAr: string;
   duration?: string;
   level?: string;
+  modelingInstructions?: string[];
+  repetitions?: number;
+  tips?: string[];
 }
 
 export interface LibraryCategory {
@@ -21,11 +24,46 @@ export const LIBRARY_EXERCISES: LibraryCategory[] = [
     descAr: 'تدريبات على النطق الصحيح',
     icon: 'volume-2',
     materials: [
-      { id: '1', titleAr: 'نطق حرف الألف', descAr: 'تمرين تدريجي لنطق الألف بشكل صحيح' },
-      { id: '2', titleAr: 'نطق حرف الباء', descAr: 'ممارسة نطق حرف الباء مع الحركات' },
-      { id: '3', titleAr: 'نطق حرف التاء', descAr: 'تقوية عضلات النطق لحرف التاء' },
-      { id: '4', titleAr: 'نطق حروف الحلق', descAr: 'تمارين متخصصة لأصوات الحلق' },
-      { id: '5', titleAr: 'النطق المتسلسل للحروف', descAr: 'ربط الحروف في تسلسل متزايد الصعوبة' },
+      { 
+        id: '1', 
+        titleAr: 'نطق حرف الألف', 
+        descAr: 'تمرين تدريجي لنطق الألف بشكل صحيح',
+        repetitions: 5,
+        modelingInstructions: ['افتح الفم قليلاً', 'أخرج الهواء من الحلق', 'لا تحرك الفم كثيراً'],
+        tips: ['نطق الألف يخرج من الحلق', 'تأكد من عدم إغلاق الفم تماماً']
+      },
+      { 
+        id: '2', 
+        titleAr: 'نطق حرف الباء', 
+        descAr: 'ممارسة نطق حرف الباء مع الحركات',
+        repetitions: 5,
+        modelingInstructions: ['أغلق الشفاه معاً', 'ثم افتحهما بسرعة', 'أخرج الهواء'],
+        tips: ['الباء صوت شفوي', 'تأكد من غلق الشفاه قبل النطق']
+      },
+      { 
+        id: '3', 
+        titleAr: 'نطق حرف التاء', 
+        descAr: 'تقوية عضلات النطق لحرف التاء',
+        repetitions: 5,
+        modelingInstructions: ['ضع اللسان خلف الأسنان العليا', 'أغلق مسار الهواء', 'ثم أطلقه فجأة'],
+        tips: ['التاء صوت أسناني', 'نطقه يشبه الطاء لكن بدون تفخيم']
+      },
+      { 
+        id: '4', 
+        titleAr: 'نطق حروف الحلق', 
+        descAr: 'تمارين متخصصة لأصوات الحلق',
+        repetitions: 8,
+        modelingInstructions: ['أرخِ الحلق', 'انطق من أعمق الحلق', 'احس بالاهتزاز'],
+        tips: ['احرص على الشعور باهتزاز الحبال الصوتية']
+      },
+      { 
+        id: '5', 
+        titleAr: 'النطق المتسلسل للحروف', 
+        descAr: 'ربط الحروف في تسلسل متزايد الصعوبة',
+        repetitions: 10,
+        modelingInstructions: ['ابدأ ببطء', 'زيادة السرعة تدريجياً', 'الحفاظ على الوضوح'],
+        tips: ['لا تسرع كثيراً في البداية', 'استمع لنفسك بتركيز']
+      },
       { id: '6', titleAr: 'نطق حرف الثاء', descAr: 'تدريبات على الأصوات الرقيقة' },
       { id: '7', titleAr: 'نطق حرف الجيم', descAr: 'ممارسة الجيم المصري والشامي' },
       { id: '8', titleAr: 'نطق حرف الحاء', descAr: 'تمارين متقدمة للحاء' },
