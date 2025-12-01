@@ -71,8 +71,8 @@ export function getImageSource(imageUrl: string | undefined) {
     // Individual fruits - DISTINCT
     'red_apple_single.png': require('@/public/images/red_apple_single.png'),
     'yellow_banana_single.png': require('@/public/images/yellow_banana_single.png'),
-    'orange_fruit_single.png': require('@/public/images/orange_fruit_single.png'),
-    'purple_grape_single.png': require('@/public/images/purple_grape_single.png'),
+    'green_leaf_single.png': require('@/public/images/green_leaf_single.png'),
+    'blue_bird_single.png': require('@/public/images/blue_bird_single.png'),
     
     // Individual colors - DISTINCT
     'red_color_assessment.png': require('@/public/images/red_color_assessment.png'),

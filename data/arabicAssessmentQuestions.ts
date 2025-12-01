@@ -67,8 +67,8 @@ export const LANGUAGE_RECEPTIVE_QUESTIONS: AssessmentQuestion[] = [
     pictures: [
       { id: 'apple', imageUrl: '/images/red_apple_single.png', label: 'تفاحة', isCorrect: true },
       { id: 'banana', imageUrl: '/images/yellow_banana_single.png', label: 'موز', isCorrect: false },
-      { id: 'orange', imageUrl: '/images/orange_fruit_single.png', label: 'برتقالة', isCorrect: false },
-      { id: 'grape', imageUrl: '/images/purple_grape_single.png', label: 'عنب', isCorrect: false },
+      { id: 'green_leaf', imageUrl: '/images/green_leaf_single.png', label: 'ورقة', isCorrect: false },
+      { id: 'blue_bird', imageUrl: '/images/blue_bird_single.png', label: 'طائر', isCorrect: false },
     ],
     scoringRules: 'الإجابة الصحيحة: تفاحة',
     norms: { ageGroup: '3-4', meanRawScore: 18, sdRawScore: 2.5, percentileRanks: { 16: 16, 18: 50, 20: 84 } },
