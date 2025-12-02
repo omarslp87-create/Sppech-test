@@ -162,7 +162,7 @@ export default function ReceptiveLanguageScreen() {
               style={[
                 styles.option,
                 {
-                  backgroundColor: AppColors.surface,
+                  backgroundColor: AppColors.accent + '15',
                   borderColor:
                     selectedId === option.id
                       ? option.isCorrect
