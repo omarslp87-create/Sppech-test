@@ -5,7 +5,7 @@ import { ScreenScrollView } from '@/components/ScreenScrollView';
 export default function ReceptiveLanguageScreen() {
   const [i, setI] = useState(0);
   const [s, setS] = useState(0);
-  const [sel, setSel] = useState(null);
+  const [sel, setSel] = useState<string | null>(null);
   const [show, setShow] = useState(false);
 
   const items = [
