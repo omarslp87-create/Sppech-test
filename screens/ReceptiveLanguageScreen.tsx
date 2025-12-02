@@ -131,7 +131,7 @@ export default function ReceptiveLanguageScreen() {
   };
 
   return (
-    <ScreenScrollView insets={insets} theme={theme}>
+    <ScreenScrollView>
       <View style={styles.container}>
         <View style={[styles.header, { backgroundColor: AppColors.primary + '20' }]}>
           <ThemedText style={styles.headerTitle}>Language Receptive</ThemedText>
