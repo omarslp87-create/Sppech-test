@@ -26,7 +26,7 @@ export default function ReceptiveLanguageScreen() {
   const item = items[i];
   const total = items.length;
 
-  const handle = (oid, ok) => {
+  const handle = (oid: string, ok: boolean) => {
     setSel(oid);
     setShow(true);
     setTimeout(() => {
