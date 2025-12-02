@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { View, Pressable, StyleSheet, Dimensions, ActivityIndicator } from 'react-native';
+import React, { useState } from 'react';
+import { View, Pressable, StyleSheet, Dimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
-import { useNavigation, useRoute } from '@react-navigation/native';
-import Animated, { FadeInUp, ZoomIn } from 'react-native-reanimated';
+import { useNavigation } from '@react-navigation/native';
+import Animated, { FadeInUp } from 'react-native-reanimated';
 
 import { ScreenScrollView } from '@/components/ScreenScrollView';
 import { ThemedText } from '@/components/ThemedText';
@@ -14,13 +14,10 @@ import { Spacing, BorderRadius, AppColors } from '@/constants/theme';
 const { width } = Dimensions.get('window');
 const BUTTON_WIDTH = (width - Spacing.lg * 2 - Spacing.md) / 2;
 
-// Receptive Language Test Data - Word-to-Picture Matching
-const RECEPTIVE_TEST_ITEMS = [
+const TEST_ITEMS = [
   {
-    id: 'r001',
-    questionAr: 'أشر إلى الكتاب',
-    questionEn: 'Point to: Book',
-    category: 'Objects',
+    id: '1',
+    question: 'Point to: Book',
     options: [
       { id: 'a', text: 'Book', isCorrect: true },
       { id: 'b', text: 'Pen', isCorrect: false },
@@ -29,10 +26,8 @@ const RECEPTIVE_TEST_ITEMS = [
     ]
   },
   {
-    id: 'r002',
-    questionAr: 'أشر إلى التفاحة',
-    questionEn: 'Point to: Apple',
-    category: 'Food',
+    id: '2',
+    question: 'Point to: Apple',
     options: [
       { id: 'a', text: 'Juice', isCorrect: false },
       { id: 'b', text: 'Apple', isCorrect: true },
@@ -41,51 +36,43 @@ const RECEPTIVE_TEST_ITEMS = [
     ]
   },
   {
-    id: 'r003',
-    questionAr: 'أشر إلى الأسد',
-    questionEn: 'Point to: Lion',
-    category: 'Animals',
+    id: '3',
+    question: 'Point to: Lion',
     options: [
       { id: 'a', text: 'Monkey', isCorrect: false },
-      { id: 'b', text: 'أسد',  isCorrect: true },
-      { id: 'c', text: 'فيل',  isCorrect: false },
-      { id: 'd', text: 'ببغاء',  isCorrect: false },
+      { id: 'b', text: 'Lion', isCorrect: true },
+      { id: 'c', text: 'Elephant', isCorrect: false },
+      { id: 'd', text: 'Parrot', isCorrect: false },
     ]
   },
   {
-    id: 'r004',
-    questionAr: 'أشر إلى الأنف',
-    questionEn: 'Point to: Nose',
-    category: 'Body Parts',
+    id: '4',
+    question: 'Point to: Nose',
     options: [
-      { id: 'a', text: 'العين',  isCorrect: false },
-      { id: 'b', text: 'الأنف',  isCorrect: true },
-      { id: 'c', text: 'الأذن',  isCorrect: false },
-      { id: 'd', text: 'الفم',  isCorrect: false },
+      { id: 'a', text: 'Eye', isCorrect: false },
+      { id: 'b', text: 'Nose', isCorrect: true },
+      { id: 'c', text: 'Ear', isCorrect: false },
+      { id: 'd', text: 'Mouth', isCorrect: false },
     ]
   },
   {
-    id: 'r005',
-    questionAr: 'أشر إلى الشمس',
-    questionEn: 'Point to: Sun',
-    category: 'Nature',
+    id: '5',
+    question: 'Point to: Sun',
     options: [
-      { id: 'a', text: 'القمر',  isCorrect: false },
-      { id: 'b', text: 'النجم',  isCorrect: false },
-      { id: 'c', text: 'الشمس',  isCorrect: true },
-      { id: 'd', text: 'السحابة',  isCorrect: false },
+      { id: 'a', text: 'Moon', isCorrect: false },
+      { id: 'b', text: 'Star', isCorrect: false },
+      { id: 'c', text: 'Sun', isCorrect: true },
+      { id: 'd', text: 'Cloud', isCorrect: false },
     ]
   },
   {
-    id: 'r006',
-    questionAr: 'أشر إلى يركض',
-    questionEn: 'Point to: Running',
-    category: 'Actions',
+    id: '6',
+    question: 'Point to: Running',
     options: [
-      { id: 'a', text: 'يجلس',  isCorrect: false },
-      { id: 'b', text: 'يركض',  isCorrect: true },
-      { id: 'c', text: 'ينام',  isCorrect: false },
-      { id: 'd', text: 'يأكل',  isCorrect: false },
+      { id: 'a', text: 'Sitting', isCorrect: false },
+      { id: 'b', text: 'Running', isCorrect: true },
+      { id: 'c', text: 'Sleeping', isCorrect: false },
+      { id: 'd', text: 'Eating', isCorrect: false },
     ]
   },
 ];
@@ -98,24 +85,23 @@ interface Response {
 
 export default function ReceptiveLanguageScreen() {
   const insets = useSafeAreaInsets();
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
   const { theme } = useTheme();
   
-  const [currentItemIndex, setCurrentItemIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(0);
   const [responses, setResponses] = useState<Response[]>([]);
-  const [selectedOption, setSelectedOption] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [showResult, setShowResult] = useState(false);
-  const [isProcessing, setIsProcessing] = useState(false);
 
-  const currentItem = RECEPTIVE_TEST_ITEMS[currentItemIndex];
-  const totalItems = RECEPTIVE_TEST_ITEMS.length;
-  const progress = ((currentItemIndex) / totalItems) * 100;
+  const currentItem = TEST_ITEMS[currentIndex];
+  const total = TEST_ITEMS.length;
+  const progress = ((currentIndex + 1) / total) * 100;
+  const correct = responses.filter(r => r.isCorrect).length;
 
-  const handleSelectOption = (optionId: string, isCorrect: boolean) => {
-    setSelectedOption(optionId);
+  const handleSelect = (optionId: string, isCorrect: boolean) => {
+    setSelectedId(optionId);
     setShowResult(true);
-    setIsProcessing(true);
-
+    
     setTimeout(() => {
       const newResponse: Response = {
         itemId: currentItem.id,
@@ -124,280 +110,163 @@ export default function ReceptiveLanguageScreen() {
       };
       setResponses([...responses, newResponse]);
       
-      // Move to next item or finish
-      if (currentItemIndex < totalItems - 1) {
+      if (currentIndex < total - 1) {
         setTimeout(() => {
-          setCurrentItemIndex(currentItemIndex + 1);
-          setSelectedOption(null);
+          setCurrentIndex(currentIndex + 1);
+          setSelectedId(null);
           setShowResult(false);
-          setIsProcessing(false);
         }, 1500);
       } else {
         setTimeout(() => {
-          handleFinishAssessment();
+          navigation.navigate('AssessmentResult' as any, {
+            resultId: `receptive_${Date.now()}`,
+            moduleId: 'language_receptive',
+            rawScore: correct,
+            totalItems: total,
+            percentage: (correct / total) * 100,
+          } as any);
         }, 1500);
       }
     }, 500);
   };
 
-  const handleFinishAssessment = () => {
-    const correctCount = responses.filter(r => r.isCorrect).length;
-    const percentage = (correctCount / totalItems) * 100;
-    
-    // Navigate to results with assessment data
-    navigation.navigate('AssessmentResult' as any, {
-      resultId: `receptive_${Date.now()}`,
-      moduleId: 'language_receptive',
-      rawScore: correctCount,
-      totalItems,
-      percentage,
-    } as any);
-  };
-
-  const currentItemOptions = currentItem.options;
-
   return (
-    <ThemedView style={styles.container}>
-      {/* Header */}
-      <View style={[styles.header, { paddingTop: insets.top }]}>
-        <Pressable onPress={() => navigation.goBack()}>
-          <Feather name="chevron-left" size={28} color={AppColors.primary} />
-        </Pressable>
-        <View style={styles.headerCenter}>
-          <ThemedText style={styles.headerTitle}>التقييم اللغوي الاستقبالي</ThemedText>
-          <ThemedText style={styles.headerSubtitle}>اختر الصورة الصحيحة</ThemedText>
+    <ScreenScrollView insets={insets} theme={theme}>
+      <View style={styles.container}>
+        <View style={[styles.header, { backgroundColor: AppColors.primary + '20' }]}>
+          <ThemedText style={styles.headerTitle}>Language Receptive</ThemedText>
+          <ThemedText style={styles.progress}>
+            Item {currentIndex + 1} of {total}
+          </ThemedText>
         </View>
-        <View style={{ width: 28 }} />
-      </View>
 
-      {/* Progress Bar */}
-      <View style={[styles.progressContainer, { backgroundColor: theme.backgroundSecondary }]}>
-        <View style={styles.progressTextContainer}>
-          <ThemedText style={styles.progressText}>{currentItemIndex + 1} / {totalItems}</ThemedText>
-        </View>
-        <View style={[styles.progressBar, { backgroundColor: theme.backgroundDefault }]}>
-          <Animated.View
+        <View style={styles.progressBar}>
+          <View
             style={[
               styles.progressFill,
               { width: `${progress}%`, backgroundColor: AppColors.primary },
             ]}
           />
         </View>
-      </View>
 
-      <ScreenScrollView contentContainerStyle={styles.content}>
-        {/* Question */}
-        <Animated.View entering={FadeInUp} style={styles.questionContainer}>
-          <ThemedText style={styles.questionText}>{currentItem.questionAr}</ThemedText>
-          <ThemedText style={styles.categoryBadge}>{currentItem.category}</ThemedText>
+        <Animated.View entering={FadeInUp} style={styles.questionCard}>
+          <ThemedText style={styles.question}>{currentItem.question}</ThemedText>
         </Animated.View>
 
-        {/* Options Grid */}
         <View style={styles.optionsGrid}>
-          {currentItemOptions.map((option, idx) => (
-            <Animated.View
+          {currentItem.options.map((option) => (
+            <Pressable
               key={option.id}
-              entering={ZoomIn.delay(idx * 100)}
-              style={styles.optionWrapper}
-            >
-              <Pressable
-                onPress={() => !isProcessing && handleSelectOption(option.id, option.isCorrect)}
-                disabled={isProcessing}
-                style={[
-                  styles.optionButton,
-                  {
-                    backgroundColor: selectedOption === option.id
-                      ? option.isCorrect
-                        ? '#D4EDDA'
-                        : '#F8D7DA'
-                      : theme.backgroundSecondary,
-                    borderColor: selectedOption === option.id
+              onPress={() => handleSelect(option.id, option.isCorrect)}
+              disabled={showResult}
+              style={[
+                styles.option,
+                {
+                  backgroundColor: AppColors.surface,
+                  borderColor:
+                    selectedId === option.id
                       ? option.isCorrect
                         ? AppColors.success
                         : AppColors.error
                       : 'transparent',
-                    opacity: isProcessing && selectedOption !== option.id ? 0.5 : 1,
-                  },
-                ]}
-              >
-                <ThemedText style={styles.emoji}>{option.emoji}</ThemedText>
-                <ThemedText style={styles.optionText}>{option.text}</ThemedText>
-
-                {showResult && selectedOption === option.id && (
-                  <View style={styles.resultIcon}>
-                    <Feather
-                      name={option.isCorrect ? 'check-circle' : 'x-circle'}
-                      size={24}
-                      color={option.isCorrect ? AppColors.success : AppColors.error}
-                    />
-                  </View>
-                )}
-              </Pressable>
-            </Animated.View>
+                  opacity: showResult && selectedId !== option.id ? 0.5 : 1,
+                },
+              ]}
+            >
+              {showResult && selectedId === option.id && (
+                <Feather
+                  name={option.isCorrect ? 'check-circle' : 'x-circle'}
+                  size={24}
+                  color={option.isCorrect ? AppColors.success : AppColors.error}
+                  style={styles.icon}
+                />
+              )}
+              <ThemedText style={styles.optionText}>{option.text}</ThemedText>
+            </Pressable>
           ))}
         </View>
 
-        {/* Feedback Message */}
-        {showResult && selectedOption && (
-          <Animated.View entering={FadeInUp} style={styles.feedbackContainer}>
-            {currentItemOptions.find(o => o.id === selectedOption)?.isCorrect ? (
-              <View style={[styles.feedback, { backgroundColor: '#D4EDDA' }]}>
-                <Feather name="check-circle" size={20} color={AppColors.success} />
-                <ThemedText style={[styles.feedbackText, { color: AppColors.success }]}>
-                  إجابة صحيحة!
-                </ThemedText>
-              </View>
-            ) : (
-              <View style={[styles.feedback, { backgroundColor: '#F8D7DA' }]}>
-                <Feather name="alert-circle" size={20} color={AppColors.error} />
-                <ThemedText style={[styles.feedbackText, { color: AppColors.error }]}>
-                  حاول مرة أخرى
-                </ThemedText>
-              </View>
-            )}
-          </Animated.View>
-        )}
-      </ScreenScrollView>
-
-      {/* Score Counter at Bottom */}
-      <View style={[styles.scoreBar, { paddingBottom: insets.bottom + Spacing.md, backgroundColor: theme.backgroundSecondary }]}>
-        <ThemedText style={styles.scoreText}>
-          صحيح: {responses.filter(r => r.isCorrect).length}/{responses.length}
-        </ThemedText>
+        <View style={styles.scoreBoard}>
+          <ThemedText style={styles.score}>
+            Correct: {correct}/{total}
+          </ThemedText>
+        </View>
       </View>
-    </ThemedView>
+    </ScreenScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    padding: Spacing.lg,
+    gap: Spacing.lg,
   },
   header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: Spacing.lg,
-    paddingBottom: Spacing.md,
-  },
-  headerCenter: {
-    flex: 1,
-    alignItems: 'center',
+    borderRadius: BorderRadius.lg,
+    padding: Spacing.lg,
+    gap: Spacing.sm,
   },
   headerTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    marginBottom: Spacing.xs,
-  },
-  headerSubtitle: {
-    fontSize: 13,
-    opacity: 0.7,
-  },
-  progressContainer: {
-    paddingHorizontal: Spacing.lg,
-    paddingVertical: Spacing.md,
-  },
-  progressTextContainer: {
-    marginBottom: Spacing.sm,
-  },
-  progressText: {
-    fontSize: 12,
+    fontSize: 24,
     fontWeight: '600',
+  },
+  progress: {
+    fontSize: 14,
     opacity: 0.7,
   },
   progressBar: {
-    height: 6,
-    borderRadius: 3,
+    height: 8,
+    backgroundColor: 'rgba(0,0,0,0.1)',
+    borderRadius: BorderRadius.full,
     overflow: 'hidden',
   },
   progressFill: {
     height: '100%',
-    borderRadius: 3,
-  },
-  content: {
-    paddingHorizontal: Spacing.lg,
-    paddingVertical: Spacing.xl,
-  },
-  questionContainer: {
-    marginBottom: Spacing.xl,
-    alignItems: 'center',
-  },
-  questionText: {
-    fontSize: 20,
-    fontWeight: '700',
-    marginBottom: Spacing.md,
-    textAlign: 'center',
-  },
-  categoryBadge: {
-    fontSize: 12,
-    paddingHorizontal: Spacing.md,
-    paddingVertical: Spacing.xs,
-    backgroundColor: AppColors.primary + '20',
-    color: AppColors.primary,
     borderRadius: BorderRadius.full,
-    overflow: 'hidden',
+  },
+  questionCard: {
+    backgroundColor: 'rgba(0,0,0,0.05)',
+    padding: Spacing.lg,
+    borderRadius: BorderRadius.lg,
+  },
+  question: {
+    fontSize: 18,
+    fontWeight: '600',
+    textAlign: 'center',
   },
   optionsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: Spacing.md,
-    marginVertical: Spacing.lg,
+    justifyContent: 'space-between',
   },
-  optionWrapper: {
+  option: {
     width: BUTTON_WIDTH,
-  },
-  optionButton: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: Spacing.lg,
+    paddingVertical: Spacing.lg,
+    paddingHorizontal: Spacing.md,
     borderRadius: BorderRadius.lg,
     borderWidth: 2,
-    minHeight: 140,
-    gap: Spacing.sm,
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-  },
-  emoji: {
-    fontSize: 48,
-  },
-  optionText: {
-    fontSize: 14,
-    fontWeight: '600',
-    textAlign: 'center',
-  },
-  resultIcon: {
-    position: 'absolute',
-    top: Spacing.sm,
-    right: Spacing.sm,
-  },
-  feedbackContainer: {
-    marginTop: Spacing.lg,
-    marginBottom: Spacing.lg,
-  },
-  feedback: {
-    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: Spacing.md,
-    padding: Spacing.lg,
-    borderRadius: BorderRadius.lg,
+    gap: Spacing.sm,
   },
-  feedbackText: {
+  icon: {
+    marginBottom: Spacing.sm,
+  },
+  optionText: {
+    fontSize: 16,
+    fontWeight: '500',
+    textAlign: 'center',
+  },
+  scoreBoard: {
+    padding: Spacing.lg,
+    backgroundColor: 'rgba(0,0,0,0.05)',
+    borderRadius: BorderRadius.lg,
+    alignItems: 'center',
+  },
+  score: {
     fontSize: 16,
     fontWeight: '600',
-  },
-  scoreBar: {
-    paddingHorizontal: Spacing.lg,
-    paddingTop: Spacing.md,
-    borderTopWidth: 1,
-    borderTopColor: 'rgba(0,0,0,0.1)',
-  },
-  scoreText: {
-    fontSize: 14,
-    fontWeight: '600',
-    textAlign: 'center',
   },
 });
